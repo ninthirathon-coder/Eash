@@ -13077,6 +13077,7 @@ function answerQuiz(opt, btnEl){
   const py = document.getElementById('quizPinyin');
   py.textContent = w[1]; py.classList.remove('masked');
   document.getElementById('quizAudio').classList.remove('hidden');
+  speak(w[0]);
   const qr = document.getElementById('quizRoots');
   qr.innerHTML = charsOf(w[0]).map(ch=>`<button class="root-chip" data-root="${escapeHtml(ch)}"><b>${escapeHtml(ch)}</b>${Math.max(0, rootWords(ch).length-1)} คำที่เกี่ยวข้อง</button>`).join('');
   qr.innerHTML += `<div style="width:100%;display:flex;justify-content:center">${radChipsHtml(w[0])}</div>`;
@@ -13200,6 +13201,7 @@ function revealFlash(){
   document.getElementById('flashPinyin').classList.remove('hidden');
   document.getElementById('flashHint').classList.add('hidden');
   document.getElementById('flashActions').classList.remove('hidden');
+  try{ const it = S.review.queue[S.review.idx]; if(it && it.word) speak(it.word[0]); }catch(e){}
 }
 function answerReview(isCorrect){
   const item = S.review.queue[S.review.idx];
