@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>JUMJAI · จดจำคำศัพท์</title>
+<meta name="theme-color" content="#FFC83D">
+<script>
+  // เปิดภาษาที่เรียนล่าสุดให้อัตโนมัติ เว้นแต่กดปุ่ม "⇄ ภาษา" มา (?choose)
+  (function(){
+    try{
+      if(location.search.indexOf('choose') === -1){
+        var l = localStorage.getItem('jumjai_lang');
+        if(l === 'zh' || l === 'ja' || l === 'en' || l === 'ko' || l === 'es') location.replace('/' + l + '/');
+      }
+    }catch(e){}
+  })();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Mitr:wght@400;500;600&family=Anuphan:wght@400;500;600&family=Noto+Serif+SC:wght@900&family=Noto+Serif+JP:wght@900&family=Noto+Serif+KR:wght@900&family=Fraunces:opsz,wght@9..144,800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#FFF8E6; --surface:#FFFFFF; --ink:#1E1A3C; --muted:#5E5980; --edge:#1E1A3C;
+    --sun:#FFC83D; --dots:#F6DFA0;
+    --zh:#F2462E; --ja:#E8357A; --en:#2E63F5; --ko:#7444F2; --es:#D9531E;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{ --bg:#17132F; --surface:#27224A; --ink:#F3F0FF; --muted:#B6B0D6; --edge:#0A0820; --dots:#2A2450;
+           --zh:#FF6A50; --ja:#FF5C9A; --en:#5E88FF; --ko:#9A72FF; --es:#FF8A4C; }
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background-color:var(--bg);
+    background-image:radial-gradient(var(--dots) 1.5px, transparent 1.7px);
+    background-size:22px 22px;
+    color:var(--ink);
+    font-family:'Anuphan','IBM Plex Sans Thai',system-ui,sans-serif;
+    -webkit-font-smoothing:antialiased;min-height:100vh;
+  }
+  main{max-width:480px;margin:0 auto;padding:calc(28px + env(safe-area-inset-top,0px)) 18px calc(36px + env(safe-area-inset-bottom,0px));}
+
+  /* ---- hero: กองสติกเกอร์ 5 ภาษา ---- */
+  .hero{position:relative;height:170px;margin-bottom:6px;}
+  .stk{
+    position:absolute;width:78px;height:78px;border-radius:22px;
+    display:flex;align-items:center;justify-content:center;
+    color:#fff;font-size:42px;font-weight:900;
+    border:3px solid var(--edge);box-shadow:0 4px 0 var(--edge);
+    animation:drop .55s cubic-bezier(.3,1.5,.55,1) both;
+  }
+  .stk.zh{background:var(--zh);left:0%;top:44px;transform:rotate(-11deg);font-family:'Noto Serif SC',serif;animation-delay:.05s;--r:-11deg;}
+  .stk.ja{background:var(--ja);left:19%;top:6px;transform:rotate(7deg);font-family:'Noto Serif JP',serif;animation-delay:.15s;--r:7deg;}
+  .stk.en{background:var(--en);left:38%;top:58px;transform:rotate(-5deg);font-family:'Fraunces',Georgia,serif;font-size:36px;animation-delay:.25s;--r:-5deg;}
+  .stk.ko{background:var(--ko);left:57%;top:14px;transform:rotate(12deg);font-family:'Noto Serif KR',serif;animation-delay:.35s;--r:12deg;}
+  .stk.es{background:var(--es);left:76%;top:62px;transform:rotate(-8deg);font-family:'Fraunces',Georgia,serif;font-size:38px;animation-delay:.45s;--r:-8deg;}
+  @keyframes drop{from{opacity:0;transform:translateY(-40px) rotate(0)}to{opacity:1;transform:translateY(0) rotate(var(--r))}}
+
+  .brand{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;}
+  .logo{
+    font-family:'Mitr',sans-serif;font-weight:600;font-size:46px;line-height:1;margin:0;
+    color:var(--ink);letter-spacing:.01em;
+    text-shadow:3px 3px 0 var(--sun);
+  }
+  .tag{font-family:'Mitr',sans-serif;font-size:14px;background:var(--sun);color:#1E1A3C;
+       border:2px solid var(--edge);border-radius:999px;padding:4px 12px;transform:rotate(3deg);white-space:nowrap;margin-bottom:6px;}
+  h1{font-family:'Mitr',sans-serif;font-weight:500;font-size:22px;margin:26px 0 4px;}
+  .sub{font-size:15px;color:var(--muted);margin:0 0 20px;}
+
+  /* ---- การ์ดภาษา ---- */
+  .lang{
+    display:flex;align-items:center;gap:14px;width:100%;
+    padding:14px 14px 14px 14px;margin-bottom:16px;
+    background:var(--surface);color:var(--ink);text-decoration:none;
+    border:3px solid var(--edge);border-radius:24px;box-shadow:0 5px 0 var(--edge);
+    transition:transform .08s ease, box-shadow .08s ease;
+  }
+  .lang:active{transform:translateY(5px);box-shadow:0 0 0 var(--edge);}
+  .lang:focus-visible{outline:3px solid var(--sun);outline-offset:3px;}
+  .lang.zh{--c:var(--zh);} .lang.ja{--c:var(--ja);} .lang.en{--c:var(--en);} .lang.ko{--c:var(--ko);} .lang.es{--c:var(--es);}
+  .glyph{
+    width:62px;height:62px;flex:0 0 auto;border-radius:18px;
+    background:var(--c);color:#fff;border:2px solid var(--edge);
+    display:flex;align-items:center;justify-content:center;font-size:32px;font-weight:900;
+  }
+  .zh .glyph{font-family:'Noto Serif SC',serif;}
+  .ja .glyph{font-family:'Noto Serif JP',serif;}
+  .en .glyph{font-family:'Fraunces',Georgia,serif;font-size:28px;}
+  .ko .glyph{font-family:'Noto Serif KR',serif;}
+  .es .glyph{font-family:'Fraunces',Georgia,serif;font-size:30px;}
+  .meta{flex:1;min-width:0;}
+  .meta b{display:block;font-family:'Mitr',sans-serif;font-weight:500;font-size:19px;}
+  .meta small{display:block;font-size:13px;color:var(--muted);margin-top:2px;line-height:1.45;}
+  .go{
+    width:40px;height:40px;flex:0 0 auto;border-radius:50%;
+    background:var(--c);color:#fff;border:2px solid var(--edge);
+    display:flex;align-items:center;justify-content:center;
+  }
+  .last{
+    display:inline-block;margin-top:7px;font-family:'Mitr',sans-serif;font-size:12px;
+    color:#1E1A3C;background:var(--sun);border:2px solid var(--edge);padding:1px 10px;border-radius:999px;
+  }
+  .lang.is-last{animation:wiggle 1.6s ease-in-out .9s 2;}
+  @keyframes wiggle{0%,100%{transform:rotate(0)}20%{transform:rotate(-1.2deg)}40%{transform:rotate(1.2deg)}60%{transform:rotate(-.6deg)}80%{transform:rotate(.4deg)}}
+  .note{font-size:13px;color:var(--muted);margin-top:8px;line-height:1.65;}
+  .note kbd{font-family:inherit;font-weight:600;color:var(--ink);background:var(--surface);border:2px solid var(--edge);border-radius:8px;padding:0 6px;white-space:nowrap;display:inline-block;line-height:1.5;}
+  @media (prefers-reduced-motion: reduce){ .stk,.lang.is-last{animation:none;} }
+</style>
+</head>
+<body>
+<main>
+  <div class="hero" aria-hidden="true">
+    <span class="stk zh" lang="zh">汉</span>
+    <span class="stk ja" lang="ja">語</span>
+    <span class="stk en" lang="en">Aa</span>
+    <span class="stk ko" lang="ko">한</span>
+    <span class="stk es" lang="es">Ñ</span>
+  </div>
+
+  <div class="brand">
+    <p class="logo">JUMJAI</p>
+    <span class="tag">จดจำคำศัพท์</span>
+  </div>
+
+  <h1>วันนี้จะเรียนภาษาอะไร</h1>
+  <p class="sub">เลือกได้ทุกเมื่อ ความคืบหน้าของแต่ละภาษาแยกกัน</p>
+
+  <a class="lang zh" href="/zh/" data-lang="zh">
+    <div class="glyph" lang="zh">汉</div>
+    <div class="meta">
+      <b>ภาษาจีน</b>
+      <small>คำศัพท์ HSK 3.0 พร้อมพินอินและตัวอักษรร่วม</small>
+    </div>
+    <span class="go" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+  </a>
+
+  <a class="lang ja" href="/ja/" data-lang="ja">
+    <div class="glyph" lang="ja">語</div>
+    <div class="meta">
+      <b>ภาษาญี่ปุ่น</b>
+      <small>คำศัพท์ JLPT N5–N1 พร้อมคานะและคันจิ</small>
+    </div>
+    <span class="go" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+  </a>
+
+  <a class="lang en" href="/en/" data-lang="en">
+    <div class="glyph" lang="en">Aa</div>
+    <div class="meta">
+      <b>ภาษาอังกฤษ</b>
+      <small>คำศัพท์ Oxford 5000 ระดับ CEFR A1–C1 พร้อม IPA</small>
+    </div>
+    <span class="go" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+  </a>
+
+  <a class="lang ko" href="/ko/" data-lang="ko">
+    <div class="glyph" lang="ko">한</div>
+    <div class="meta">
+      <b>ภาษาเกาหลี</b>
+      <small>คำศัพท์ความถี่สูง 5,300 คำ พร้อมฮันกึลและคำอ่าน</small>
+    </div>
+    <span class="go" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+  </a>
+
+  <a class="lang es" href="/es/" data-lang="es">
+    <div class="glyph" lang="es">Ñ</div>
+    <div class="meta">
+      <b>ภาษาสเปน</b>
+      <small>คำศัพท์ที่ใช้บ่อย CEFR A1–B2 พร้อม IPA สำเนียงสเปนและละตินอเมริกา</small>
+    </div>
+    <span class="go" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+  </a>
+
+  <p class="note">ครั้งต่อไปที่เปิด JUMJAI จะเข้าภาษาที่เรียนล่าสุดให้เลย เปลี่ยนภาษาได้จากปุ่ม <kbd>⇄ ภาษา</kbd> มุมขวาบนของแอป</p>
+</main>
+<script>
+  try{
+    var l = localStorage.getItem('jumjai_lang');
+    var card = l && document.querySelector('.lang[data-lang="' + l + '"]');
+    if(card){
+      card.classList.add('is-last');
+      var tag = document.createElement('span');
+      tag.className = 'last'; tag.textContent = 'เรียนล่าสุด';
+      card.querySelector('.meta').appendChild(tag);
+    }
+  }catch(e){}
+</script>
+<script src="/i18n.js?v=6" defer></script>
+</body>
+</html>
