@@ -1,0 +1,257 @@
+# ระดับ 1 · บทสวดมนต์และศัพท์พื้นฐาน
+# roman|pos|ความหมาย|extra (√ธาตุ; pp:..; ger:..; fut:..; หมายเหตุ)
+buddha|m|พระพุทธเจ้า ผู้รู้ ผู้ตื่น ผู้เบิกบาน|√budh (รู้, ตื่น) + ต ปัจจัย
+dhamma|m|ธรรม คำสอน ความจริง สภาวะ|√dhar (ทรงไว้) + ม ปัจจัย
+saṅgha|m|สงฆ์ หมู่ภิกษุ หมู่ คณะ|saṃ (พร้อมกัน) + √han
+namo|ind|ความนอบน้อม ขอนอบน้อม|ใช้คู่กับจตุตถีวิภัตติ: namo tassa = ขอนอบน้อมแด่…
+bhagavantu|m:vant|พระผู้มีพระภาคเจ้า|bhaga (โชค, ส่วน) + vantu · ปฐมา: bhagavā
+arahanta|m|พระอรหันต์ ผู้ไกลจากกิเลส ผู้ควรแก่การบูชา|√arah (ควร); ในบทสวดใช้รูป อนฺต: ปฐมา arahaṃ · ฉัฏฐี arahato
+sammā|ind|โดยชอบ ถูกต้อง
+sambuddha|m|ผู้ตรัสรู้ด้วยตนเอง|saṃ + buddha
+sammāsambuddha|m|พระสัมมาสัมพุทธเจ้า ผู้ตรัสรู้เองโดยชอบ|sammā + sambuddha
+saraṇa|nt|ที่พึ่ง ที่ระลึก|√sar (ระลึก)
+gacchati|v|ไป ถึง|√gam; pp:gata; ger:gantvā; fut:gamissati
+dutiya|num|ที่สอง (ลำดับ)|dutiyampi = แม้ครั้งที่สอง
+tatiya|num|ที่สาม (ลำดับ)|tatiyampi = แม้ครั้งที่สาม
+pi|ind|แม้ แม้ว่า ก็|ตัวย่อของ api
+api|ind|แม้ แม้ว่า หรือ
+pāṇa|m|สัตว์มีชีวิต ลมหายใจ ชีวิต|pa + √an (หายใจ)
+atipāta|m|การทำให้ตกล่วงไป การฆ่า|ati + √pat
+pāṇātipāta|m|การฆ่าสัตว์ การทำลายชีวิต|pāṇa + atipāta
+veramaṇī|f|เจตนาเป็นเหตุงดเว้น การงดเว้น|
+sikkhāpada|nt|สิกขาบท ข้อที่ต้องศึกษา ศีลแต่ละข้อ|sikkhā + pada
+samādiyati|v|สมาทาน ถือเอาโดยชอบ รับไว้ปฏิบัติ|√dā; saṃ + ā; samādiyāmi = ข้าพเจ้าขอสมาทาน
+adinna|adj|ที่เจ้าของไม่ได้ให้|a (ไม่) + dinna (ที่ให้แล้ว)
+ādāna|nt|การถือเอา การยึดถือ|ā + √dā
+adinnādāna|nt|การลักทรัพย์ การถือเอาสิ่งของที่เจ้าของไม่ได้ให้|
+kāma|m|กาม ความใคร่ สิ่งที่น่าใคร่|√kam (ใคร่)
+micchā|ind|ผิด อย่างผิด
+cāra|m|ความประพฤติ การเที่ยวไป|√car
+kāmesumicchācāra|m|การประพฤติผิดในกาม|kāmesu (ในกามทั้งหลาย) + micchācāra
+musā|ind|เท็จ ไม่จริง
+vāda|m|คำพูด วาทะ ลัทธิ|√vad (พูด)
+musāvāda|m|การพูดเท็จ|musā + vāda
+surā|f|สุรา เหล้าที่กลั่น|
+meraya|nt|เมรัย เหล้าที่หมัก|
+majja|nt|ของเมา น้ำเมา|√mad (เมา)
+pamāda|m|ความประมาท ความเลินเล่อ|pa + √mad
+ṭhāna|nt|ฐานะ ที่ตั้ง เหตุ|√ṭhā (ยืน ตั้งอยู่)
+sīla|nt|ศีล ความประพฤติดี ปกติ|√sīl
+pañca|num|ห้า|pañcasīla = ศีลห้า
+aṭṭha|num|แปด|aṭṭhaṅgika = มีองค์แปด
+dasa|num|สิบ|
+eka|num|หนึ่ง|
+dvi|num|สอง|รูปที่ใช้บ่อย: dve, dvi-
+ti|num|สาม|รูปที่ใช้บ่อย: tayo (ปุํ.), tīṇi (นปุํ.), tisso (อิต.)
+catu|num|สี่|รูปที่ใช้บ่อย: cattāro (ปุํ.), cattāri (นปุํ.)
+ratana|nt|รัตนะ แก้ว สิ่งประเสริฐ|tiratana = พระรัตนตรัย
+tiratana|nt|พระรัตนตรัย แก้วสามประการ|ti + ratana
+iti|ind|ว่า ดังนี้ (ใช้ปิดข้อความ)|ย่อเป็น 'ti หลังสระ เช่น gacchāmī'ti
+iti pi so|phr|แม้เพราะเหตุนี้ พระผู้มีพระภาคเจ้านั้น|ต้นบทพุทธคุณ
+so|pron:ta|เขา นั้น (ปุงลิงค์ ปฐมา เอกพจน์)|จากศัพท์ ta
+tassa|pron:ta|แก่เขา ของเขา แด่…นั้น|จตุตถี/ฉัฏฐี ของ ta
+vijjā|f|วิชชา ความรู้แจ้ง|√vid (รู้)
+caraṇa|nt|จรณะ ความประพฤติ เครื่องดำเนิน|√car
+sampanna|adj|ถึงพร้อม สมบูรณ์|saṃ + √pad
+sugata|m|ผู้เสด็จไปดีแล้ว (พระนามของพระพุทธเจ้า)|su (ดี) + gata
+loka|m|โลก หมู่สัตว์|√luj (แตก ทำลาย)
+lokavidū|m|ผู้รู้แจ้งโลก|loka + vidū
+anuttara|adj|ยอดเยี่ยม ไม่มีใครยิ่งกว่า|an + uttara
+purisa|m|บุรุษ ผู้ชาย คน|
+damma|adj|ที่ควรฝึก|√dam (ฝึก)
+sārathi|m|สารถี ผู้ฝึก ผู้ขับ|
+satthu|m:satthu|พระศาสดา ครู ผู้สอน|√sās (สอน) · ปฐมา: satthā
+deva|m|เทวดา เทพ พระราชา|√div (เล่น รุ่งเรือง)
+manussa|m|มนุษย์ คน|manu + ssa
+svākkhāta|adj|ที่ตรัสไว้ดีแล้ว|su + ā + √khā
+sandiṭṭhika|adj|อันผู้บรรลุพึงเห็นเอง|saṃ + diṭṭha
+akālika|adj|ไม่ประกอบด้วยกาล ให้ผลไม่จำกัดกาล|a + kāla + ika
+ehipassika|adj|ควรเรียกให้มาดู|ehi (จงมา) + passa (จงดู)
+opanayika|adj|ควรน้อมเข้ามาในตน|upa + √nī
+paccattaṃ|ind|เฉพาะตน|
+veditabba|adj|พึงรู้ อันผู้รู้พึงรู้|√vid + tabba
+viññū|m|วิญญูชน ผู้รู้ ผู้มีปัญญา|vi + √ñā
+supaṭipanna|adj|ปฏิบัติดีแล้ว|su + paṭipanna
+ujupaṭipanna|adj|ปฏิบัติตรงแล้ว|uju (ตรง) + paṭipanna
+ñāyapaṭipanna|adj|ปฏิบัติเพื่อรู้ธรรมเป็นเครื่องออกจากทุกข์|ñāya + paṭipanna
+sāmīcipaṭipanna|adj|ปฏิบัติสมควรแล้ว|sāmīci + paṭipanna
+sāvaka|m|สาวก ผู้ฟัง ศิษย์|√su (ฟัง)
+yadidaṃ|ind|ได้แก่ คือ|ya + idaṃ
+cattāri|num|สี่ (นปุงสกลิงค์)|
+yuga|nt|คู่ ยุค แอก|
+puggala|m|บุคคล คน|
+āhuneyya|adj|ควรแก่ของที่เขานำมาบูชา|
+pāhuneyya|adj|ควรแก่ของต้อนรับ|
+dakkhiṇeyya|adj|ควรแก่ทักษิณา (ของทำบุญ)|
+añjali|m|อัญชลี การประนมมือ|
+karaṇīya|adj|ควรทำ ควรกระทำ|√kar + anīya
+puñña|nt|บุญ ความดี|
+khetta|nt|นา ไร่ เนื้อนา|puññakkhetta = เนื้อนาบุญ
+sabba|pron:sabba|ทั้งปวง ทั้งหมด ทุก|
+satta|m|สัตว์ สัตว์ผู้ข้องอยู่|√sañj (ข้อง)
+sukhita|adj|ถึงความสุข มีความสุข|
+hoti|v|เป็น มี ย่อมเป็น|√bhū; pp:bhūta; ger:hutvā; fut:hessati
+avera|adj|ไม่มีเวร|a + vera
+vera|nt|เวร ความเป็นศัตรู ความผูกพยาบาท|
+abyāpajjha|adj|ไม่เบียดเบียน ไม่มีความทุกข์กาย|
+anīgha|adj|ไม่มีทุกข์ ไม่มีความคับแค้น|
+atta|m:atta|ตน ตัวเอง|ปฐมา: attā · ทุติยา: attānaṃ
+pariharati|v|บริหาร รักษา ดูแล|√har; pari; pp:parihaṭa
+dukkha|nt|ทุกข์ ความทุกข์ ความลำบาก|du + √kham
+pamuccati|v|พ้น หลุดพ้น|√muc; pa; pp:pamutta
+sampatti|f|สมบัติ ความถึงพร้อม|saṃ + √pad
+vigacchati|v|ปราศไป หายไป|√gam; vi
+kammassaka|adj|มีกรรมเป็นของของตน|kamma + saka
+kamma|nt|กรรม การกระทำ|√kar
+anicca|adj|ไม่เที่ยง|a + nicca
+nicca|adj|เที่ยง แน่นอน ยั่งยืน|
+anattā|m|อนัตตา ไม่ใช่ตัวตน|an + attā
+saṅkhāra|m|สังขาร สิ่งที่ปัจจัยปรุงแต่ง|saṃ + √kar
+jīvita|nt|ชีวิต ความเป็นอยู่|√jīv
+maraṇa|nt|ความตาย|√mar
+jarā|f|ความแก่ ชรา|√jar
+byādhi|m|ความเจ็บไข้ พยาธิ|
+jāti|f|ความเกิด ชาติ กำเนิด|√jan
+dhammacakka|nt|ธรรมจักร|dhamma + cakka
+cakka|nt|ล้อ จักร วงล้อ|
+pavattana|nt|ความเป็นไป การหมุนไป|
+bhikkhu|m|ภิกษุ พระภิกษุ ผู้เห็นภัยในสังสาร|√bhikkh (ขอ)
+bhikkhunī|f|ภิกษุณี|
+upāsaka|m|อุบาสก ผู้เข้าไปนั่งใกล้พระรัตนตรัย|upa + √ās
+upāsikā|f|อุบาสิกา|
+sāmaṇera|m|สามเณร|
+thera|m|พระเถระ ผู้มั่นคง ผู้ใหญ่|
+ācariya|m|อาจารย์ ครู|ā + √car
+upajjhāya|m|พระอุปัชฌาย์|
+mātu|f:matu|แม่ มารดา|ปฐมา: mātā
+pitu|m:pitu|พ่อ บิดา|ปฐมา: pitā
+mātāpitu|m|มารดาและบิดา|ปฐมา พหูพจน์: mātāpitaro
+guṇa|m|คุณ ความดี คุณสมบัติ|
+anumodanā|f|อนุโมทนา ความยินดีตาม|anu + √mud
+dāna|nt|ทาน การให้|√dā
+bhāvanā|f|ภาวนา การเจริญ การอบรมจิต|√bhū
+mettā|f|เมตตา ความรักใคร่ปรารถนาให้เป็นสุข|mitta + ā
+karuṇā|f|กรุณา ความสงสารปรารถนาให้พ้นทุกข์|√kar
+muditā|f|มุทิตา ความพลอยยินดี|√mud
+upekkhā|f|อุเบกขา ความวางใจเป็นกลาง|upa + √ikkh
+sukha|nt|สุข ความสุข|su + √kha
+santi|f|ความสงบ สันติ|√sam
+nibbāna|nt|นิพพาน ความดับกิเลสและกองทุกข์|ni + √vā (ดับ)
+citta|nt|จิต ใจ|√cint (คิด)
+kāya|m|กาย ร่างกาย หมู่|
+vācā|f|วาจา คำพูด|√vac
+mano|nt:manas|ใจ|ปฐมา: mano
+paññā|f|ปัญญา ความรอบรู้|pa + √ñā
+sati|f|สติ ความระลึกได้|√sar
+samādhi|m|สมาธิ ความตั้งมั่นแห่งจิต|saṃ + ā + √dhā
+saddhā|f|ศรัทธา ความเชื่อ|
+khanti|f|ขันติ ความอดทน|√kham
+ahiṃsā|f|อหิงสา ความไม่เบียดเบียน|a + hiṃsā
+pūjā|f|การบูชา|√pūj
+pūjeti|v|บูชา|√pūj; pp:pūjita; ger:pūjetvā
+vandati|v|ไหว้ กราบ|√vand; pp:vandita; ger:vanditvā
+vandāmi|phr|ข้าพเจ้าขอไหว้ ขอกราบ|vandati อุตตมบุรุษ เอกพจน์
+abhivādeti|v|กราบไหว้ อภิวาท|abhi + √vad; ger:abhivādetvā
+namati|v|น้อม นอบน้อม|√nam; pp:nata
+namassati|v|นมัสการ นอบน้อม|√nam; namassāmi = ข้าพเจ้าขอนมัสการ
+sādhu|ind|ดีแล้ว สาธุ ชอบแล้ว|ใช้เป็นคุณนามได้: คนดี
+evaṃ|ind|อย่างนี้ เช่นนี้ อย่างนั้น|
+me|pron:amha|ของข้าพเจ้า แก่ข้าพเจ้า โดยข้าพเจ้า|รูปย่อของ amha
+sutaṃ|pp|ได้ยินแล้ว (นปุงสกลิงค์)|evaṃ me sutaṃ = ข้าพเจ้าได้สดับมาแล้วอย่างนี้
+ekaṃ|num|หนึ่ง (ทุติยา)|ekaṃ samayaṃ = สมัยหนึ่ง
+samaya|m|สมัย คราว เวลา|
+ahaṃ|pron:amha|ข้าพเจ้า ฉัน|
+tvaṃ|pron:tumha|ท่าน เธอ คุณ|
+mayaṃ|pron:amha|เราทั้งหลาย|
+tumhe|pron:tumha|ท่านทั้งหลาย|
+ayaṃ|pron:ima|นี้ (ปุงลิงค์/อิตถีลิงค์ ปฐมา)|จากศัพท์ ima
+idaṃ|pron:ima|นี้ (นปุงสกลิงค์)|
+na|ind|ไม่|
+ca|ind|ด้วย และ ก็|วางไว้หลังคำที่เชื่อม
+vā|ind|หรือ|
+hi|ind|เพราะว่า แท้จริง|
+ti|ind|ว่า ดังนี้ (รูปย่อของ iti)|
+kho|ind|แล ก็ (นิบาตเน้นความ)|
+pana|ind|ส่วนว่า ก็ แต่|
+atha|ind|ครั้งนั้น ลำดับนั้น|
+tadā|ind|ในกาลนั้น ตอนนั้น|
+idha|ind|ในโลกนี้ ในที่นี้|
+ettha|ind|ในที่นี้|
+tattha|ind|ในที่นั้น ในเรื่องนั้น|
+kuhiṃ|ind|ที่ไหน|
+kadā|ind|เมื่อไร|
+kasmā|ind|เพราะเหตุไร ทำไม|
+kiṃ|pron|อะไร หรือ (คำถาม)|
+ko|pron:ka|ใคร (ปุงลิงค์)|จากศัพท์ ka
+yo|pron:ya|ผู้ใด|จากศัพท์ ya
+ajja|ind|วันนี้|
+suve|ind|พรุ่งนี้|
+hiyyo|ind|เมื่อวาน|
+sadā|ind|ทุกเมื่อ เสมอ|
+punappunaṃ|ind|บ่อยๆ ซ้ำๆ|
+āma|ind|ใช่ ถูกแล้ว|
+no|ind|ไม่ หรือ (คำถาม)|
+mā|ind|อย่า|ใช้กับกริยาห้าม เช่น mā gacchi = อย่าไป
+bhante|ind|ท่านผู้เจริญ (คำเรียกพระภิกษุ)|
+āvuso|ind|ผู้มีอายุ ท่าน (คำเรียกระหว่างภิกษุ)|
+bhikkhave|ind|ดูก่อนภิกษุทั้งหลาย|อาลปนะ พหูพจน์ของ bhikkhu
+nāma|ind|ชื่อ ชื่อว่า|
+nāma|nt|นาม ชื่อ|
+rūpa|nt|รูป สิ่งที่มีรูป|
+vedanā|f|เวทนา ความรู้สึก|√vid
+saññā|f|สัญญา ความจำได้หมายรู้|saṃ + √ñā
+viññāṇa|nt|วิญญาณ ความรู้แจ้งอารมณ์|vi + √ñā
+khandha|m|ขันธ์ กอง ส่วน|
+ariya|adj|ประเสริฐ เป็นอริยะ|
+sacca|nt|สัจจะ ความจริง|
+magga|m|มรรค ทาง หนทาง|
+samudaya|m|สมุทัย เหตุเกิด|saṃ + u + √i
+nirodha|m|นิโรธ ความดับ|ni + √rudh
+paṭipadā|f|ปฏิปทา ข้อปฏิบัติ ทางดำเนิน|paṭi + √pad
+taṇhā|f|ตัณหา ความทะยานอยาก|
+avijjā|f|อวิชชา ความไม่รู้|a + vijjā
+lobha|m|โลภะ ความโลภ|√lubh
+dosa|m|โทสะ ความโกรธ ความประทุษร้าย|√dus
+moha|m|โมหะ ความหลง|√muh
+alobha|m|ความไม่โลภ|
+adosa|m|ความไม่โกรธ|
+amoha|m|ความไม่หลง|
+kusala|adj|กุศล ดี ฉลาด|
+akusala|adj|อกุศล ไม่ดี|
+pāpa|nt|บาป ความชั่ว|
+vipāka|m|วิบาก ผลของกรรม|vi + √pac
+phala|nt|ผล ผลไม้|
+hetu|m|เหตุ|
+paccaya|m|ปัจจัย เครื่องอาศัย เหตุ|paṭi + √i
+cīvara|nt|จีวร ผ้านุ่งห่มของภิกษุ|
+piṇḍapāta|m|บิณฑบาต อาหารที่ได้มาด้วยการบิณฑบาต|
+senāsana|nt|เสนาสนะ ที่นอนที่นั่ง|
+bhesajja|nt|เภสัช ยา|
+gilāna|adj|ป่วย ไข้|
+patta|m|บาตร|
+vihāra|m|วิหาร ที่อยู่ วัด|vi + √har
+ārāma|m|อาราม วัด สวน|ā + √ram
+uposatha|m|อุโบสถ วันพระ การรักษาศีล|
+vassa|m|ฝน ปี พรรษา|
+kaṭhina|nt|กฐิน|
+paritta|nt|ปริตร เครื่องป้องกัน บทสวดคุ้มครอง|pari + √tā
+maṅgala|nt|มงคล สิ่งที่นำความเจริญ|
+uttama|adj|สูงสุด ยอดเยี่ยม|
+etaṃ|pron:eta|นี่ สิ่งนี้|จากศัพท์ eta
+bahu|adj|มาก|
+jana|m|ชน คน|
+bahujana|m|ชนจำนวนมาก|
+hita|nt|ประโยชน์ ความเกื้อกูล|
+attha|m|ประโยชน์ เนื้อความ ความหมาย|
+bhava|m|ภพ ความมี ความเป็น|√bhū
+bhavatu|phr|จงเป็น จงมี|hoti/bhavati ปัญจมี
+sabbamaṅgala|nt|มงคลทั้งปวง|bhavatu sabbamaṅgalaṃ = ขอสรรพมงคลจงมีแก่ท่าน
+rakkhati|v|รักษา คุ้มครอง|√rakkh; pp:rakkhita; ger:rakkhitvā
+devatā|f|เทวดา|
+sotthi|f|ความสวัสดี|su + atthi
+jaya|m|ชัยชนะ|√ji
+āyu|nt|อายุ ชีวิต|
+vaṇṇa|m|วรรณะ ผิวพรรณ สี คำสรรเสริญ|
+bala|nt|กำลัง พละ|
+āyu vaṇṇo sukhaṃ balaṃ|phr|อายุ วรรณะ สุขะ พละ (พร 4 ประการ)|
+vaḍḍhati|v|เจริญ งอกงาม|√vaḍḍh; pp:vaḍḍhita

@@ -1,0 +1,350 @@
+# ระดับ 2 · ศัพท์ในชีวิตประจำวัน (คน ร่างกาย ธรรมชาติ สัตว์ บ้านเรือน กริยาพื้นฐาน)
+manussa|m|มนุษย์ คน|
+itthī|f|หญิง ผู้หญิง สตรี|
+nārī|f|นารี ผู้หญิง|
+kumāra|m|กุมาร เด็กชาย|
+kumārī|f|กุมารี เด็กหญิง|
+dāraka|m|เด็กชาย ลูกชาย|
+dārikā|f|เด็กหญิง ลูกสาว|
+putta|m|บุตร ลูกชาย|
+dhītu|f:matu|ธิดา ลูกสาว|ปฐมา: dhītā
+bhātu|m:pitu|พี่ชาย น้องชาย|ปฐมา: bhātā
+bhaginī|f|พี่สาว น้องสาว|
+bhariyā|f|ภรรยา|
+sāmika|m|สามี เจ้าของ|
+ñāti|m|ญาติ|
+mitta|m|มิตร เพื่อน|ใช้เป็น นปุํ. ได้ด้วย
+sahāya|m|สหาย เพื่อน|
+amacca|m|อำมาตย์ ข้าราชการ|
+rāja|m:raja|พระราชา|ปฐมา: rājā · ฉัฏฐี: rañño
+devī|f|พระราชินี เทวี|
+brāhmaṇa|m|พราหมณ์|
+vāṇija|m|พ่อค้า|
+kassaka|m|ชาวนา|√kas (ไถ)
+dāsa|m|ทาส คนรับใช้|
+dāsī|f|ทาสี หญิงรับใช้|
+gahapati|m|คหบดี เจ้าบ้าน|
+cora|m|โจร|
+vejja|m|หมอ แพทย์|
+sippika|m|ช่างฝีมือ|
+gopāla|m|คนเลี้ยงโค|
+nāvika|m|คนเรือ นายเรือ|
+coraghātaka|m|เพชฌฆาต|
+seṭṭhi|m|เศรษฐี|
+paṇḍita|m|บัณฑิต ผู้มีปัญญา|
+bāla|m|คนพาล คนโง่ เด็ก|
+sappurisa|m|สัตบุรุษ คนดี|
+asappurisa|m|อสัตบุรุษ คนไม่ดี|
+sīsa|nt|ศีรษะ หัว|
+kesa|m|ผม|
+loma|nt|ขน|
+nakha|m|เล็บ|
+danta|m|ฟัน|
+taca|m|หนัง|
+maṃsa|nt|เนื้อ|
+nhāru|m|เอ็น|
+aṭṭhi|nt|กระดูก|
+lohita|nt|เลือด โลหิต|
+hadaya|nt|หัวใจ|
+akkhi|nt|ตา|
+cakkhu|nt|จักษุ ตา|
+sota|nt|หู โสตะ|√su (ฟัง)
+ghāna|nt|จมูก|
+jivhā|f|ลิ้น|
+mukha|nt|ปาก หน้า|
+hattha|m|มือ|
+pāda|m|เท้า บาท|
+aṅga|nt|อวัยวะ องค์|
+sarīra|nt|ร่างกาย สรีระ|
+udara|nt|ท้อง|
+gīvā|f|คอ|
+nāsā|f|จมูก|
+kaṇṇa|m|หู|
+mukha|nt|ปาก หน้า|
+bāhu|m|แขน|
+aṅguli|f|นิ้ว|
+piṭṭhi|f|หลัง|
+ūru|m|ขาอ่อน|
+suriya|m|ดวงอาทิตย์|
+canda|m|ดวงจันทร์|
+tārakā|f|ดาว|
+ākāsa|m|อากาศ ท้องฟ้า|
+megha|m|เมฆ|
+vassa|m|ฝน ปี พรรษา|
+vāta|m|ลม|
+aggi|m|ไฟ|
+udaka|nt|น้ำ|
+jala|nt|น้ำ|
+pathavī|f|แผ่นดิน ดิน|
+āpo|m|น้ำ ธาตุน้ำ|
+tejo|nt:manas|ไฟ ธาตุไฟ เดช|ปฐมา: tejo
+vāyo|m|ลม ธาตุลม|
+nadī|f|แม่น้ำ|
+samudda|m|ทะเล สมุทร|
+pabbata|m|ภูเขา|
+vana|nt|ป่า|
+arañña|nt|ป่า ป่าลึก|
+rukkha|m|ต้นไม้|
+mūla|nt|ราก โคน ต้นเหตุ|
+sākhā|f|กิ่งไม้|
+patta|nt|ใบไม้|
+puppha|nt|ดอกไม้|
+phala|nt|ผลไม้ ผล|
+bīja|nt|เมล็ด พืช|
+tiṇa|nt|หญ้า|
+paduma|nt|ดอกบัว ปทุม|
+uppala|nt|ดอกบัวขาบ อุบล|
+pāsāṇa|m|หิน|
+vālukā|f|ทราย|
+paṃsu|m|ฝุ่น|
+magga|m|ทาง ถนน|
+gāma|m|หมู่บ้าน|
+nagara|nt|เมือง นคร|
+nigama|m|นิคม ตำบล|
+rajja|nt|ราชสมบัติ แคว้น|
+desa|m|ประเทศ ถิ่น|
+geha|nt|เรือน บ้าน|
+ghara|nt|บ้าน เรือน|
+gabbha|m|ห้อง ครรภ์|
+dvāra|nt|ประตู ทวาร|
+mañca|m|เตียง|
+pīṭha|nt|ตั่ง ที่นั่ง|
+āsana|nt|อาสนะ ที่นั่ง|√ās (นั่ง)
+dīpa|m|ประทีป ตะเกียง เกาะ|
+vattha|nt|ผ้า|
+bhatta|nt|ข้าวสุก อาหาร|
+odana|m|ข้าวสุก|
+āhāra|m|อาหาร|
+pāna|nt|เครื่องดื่ม|
+khīra|nt|น้ำนม|
+madhu|nt|น้ำผึ้ง|
+sappi|nt|เนยใส|
+tela|nt|น้ำมัน|
+loṇa|nt|เกลือ|
+pāyāsa|m|ข้าวปายาส ข้าวมธุปายาส|
+yāgu|f|ข้าวต้ม|
+khajja|nt|ของเคี้ยว|
+bhojana|nt|โภชนะ อาหาร|√bhuj (กิน)
+dhana|nt|ทรัพย์|
+hirañña|nt|เงิน|
+suvaṇṇa|nt|ทอง|
+maṇi|m|แก้วมณี|
+kahāpaṇa|m|กหาปณะ เงินตรา|
+gāvī|f|แม่โค|
+go|m:go|โค วัว|ปฐมา: go
+goṇa|m|โคผู้|
+assa|m|ม้า|
+hatthi|m|ช้าง|ใช้ hatthī ก็ได้
+sīha|m|ราชสีห์ สิงโต|
+byaggha|m|เสือโคร่ง|
+miga|m|เนื้อ กวาง สัตว์ป่า|
+sakuṇa|m|นก|
+kāka|m|กา|
+sunakha|m|สุนัข|
+soṇa|m|สุนัข|
+maccha|m|ปลา|
+sappa|m|งู|
+makkaṭa|m|ลิง|
+biḷāra|m|แมว|
+mūsika|m|หนู|
+kukkuṭa|m|ไก่|
+haṃsa|m|หงส์ ห่าน|
+mayūra|m|นกยูง|
+kacchapa|m|เต่า|
+ahi|m|งู|
+divasa|m|วัน|
+ratti|f|กลางคืน|
+pāto|ind|เช้า เวลาเช้า|
+sāyaṃ|ind|เย็น เวลาเย็น|
+māsa|m|เดือน|
+saṃvacchara|m|ปี|
+kāla|m|กาล เวลา|
+khaṇa|m|ขณะ ครู่|
+pubbaṇha|m|เวลาเช้า ก่อนเที่ยง|
+majjhantika|m|เวลาเที่ยง|
+idāni|ind|บัดนี้|
+pacchā|ind|ภายหลัง|
+pure|ind|ก่อน ข้างหน้า|
+puna|ind|อีก อีกครั้ง|
+ciraṃ|ind|นาน|
+sīghaṃ|ind|เร็ว|
+saṇikaṃ|ind|ค่อยๆ ช้าๆ|
+bhavati|v|เป็น มี|√bhū; pp:bhūta; ger:bhavitvā; fut:bhavissati
+atthi|v|มี อยู่|√as; ปัจจุบัน 3 พหู: santi
+karoti|v|ทำ กระทำ|√kar; pp:kata; ger:katvā; fut:karissati
+deti|v|ให้|√dā; pp:dinna; ger:datvā; fut:dassati
+dadāti|v|ให้|√dā; pp:dinna; ger:datvā
+gaṇhāti|v|จับ ถือ รับ เอา|√gah; pp:gahita; ger:gahetvā
+āgacchati|v|มา|√gam; ā; pp:āgata; ger:āgantvā
+passati|v|เห็น ดู|√dis; pp:diṭṭha; ger:disvā; fut:passissati
+suṇāti|v|ฟัง ได้ยิน|√su; pp:suta; ger:sutvā
+bhāsati|v|พูด กล่าว|√bhās; pp:bhāsita; ger:bhāsitvā
+vadati|v|พูด กล่าว|√vad; pp:vutta; ger:vatvā
+katheti|v|กล่าว บอก เล่า|√kath; pp:kathita; ger:kathetvā
+pucchati|v|ถาม|√pucch; pp:pucchita; ger:pucchitvā
+jānāti|v|รู้|√ñā; pp:ñāta; ger:ñatvā; fut:jānissati
+bhuñjati|v|กิน บริโภค|√bhuj; pp:bhutta; ger:bhuñjitvā
+khādati|v|เคี้ยว กิน|√khād; pp:khādita; ger:khāditvā
+pivati|v|ดื่ม|√pā; pp:pīta; ger:pivitvā
+sayati|v|นอน|√sī; ger:sayitvā
+seti|v|นอน|√sī
+nisīdati|v|นั่ง|√sad; ni; pp:nisinna; ger:nisīditvā
+tiṭṭhati|v|ยืน ตั้งอยู่|√ṭhā; pp:ṭhita; ger:ṭhatvā
+carati|v|เที่ยวไป ประพฤติ|√car; pp:carita; ger:caritvā
+vasati|v|อยู่ อาศัย|√vas; pp:vuttha; ger:vasitvā
+jīvati|v|เป็นอยู่ มีชีวิต|√jīv; pp:jīvita
+marati|v|ตาย|√mar; pp:mata
+mīyati|v|ตาย|√mar
+pacati|v|หุง ต้ม|√pac; pp:pakka; ger:pacitvā
+dhovati|v|ล้าง ซัก|√dhov; ger:dhovitvā
+nahāyati|v|อาบน้ำ|√nhā; ger:nahātvā
+gāyati|v|ร้องเพลง|√ge
+naccati|v|ฟ้อนรำ|√nacc
+hasati|v|หัวเราะ ยิ้ม|√has; pp:hasita
+rodati|v|ร้องไห้|√rud; ger:roditvā
+paṭhati|v|อ่าน สวด|√paṭh
+likhati|v|เขียน|√likh; pp:likhita
+uggaṇhāti|v|เรียน ศึกษา ท่องจำ|√gah; u
+sikkhati|v|ศึกษา|√sikkh; pp:sikkhita
+deseti|v|แสดง สอน|√dis; pp:desita; ger:desetvā
+kīḷati|v|เล่น|√kīḷ
+dhāvati|v|วิ่ง|√dhāv
+patati|v|ตก หล่น|√pat; pp:patita
+uṭṭhāti|v|ลุกขึ้น|√ṭhā; u
+pavisati|v|เข้าไป|√vis; pa; pp:paviṭṭha; ger:pavisitvā
+nikkhamati|v|ออกไป|√kam; ni; pp:nikkhanta; ger:nikkhamitvā
+nivattati|v|กลับ|√vatt; ni
+labhati|v|ได้ รับ|√labh; pp:laddha; ger:labhitvā / laddhā
+icchati|v|ปรารถนา ต้องการ|√is; pp:iṭṭha
+kiṇāti|v|ซื้อ|√kī; ger:kiṇitvā
+vikkiṇāti|v|ขาย|√kī; vi
+āharati|v|นำมา|√har; ā; pp:āhaṭa; ger:āharitvā
+harati|v|นำไป|√har; pp:haṭa
+neti|v|นำไป|√nī; pp:nīta; ger:netvā
+ānayati|v|นำมา|√nī; ā
+pesati|v|ส่งไป|√is; pa
+peseti|v|ส่งไป|√is; pa
+pakkosati|v|เรียก ร้องเรียก|√kus; pa
+āmanteti|v|เรียก บอก|√mant; ā
+vīmaṃsati|v|ไตร่ตรอง ทดลอง|√man
+cinteti|v|คิด|√cint; pp:cintita
+maññati|v|สำคัญ คิดว่า|√man
+saddahati|v|เชื่อ|√dhā; saṃ
+pajahati|v|ละ|√hā; pa; pp:pahīna; ger:pahāya
+chindati|v|ตัด|√chid; pp:chinna; ger:chinditvā
+bhindati|v|ทำลาย ทำให้แตก|√bhid; pp:bhinna
+bandhati|v|ผูก มัด|√bandh; pp:baddha
+muñcati|v|ปล่อย|√muc; pp:mutta
+hanati|v|ฆ่า|√han; pp:hata
+paharati|v|ตี ประหาร|√har; pa
+coreti|v|ขโมย|√cur
+rakkhati|v|รักษา|√rakkh
+pāleti|v|เลี้ยงดู ปกครอง|√pāl
+poseti|v|เลี้ยง เลี้ยงดู|√pus
+dhāreti|v|ทรงไว้ ถือไว้|√dhar
+bhajati|v|คบหา|√bhaj
+sevati|v|เสพ คบหา|√sev
+upasaṅkamati|v|เข้าไปหา|√kam; upa + saṃ; ger:upasaṅkamitvā
+abhivādeti|v|อภิวาท กราบไหว้|√vad; abhi
+ārabhati|v|เริ่ม ปรารภ|√rabh; ā; pp:āraddha
+pāpuṇāti|v|ถึง บรรลุ|√āp; pa; pp:patta; ger:patvā
+vijānāti|v|รู้แจ้ง|√ñā; vi
+oloketi|v|มองดู|√lok; o
+dassati|v|จักให้|อนาคตของ deti
+nahāna|nt|การอาบน้ำ|
+gamana|nt|การไป|√gam
+āgamana|nt|การมา|
+sayana|nt|การนอน ที่นอน|
+dassana|nt|การเห็น|√dis
+savana|nt|การฟัง|√su
+mahā|adj|ใหญ่ มาก|ในคำสมาส: mahā-
+mahanta|adj|ใหญ่|
+khuddaka|adj|เล็ก|
+cūḷa|adj|เล็ก น้อย|
+dīgha|adj|ยาว|
+rassa|adj|สั้น|
+ucca|adj|สูง|
+nīca|adj|ต่ำ|
+nava|adj|ใหม่|
+purāṇa|adj|เก่า|
+taruṇa|adj|หนุ่ม อ่อน|
+jiṇṇa|adj|แก่ คร่ำคร่า|
+mahallaka|adj|แก่ ชรา|
+daḷha|adj|มั่นคง แข็งแรง|
+balavantu|adj:vant|มีกำลัง|
+dubbala|adj|มีกำลังน้อย อ่อนแอ|
+sundara|adj|ดี งาม|
+surūpa|adj|รูปงาม|
+virūpa|adj|รูปไม่งาม|
+abhirūpa|adj|รูปงาม|
+seta|adj|ขาว|
+kāḷa|adj|ดำ|
+nīla|adj|เขียว คราม|
+pīta|adj|เหลือง|
+lohita|adj|แดง|
+ratta|adj|แดง ย้อมแล้ว กำหนัด|
+sīta|adj|เย็น หนาว|
+uṇha|adj|ร้อน|
+madhura|adj|หวาน ไพเราะ|
+ambila|adj|เปรี้ยว|
+tikhiṇa|adj|คม แหลม|
+sukhumāla|adj|ละเอียดอ่อน|
+bahuka|adj|มาก|
+appa|adj|น้อย|
+appaka|adj|น้อย|
+sabbaso|ind|โดยประการทั้งปวง|
+sukara|adj|ทำได้ง่าย|
+dukkara|adj|ทำได้ยาก|
+sulabha|adj|หาได้ง่าย|
+dullabha|adj|หาได้ยาก|
+piya|adj|เป็นที่รัก|
+appiya|adj|ไม่เป็นที่รัก|
+manāpa|adj|เป็นที่พอใจ|
+sacca|adj|จริง|
+alika|adj|เท็จ ไม่จริง|
+pahu|adj|สามารถ|
+samattha|adj|สามารถ|
+kusala|adj|ฉลาด เก่ง ดี|
+cha|num|หก|
+satta|num|เจ็ด|
+nava|num|เก้า|
+vīsati|num|ยี่สิบ|
+tiṃsa|num|สามสิบ|
+cattālīsa|num|สี่สิบ|
+paññāsa|num|ห้าสิบ|
+sata|num|ร้อย|
+sahassa|num|พัน|
+dasasahassa|num|หมื่น|
+satasahassa|num|แสน|
+koṭi|f|โกฏิ สิบล้าน|
+paṭhama|num|ที่หนึ่ง|
+catuttha|num|ที่สี่|
+pañcama|num|ที่ห้า|
+upari|ind|ข้างบน เหนือ|
+heṭṭhā|ind|ข้างล่าง ใต้|
+anto|ind|ภายใน|
+bahi|ind|ภายนอก|
+saddhiṃ|ind|กับ พร้อมกับ|ใช้กับตติยาวิภัตติ
+vinā|ind|เว้น ปราศจาก|
+yathā|ind|ฉันใด เหมือน|
+tathā|ind|ฉันนั้น อย่างนั้น|
+yāva|ind|ตราบเท่าที่ จนถึง|
+tāva|ind|ตราบนั้น ก่อน|
+yattha|ind|ในที่ใด|
+yadā|ind|ในกาลใด เมื่อใด|
+yadi|ind|ถ้า|
+ce|ind|ถ้า หากว่า|
+ativiya|ind|ยิ่งนัก เหลือเกิน|
+bhiyyo|ind|ยิ่งขึ้น|
+eva|ind|นั่นเทียว เท่านั้น|เน้นความ
+va|ind|เหมือน ดุจ|
+viya|ind|เหมือน ราวกะ|
+iva|ind|เหมือน ดุจ|
+kira|ind|ได้ยินว่า เล่ากันว่า|
+nanu|ind|มิใช่หรือ|
+nu|ind|หรือหนอ|
+handa|ind|เอาเถิด|
+ehi|ind|จงมา (มาเถิด)|ปัญจมีของ eti
+tuṇhī|ind|นิ่ง|
+saki|ind|ครั้งหนึ่ง|
+sammā|ind|โดยชอบ|

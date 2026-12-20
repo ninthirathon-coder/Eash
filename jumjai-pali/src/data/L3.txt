@@ -1,0 +1,333 @@
+# ระดับ 3 · คำที่พบบ่อยในพระสูตร
+tathāgata|m|พระตถาคต ผู้เสด็จไปอย่างนั้น|tathā + gata / āgata
+sammāsambodhi|f|พระสัมมาสัมโพธิญาณ การตรัสรู้เองโดยชอบ|
+bodhi|f|ความตรัสรู้ ต้นโพธิ์|√budh
+bodhisatta|m|พระโพธิสัตว์|bodhi + satta
+dhammacakkappavattana|nt|การหมุนธรรมจักรให้เป็นไป|
+desanā|f|เทศนา การแสดงธรรม|√dis
+sāsana|nt|ศาสนา คำสอน|√sās
+vinaya|m|วินัย การแนะนำ ข้อบังคับ|vi + √nī
+sutta|nt|พระสูตร ด้าย|
+piṭaka|nt|ปิฎก ตะกร้า|tipiṭaka = พระไตรปิฎก
+abhidhamma|m|อภิธรรม ธรรมอันยิ่ง|abhi + dhamma
+pariyatti|f|ปริยัติ การเล่าเรียน|
+paṭipatti|f|ปฏิบัติ การปฏิบัติ|
+paṭivedha|m|ปฏิเวธ การรู้แจ้งแทงตลอด|
+pabbajjā|f|บรรพชา การบวช|pa + √vaj
+upasampadā|f|อุปสมบท การบวชเป็นภิกษุ|
+pabbajati|v|บวช ออกบวช|√vaj; pa; pp:pabbajita; ger:pabbajitvā
+pabbajita|m|บรรพชิต ผู้บวชแล้ว|
+gihi|m|คฤหัสถ์ ผู้ครองเรือน|ใช้ gihī ก็ได้
+samaṇa|m|สมณะ ผู้สงบ นักบวช|√sam
+brahmacariya|nt|พรหมจรรย์ การประพฤติประเสริฐ|
+brahma|m:brahma|พรหม|ปฐมา: brahmā
+devaloka|m|เทวโลก|
+brahmaloka|m|พรหมโลก|
+saṃsāra|m|สังสารวัฏ การท่องเที่ยวไป|saṃ + √sar
+vaṭṭa|nt|วัฏฏะ วงเวียน|
+apāya|m|อบาย ที่ปราศจากความเจริญ|
+niraya|m|นรก|
+tiracchāna|m|สัตว์ดิรัจฉาน|
+peta|m|เปรต ผู้ล่วงลับ|
+asura|m|อสูร|
+sagga|m|สวรรค์|
+paraloka|m|โลกหน้า|
+idhaloka|m|โลกนี้|
+gati|f|คติ ที่ไป ภพที่ไปเกิด|√gam
+sugati|f|สุคติ ภพที่ดี|
+duggati|f|ทุคติ ภพที่ชั่ว|
+upapajjati|v|เข้าถึง เกิด|√pad; upa; pp:upapanna
+cavati|v|เคลื่อน จุติ|√cu; pp:cuta
+cuti|f|จุติ การเคลื่อน|
+paṭisandhi|f|ปฏิสนธิ การเกิด|
+āsava|m|อาสวะ กิเลสที่หมักหมม|ā + √su
+kilesa|m|กิเลส เครื่องเศร้าหมอง|√kilis
+nīvaraṇa|nt|นิวรณ์ ธรรมกั้นจิต|
+kāmacchanda|m|ความพอใจในกาม|
+byāpāda|m|พยาบาท ความปองร้าย|
+thīnamiddha|nt|ความหดหู่และเซื่องซึม|
+uddhacca|nt|ความฟุ้งซ่าน|
+kukkucca|nt|ความรำคาญใจ|
+vicikicchā|f|วิจิกิจฉา ความลังเลสงสัย|
+saṃyojana|nt|สังโยชน์ เครื่องผูก|
+anusaya|m|อนุสัย กิเลสที่นอนเนื่อง|
+upādāna|nt|อุปาทาน ความยึดมั่น|
+diṭṭhi|f|ทิฏฐิ ความเห็น|√dis
+sammādiṭṭhi|f|สัมมาทิฏฐิ ความเห็นชอบ|
+micchādiṭṭhi|f|มิจฉาทิฏฐิ ความเห็นผิด|
+saṅkappa|m|ความดำริ|
+sammāsaṅkappa|m|ความดำริชอบ|
+sammāvācā|f|การพูดชอบ|
+sammākammanta|m|การกระทำชอบ|
+sammāājīva|m|การเลี้ยงชีพชอบ|
+sammāvāyāma|m|ความเพียรชอบ|
+sammāsati|f|การระลึกชอบ|
+sammāsamādhi|m|ความตั้งจิตมั่นชอบ|
+vāyāma|m|ความพยายาม ความเพียร|
+viriya|nt|วิริยะ ความเพียร|
+padhāna|nt|ความเพียร|
+appamāda|m|ความไม่ประมาท|
+hiri|f|หิริ ความละอายต่อบาป|
+ottappa|nt|โอตตัปปะ ความเกรงกลัวต่อบาป|
+cāga|m|จาคะ การสละ|
+sacca|nt|ความจริง สัจจะ|
+adhiṭṭhāna|nt|อธิษฐาน ความตั้งใจมั่น|
+nekkhamma|nt|เนกขัมมะ การออกจากกาม|
+pāramī|f|บารมี คุณธรรมที่ทำให้ถึงฝั่ง|
+upāya|m|อุบาย วิธี|
+kosalla|nt|ความฉลาด|
+ñāṇa|nt|ญาณ ความรู้|√ñā
+vipassanā|f|วิปัสสนา การเห็นแจ้ง|vi + √dis
+samatha|m|สมถะ ความสงบ|√sam
+jhāna|nt|ฌาน การเพ่ง|√jhe
+vitakka|m|วิตก ความตรึก|
+vicāra|m|วิจาร ความตรอง|
+pīti|f|ปีติ ความอิ่มใจ|
+ekaggatā|f|ความมีอารมณ์เดียว|
+ārammaṇa|nt|อารมณ์ สิ่งที่จิตยึดหน่วง|
+kammaṭṭhāna|nt|กรรมฐาน ที่ตั้งแห่งการงานทางใจ|
+ānāpānasati|f|อานาปานสติ สติกำหนดลมหายใจ|
+assāsa|m|ลมหายใจเข้า|
+passāsa|m|ลมหายใจออก|
+satipaṭṭhāna|nt|สติปัฏฐาน ที่ตั้งแห่งสติ|
+anupassanā|f|การตามดู|
+sampajañña|nt|สัมปชัญญะ ความรู้ตัว|
+indriya|nt|อินทรีย์ ความเป็นใหญ่ ใหญ่ในหน้าที่|
+bojjhaṅga|m|โพชฌงค์ องค์แห่งการตรัสรู้|
+iddhipāda|m|อิทธิบาท ทางแห่งความสำเร็จ|
+chanda|m|ฉันทะ ความพอใจ|
+vīmaṃsā|f|วิมังสา การไตร่ตรอง|
+abhiññā|f|อภิญญา ความรู้ยิ่ง|
+iddhi|f|ฤทธิ์ ความสำเร็จ|
+vimutti|f|วิมุตติ ความหลุดพ้น|
+nibbidā|f|นิพพิทา ความเบื่อหน่าย|
+virāga|m|วิราคะ ความคลายกำหนัด|
+sotāpanna|m|พระโสดาบัน ผู้ถึงกระแส|
+sakadāgāmi|m|พระสกทาคามี|
+anāgāmi|m|พระอนาคามี|
+arahatta|nt|ความเป็นพระอรหันต์|
+paccekabuddha|m|พระปัจเจกพุทธเจ้า|
+aggasāvaka|m|พระอัครสาวก|
+mahāsāvaka|m|พระมหาสาวก|
+dāyaka|m|ทายก ผู้ให้|
+dāyikā|f|ทายิกา ผู้ให้ (หญิง)|
+paṭiggāhaka|m|ผู้รับ|
+dakkhiṇā|f|ทักษิณา ของทำบุญ|
+cetiya|nt|เจดีย์|
+thūpa|m|สถูป|
+bodhirukkha|m|ต้นโพธิ์|
+gandha|m|กลิ่น ของหอม|
+dhūpa|m|ธูป|
+mālā|f|ดอกไม้ร้อย มาลัย|
+padīpa|m|ประทีป|
+āmisa|nt|อามิส สิ่งของ|
+pūjā|f|การบูชา|
+sakkāra|m|สักการะ|
+gārava|m|ความเคารพ|
+saddhamma|m|พระสัทธรรม ธรรมที่ดี|
+kalyāṇa|adj|ดีงาม|
+kalyāṇamitta|m|กัลยาณมิตร มิตรดี|
+pāpamitta|m|มิตรชั่ว|
+ovāda|m|โอวาท คำสอน|
+anusāsanī|f|คำพร่ำสอน|
+upadesa|m|อุปเทศ คำแนะนำ|
+pañha|m|ปัญหา คำถาม|
+veyyākaraṇa|nt|การพยากรณ์ คำตอบ|
+vacana|nt|คำ ถ้อยคำ|
+gāthā|f|คาถา|
+pada|nt|บท ทาง รอยเท้า|
+akkhara|nt|อักษร|
+sadda|m|เสียง ศัพท์|
+nāda|m|เสียงบันลือ|
+ghosa|m|เสียงกึกก้อง|
+pakati|f|ปกติ ธรรมดา|
+sabhāva|m|สภาวะ ธรรมชาติ|
+lakkhaṇa|nt|ลักษณะ เครื่องหมาย|
+tilakkhaṇa|nt|ไตรลักษณ์|
+aniccatā|f|ความไม่เที่ยง|
+vipariṇāma|m|ความแปรปรวน|
+khaya|m|ความสิ้นไป|
+vaya|m|ความเสื่อม|
+uppāda|m|ความเกิดขึ้น|
+ṭhiti|f|ความตั้งอยู่|
+bhaṅga|m|ความแตกดับ|
+uppajjati|v|เกิดขึ้น|√pad; u; pp:uppanna
+nirujjhati|v|ดับ|√rudh; ni; pp:niruddha
+vayadhamma|adj|มีความเสื่อมเป็นธรรมดา|
+appamādena|ind|ด้วยความไม่ประมาท|ตติยาของ appamāda
+sampādeti|v|ยังกิจให้ถึงพร้อม|√pad; saṃ; sampādetha = จงยังประโยชน์ให้ถึงพร้อม
+bhāveti|v|เจริญ อบรม|√bhū; pp:bhāvita; ger:bhāvetvā
+pajānāti|v|รู้ชัด|√ñā; pa
+vijjati|v|มีอยู่ ปรากฏ|√vid
+samāpajjati|v|เข้า (สมาบัติ)|√pad; saṃ + ā
+viharati|v|อยู่ พักอยู่|√har; vi; ger:viharitvā
+vutta|pp|อันท่านกล่าวแล้ว|√vac
+bhāsita|pp|อันท่านกล่าวแล้ว|√bhās
+desita|pp|อันท่านแสดงแล้ว|√dis
+kata|pp|อันท่านทำแล้ว|√kar
+gata|pp|ไปแล้ว ถึงแล้ว|√gam
+āgata|pp|มาแล้ว|√gam
+diṭṭha|pp|เห็นแล้ว|√dis
+suta|pp|ฟังแล้ว ได้ยินแล้ว|√su
+ñāta|pp|รู้แล้ว|√ñā
+mata|pp|ตายแล้ว|√mar
+jāta|pp|เกิดแล้ว|√jan
+ṭhita|pp|ตั้งอยู่แล้ว|√ṭhā
+nisinna|pp|นั่งแล้ว|√sad
+patta|pp|ถึงแล้ว บรรลุแล้ว|√āp
+laddha|pp|ได้แล้ว|√labh
+dinna|pp|อันเขาให้แล้ว|√dā
+pahīna|pp|ละแล้ว|√hā
+vimutta|pp|หลุดพ้นแล้ว|√muc
+santa|adj|สงบ ระงับ|√sam
+danta|pp|ฝึกแล้ว|√dam
+paṇīta|adj|ประณีต|
+uḷāra|adj|โอฬาร ยิ่งใหญ่|
+gambhīra|adj|ลึกซึ้ง|
+duddasa|adj|เห็นได้ยาก|
+duranubodha|adj|รู้ตามได้ยาก|
+atakkāvacara|adj|ไม่ใช่วิสัยแห่งการตรึก|
+nipuṇa|adj|ละเอียด ละเอียดอ่อน|
+parisuddha|adj|บริสุทธิ์|
+paripuṇṇa|adj|บริบูรณ์|
+kevala|adj|ล้วน ทั้งสิ้น|
+sabbaññū|m|พระสัพพัญญู ผู้รู้สิ่งทั้งปวง|
+dasabala|m|ผู้มีกำลัง 10|
+lokanātha|m|ที่พึ่งของโลก|
+mahākāruṇika|adj|ผู้มีพระกรุณาใหญ่|
+jina|m|พระชินะ ผู้ชนะ|√ji
+muni|m|มุนี ผู้รู้ ผู้สงบ|
+isi|m|ฤษี|
+tāpasa|m|ดาบส|
+paribbājaka|m|ปริพาชก นักบวชนอกศาสนา|
+ājīvaka|m|อาชีวก|
+nigaṇṭha|m|นิครนถ์|
+titthiya|m|เดียรถีย์|
+māra|m|มาร|
+senā|f|กองทัพ เสนา|
+yakkha|m|ยักษ์|
+nāga|m|นาค ช้าง|
+garuḷa|m|ครุฑ|
+gandhabba|m|คนธรรพ์|
+kumbhaṇḍa|m|กุมภัณฑ์|
+sakka|m|ท้าวสักกะ พระอินทร์|
+inda|m|พระอินทร์ ผู้เป็นใหญ่|
+yama|m|พระยม|
+vessavaṇa|m|ท้าวเวสสุวรรณ|
+cakkavatti|m|พระเจ้าจักรพรรดิ|
+mahārāja|m|มหาราช|
+khattiya|m|กษัตริย์|
+vessa|m|แพศย์|
+sudda|m|ศูทร|
+caṇḍāla|m|จัณฑาล|
+kula|nt|ตระกูล สกุล|
+gotta|nt|โคตร|
+vaṃsa|m|วงศ์ เชื้อสาย|
+nāmagotta|nt|ชื่อและโคตร|
+āyasmantu|adj:vant|ผู้มีอายุ (คำเรียกพระภิกษุอย่างยกย่อง)|ปฐมา: āyasmā
+yasa|nt:manas|ยศ เกียรติ|ปฐมา: yaso
+lābha|m|ลาภ|√labh
+alābha|m|ความเสื่อมลาภ|
+nindā|f|นินทา คำติเตียน|
+pasaṃsā|f|สรรเสริญ|
+lokadhamma|m|โลกธรรม|
+sukhī|adj|มีความสุข|
+dukkhī|adj|มีความทุกข์|
+somanassa|nt|โสมนัส ความดีใจ|
+domanassa|nt|โทมนัส ความเสียใจ|
+soka|m|ความเศร้าโศก|
+parideva|m|ความคร่ำครวญ|
+upāyāsa|m|ความคับแค้นใจ|
+bhaya|nt|ภัย ความกลัว|
+abhaya|nt|ความไม่มีภัย|
+upaddava|m|อุปัทวะ อันตราย|
+antarāya|m|อันตราย|
+roga|m|โรค|
+ārogya|nt|ความไม่มีโรค|
+dhanu|nt|ธนู|
+sara|m|ลูกศร|
+asi|m|ดาบ|
+daṇḍa|m|ไม้ ไม้เท้า อาชญา|
+āvudha|nt|อาวุธ|
+yuddha|nt|สงคราม|
+saṅgāma|m|สงคราม|
+vijaya|m|ชัยชนะ|
+parājaya|m|ความพ่ายแพ้|
+jināti|v|ชนะ|√ji; pp:jita; ger:jinitvā
+parājeti|v|ทำให้พ่ายแพ้|
+pīḷeti|v|เบียดเบียน|
+viheṭheti|v|เบียดเบียน|
+hiṃsati|v|เบียดเบียน|√hiṃs
+kujjhati|v|โกรธ|√kudh; pp:kuddha
+kodha|m|ความโกรธ|
+upanāha|m|ความผูกโกรธ|
+makkha|m|ความลบหลู่คุณท่าน|
+issā|f|ความริษยา|
+macchariya|nt|ความตระหนี่|
+māyā|f|มายา ความเจ้าเล่ห์|
+sāṭheyya|nt|ความโอ้อวด|
+thambha|m|ความหัวดื้อ|
+māna|m|มานะ ความถือตัว|
+atimāna|m|ความดูหมิ่นท่าน|
+mada|m|ความมัวเมา|
+vañceti|v|หลอกลวง|
+musā bhaṇati|phr|พูดเท็จ|
+ujuka|adj|ตรง ซื่อตรง|
+mudu|adj|อ่อน อ่อนโยน|
+suvaca|adj|ว่าง่าย|
+anatimānī|adj|ไม่เย่อหยิ่ง|
+santussaka|adj|สันโดษ ยินดีตามมี|
+santuṭṭhi|f|สันโดษ ความยินดีตามมี|
+appiccha|adj|มักน้อย|
+subhara|adj|เลี้ยงง่าย|
+sallahukavutti|adj|ประพฤติเบากายสบาย|
+santindriya|adj|มีอินทรีย์สงบ|
+appagabbha|adj|ไม่คะนอง|
+kulesu ananugiddha|phr|ไม่พัวพันในตระกูลทั้งหลาย|จากกรณียเมตตสูตร
+samācarati|v|ประพฤติ|√car; saṃ + ā
+viññū|adj|ผู้รู้|
+upavadati|v|ติเตียน|√vad; upa
+khemī|adj|มีความเกษม ปลอดภัย|
+khema|nt|ความเกษม ความปลอดภัย|
+tasa|adj|ผู้ยังมีตัณหา ผู้สะดุ้ง|
+thāvara|adj|ผู้มั่นคง (ไม่มีตัณหา)|
+anavasesa|adj|ไม่เหลือ|
+dīgha|adj|ยาว|
+mahanta|adj|ใหญ่|
+majjhima|adj|ปานกลาง|
+rassaka|adj|สั้น|
+aṇuka|adj|ละเอียด เล็ก|
+thūla|adj|หยาบ อ้วน|
+diṭṭha|adj|ที่เห็นแล้ว|
+adiṭṭha|adj|ที่ไม่เห็นแล้ว|
+dūra|adj|ไกล|
+avidūra|adj|ไม่ไกล ใกล้|
+santika|nt|สำนัก ที่ใกล้|
+samīpa|nt|ที่ใกล้|
+bhūta|pp|เกิดแล้ว เป็นแล้ว สัตว์|√bhū
+sambhavesī|adj|ผู้แสวงหาภพที่เกิด|
+nikubbetha|phr|พึงข่มเหง|จากกรณียเมตตสูตร
+atimaññetha|phr|พึงดูหมิ่น|
+paṭighasaññā|f|ความหมายรู้ด้วยความขัดเคือง|
+icche|phr|พึงปรารถนา|สัตตมีของ icchati
+mātā yathā niyaṃ puttaṃ|phr|มารดาถนอมบุตรคนเดียว ฉันใด|จากกรณียเมตตสูตร
+āyusā|phr|ด้วยอายุ|ตติยาของ āyu
+ekaputta|m|บุตรคนเดียว|
+anurakkhati|v|ตามรักษา|√rakkh; anu
+aparimāṇa|adj|ไม่มีประมาณ|
+mānasa|nt|ใจ|
+uddhaṃ|ind|เบื้องบน|
+adho|ind|เบื้องต่ำ|
+tiriyaṃ|ind|ด้านขวาง รอบ|
+asambādha|adj|ไม่คับแคบ|
+asapatta|adj|ไม่มีศัตรู|
+tiṭṭhaṃ|prp|ยืนอยู่|√ṭhā
+caraṃ|prp|เดินอยู่|√car
+sayāno|prp|นอนอยู่|√sī
+yāvatā|ind|เท่าใด ตราบใด|
+vigatamiddha|adj|ปราศจากความง่วง|
+adhiṭṭheyya|phr|พึงตั้งไว้|
+brahmavihāra|m|พรหมวิหาร ธรรมเครื่องอยู่ของพรหม|
+dassanena sampanna|phr|ถึงพร้อมด้วยทัศนะ|
+gabbhaseyya|f|การนอนในครรภ์|
+punareti|phr|มาอีก กลับมาเกิดอีก|

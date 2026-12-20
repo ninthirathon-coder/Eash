@@ -1,0 +1,293 @@
+# ระดับ 4 · ศัพท์ในธรรมบทและชาดก (นิทาน)
+pubbaṅgama|adj|มีสิ่งนั้นเป็นหัวหน้า ไปก่อน|manopubbaṅgamā dhammā = ธรรมทั้งหลายมีใจเป็นหัวหน้า
+seṭṭha|adj|ประเสริฐที่สุด|
+manomaya|adj|สำเร็จแล้วด้วยใจ|
+paduṭṭha|pp|ประทุษร้ายแล้ว|√dus; pa
+pasanna|pp|เลื่อมใสแล้ว|√sad; pa
+anveti|v|ไปตาม ติดตาม|√i; anu
+chāyā|f|เงา|
+anapāyinī|adj|ไม่พรากไป|
+cakka|nt|ล้อ|
+vahati|v|นำไป ลาก|√vah
+akkocchi|phr|ได้ด่าแล้ว|อัชชัตตนีของ akkosati
+akkosati|v|ด่า|√kus; ā
+avadhi|phr|ได้ฆ่าแล้ว ได้ทำร้ายแล้ว|
+ajini|phr|ได้ชนะแล้ว|อัชชัตตนีของ jināti
+ahāsi|phr|ได้ลักไปแล้ว|อัชชัตตนีของ harati
+upanayhati|v|ผูกโกรธ|√nah; upa
+sammati|v|สงบ ระงับ|√sam
+sanantana|adj|เก่าแก่ เป็นของเก่า|esa dhammo sanantano = นี้เป็นธรรมเก่า
+kudācana|ind|ในกาลไหนๆ|
+yamāmase|phr|ย่อมย่อยยับ|
+medhāvī|adj|ผู้มีปัญญา|
+anuṭṭhāna|nt|ความไม่หมั่น|
+appamatta|adj|ไม่ประมาท|
+pamatta|adj|ประมาท|
+amata|nt|อมตะ ความไม่ตาย|
+maccu|m|มัจจุ ความตาย|
+uṭṭhāna|nt|ความหมั่น ความขยัน|
+uṭṭhānavantu|adj:vant|ผู้มีความหมั่น|
+satimantu|adj:vant|ผู้มีสติ|ปฐมา: satimā
+sucikamma|adj|มีการงานสะอาด|
+nisammakārī|adj|ใคร่ครวญแล้วจึงทำ|
+saññata|adj|ผู้สำรวม|
+dhammajīvī|adj|ผู้เลี้ยงชีพโดยธรรม|
+yasassī|adj|ผู้มียศ|
+dīpa|m|เกาะ ที่พึ่ง|
+ogha|m|ห้วงน้ำ โอฆะ|
+abhikīrati|v|ท่วมทับ|
+phandana|adj|ดิ้นรน กวัดแกว่ง|
+capala|adj|กลับกลอก|
+durakkha|adj|รักษาได้ยาก|
+dunnivāraya|adj|ห้ามได้ยาก|
+usukāra|m|ช่างศร|
+tejana|nt|ลูกศร|
+ujuṃ karoti|phr|ทำให้ตรง ดัด|
+duddama|adj|ฝึกได้ยาก|
+dama|m|การฝึก|
+damatha|m|การฝึก|
+sukhāvaha|adj|นำสุขมาให้|
+ghaṭa|m|หม้อ ตุ่ม|
+kumbha|m|หม้อ|
+pupphati|v|บาน|
+bhamara|m|ผึ้ง แมลงภู่|
+rasa|m|รส|
+vaṇṇagandha|m|สีและกลิ่น|
+anupaghāta|adj|ไม่ทำลาย|
+cira|adj|นาน|
+dīgha|adj|ยาว|
+jāgara|adj|ตื่นอยู่|
+yojana|nt|โยชน์|
+bāla|m|คนพาล|
+saddhamma|m|สัทธรรม|
+avijānanta|prp|ไม่รู้อยู่|
+paṇḍitamānī|adj|สำคัญตนว่าเป็นบัณฑิต|
+dabbī|f|ทัพพี|
+sūparasa|m|รสแกง|
+muhutta|m|ครู่หนึ่ง|
+payirupāsati|v|เข้าไปนั่งใกล้|√ās; pari + upa
+viññāpeti|v|ทำให้รู้|
+nidhi|m|ขุมทรัพย์|
+nidhīnaṃ pavattāraṃ|phr|ผู้บอกขุมทรัพย์|
+vajjadassī|adj|ผู้ชี้โทษ|
+niggayhavādī|adj|ผู้กล่าวข่ม|
+seyya|adj|ประเสริฐกว่า|
+pāpiyo|adj|เลวกว่า|
+sela|m|ภูเขาหิน|
+ekaghana|adj|เป็นแท่งทึบ|
+samīrati|v|หวั่นไหว|
+nindāpasaṃsā|f|ความนินทาและสรรเสริญ|
+rahada|m|ห้วงน้ำ|
+vippasanna|adj|ใสสะอาด|
+anāvila|adj|ไม่ขุ่นมัว|
+pāragāmī|adj|ผู้ไปถึงฝั่ง|
+pāra|nt|ฝั่ง ฝั่งโน้น|
+tīra|nt|ฝั่ง|
+orapāra|nt|ฝั่งนี้และฝั่งโน้น|
+sahassa|num|พัน|
+anatthapada|adj|ประกอบด้วยบทไร้ประโยชน์|
+upasammati|v|สงบ|√sam; upa
+saṅgāme|phr|ในสงคราม|สัตตมีของ saṅgāma
+jeyya|phr|พึงชนะ|
+jaya|m|ชัยชนะ|
+jita|pp|ชนะแล้ว|√ji
+attadanta|adj|ผู้ฝึกตนแล้ว|
+vassasata|nt|ร้อยปี|
+jīve|phr|พึงเป็นอยู่|สัตตมีของ jīvati
+ekāha|nt|วันเดียว|
+jīvita|nt|ชีวิต|
+seyyo|adj|ประเสริฐกว่า|
+dussīla|adj|ทุศีล ไม่มีศีล|
+asamāhita|adj|ไม่มีจิตตั้งมั่น|
+abhittharetha|phr|พึงรีบเร่ง|
+kalyāṇe|phr|ในความดี|
+nivāraye|phr|พึงห้าม|
+kubbetha|phr|พึงทำ|
+punappunaṃ|ind|บ่อยๆ|
+chanda|m|ความพอใจ|
+uccaya|m|การสะสม|
+tasanti|phr|ย่อมสะดุ้ง|
+daṇḍassa|phr|ต่ออาชญา|
+attānaṃ upamaṃ katvā|phr|ทำตนให้เป็นอุปมา|
+upamā|f|อุปมา การเปรียบเทียบ|
+ghāteti|v|ทำให้ฆ่า ฆ่า|√han
+sukhakāma|adj|ใคร่สุข|
+jiṇṇa|pp|แก่แล้ว คร่ำคร่าแล้ว|√jar
+sakaṭa|nt|เกวียน|
+ratha|m|รถ|
+citta|adj|วิจิตร งดงาม|
+upeti|v|เข้าถึง|√i; upa
+satañca dhammo na jaraṃ upeti|phr|ธรรมของสัตบุรุษไม่เข้าถึงความแก่|
+appassuta|adj|มีการสดับน้อย|
+balivadda|m|โคพลิพัท โคถึก|
+jīrati|v|แก่ คร่ำคร่า|√jar
+gahakāraka|m|นายช่างผู้สร้างเรือน (ตัณหา)|
+gavesanta|prp|แสวงหาอยู่|
+anibbisanta|prp|ไม่พบอยู่|
+sandhāvati|v|แล่นไป ท่องเที่ยวไป|√dhāv; saṃ
+phāsukā|f|ซี่โครง กลอนเรือน|
+bhagga|pp|หักแล้ว|
+gahakūṭa|nt|ยอดเรือน|
+visaṅkhata|pp|ถูกรื้อแล้ว|
+visaṅkhāra|m|ธรรมที่ปราศจากสังขาร|
+khaya|m|ความสิ้น|
+ajjhagā|phr|ถึงแล้ว บรรลุแล้ว|
+attahi attano nātho|phr|ตนแลเป็นที่พึ่งของตน|
+nātha|m|ที่พึ่ง|
+sudanta|adj|ฝึกดีแล้ว|
+dullabha|adj|หาได้ยาก|
+kiccha|adj|ยาก ลำบาก|
+manussapaṭilābha|m|การได้อัตภาพเป็นมนุษย์|
+maccānaṃ|phr|ของสัตว์ผู้ต้องตาย|ฉัฏฐี พหู ของ macca
+macca|m|สัตว์ผู้จะต้องตาย|
+saddhammassavana|nt|การฟังพระสัทธรรม|
+buddhānaṃ uppāda|phr|ความเกิดขึ้นแห่งพระพุทธเจ้าทั้งหลาย|
+sabbapāpassa akaraṇaṃ|phr|การไม่ทำบาปทั้งปวง|
+akaraṇa|nt|การไม่ทำ|
+kusalassa upasampadā|phr|การยังกุศลให้ถึงพร้อม|
+sacittapariyodapana|nt|การทำจิตของตนให้ผ่องใส|
+buddhānusāsana|nt|คำสอนของพระพุทธเจ้าทั้งหลาย|
+khantī paramaṃ tapo|phr|ความอดทนเป็นตบะอย่างยิ่ง|
+tapa|nt:manas|ตบะ ความเพียรเผากิเลส|ปฐมา: tapo
+titikkhā|f|ความอดกลั้น|
+parama|adj|อย่างยิ่ง|
+anūpavāda|m|การไม่กล่าวร้าย|
+anūpaghāta|m|การไม่ทำร้าย|
+pātimokkha|nt|ปาติโมกข์|
+saṃvara|m|ความสำรวม|
+mattaññutā|f|ความรู้จักประมาณ|
+bhatta|nt|ภัตตาหาร|
+panta|adj|สงัด|
+sayanāsana|nt|ที่นอนและที่นั่ง|
+adhicitta|nt|จิตอันยิ่ง|
+āyoga|m|การประกอบ ความเพียร|
+jighacchā|f|ความหิว|
+parama|adj|อย่างยิ่ง|
+ārogyaparamā lābhā|phr|ความไม่มีโรคเป็นลาภอย่างยิ่ง|
+santuṭṭhiparamaṃ dhanaṃ|phr|ความสันโดษเป็นทรัพย์อย่างยิ่ง|
+vissāsa|m|ความคุ้นเคย|
+vissāsaparamā ñātī|phr|ความคุ้นเคยเป็นญาติอย่างยิ่ง|
+nibbānaṃ paramaṃ sukhaṃ|phr|นิพพานเป็นสุขอย่างยิ่ง|
+natthi santiparaṃ sukhaṃ|phr|สุขอื่นยิ่งกว่าความสงบไม่มี|
+natthi|v|ไม่มี|na + atthi
+piyato|phr|จากของรัก|ปัญจมีของ piya
+jāyati|v|เกิด|√jan; pp:jāta
+taṇhāya jāyatī soko|phr|ความโศกเกิดแต่ตัณหา|
+akkodha|m|ความไม่โกรธ|
+asādhu|adj|ไม่ดี|
+kadariya|m|คนตระหนี่|
+alika|nt|คำเท็จ|
+porāṇa|adj|เก่า มีมาแต่โบราณ|
+nindita|pp|ถูกนินทาแล้ว|
+dhota|pp|ล้างแล้ว|
+mala|nt|มลทิน สนิม|
+ayasa|nt|สนิมเหล็ก ความเสื่อมยศ|
+kammāra|m|ช่างเหล็ก|
+rajata|nt|เงิน|
+niddhamati|v|กำจัด ไล่ออก|
+avijjā paramaṃ malaṃ|phr|อวิชชาเป็นมลทินอย่างยิ่ง|
+gedha|m|ความกำหนัด|
+tāṇa|nt|ที่ต้านทาน|
+gharāvāsa|m|การอยู่ครองเรือน|
+sambādha|m|ความคับแคบ|
+rajāpatha|m|ทางมาแห่งธุลี|
+abbhokāsa|m|ที่แจ้ง|
+saṅkhāta|pp|รู้แล้ว ทราบแล้ว|
+ākiñcañña|nt|ความไม่มีกังวล|
+pīṭhasappī|m|คนง่อยเปลี้ย|
+jātaka|nt|ชาดก เรื่องในชาติก่อน|
+atīta|adj|ล่วงแล้ว อดีต|atīte = ในอดีต
+anāgata|adj|ยังไม่มา อนาคต|
+paccuppanna|adj|เกิดขึ้นเฉพาะ ปัจจุบัน|
+bārāṇasī|f|เมืองพาราณสี|
+brahmadatta|m|พระเจ้าพรหมทัต|
+rajjaṃ kāreti|phr|ครองราชสมบัติ|
+nibbatti|f|การเกิด|
+nibbattati|v|บังเกิด เกิด|√vatt; ni; pp:nibbatta
+vayappatta|adj|ถึงวัยแล้ว|
+takkasilā|f|เมืองตักกสิลา|
+sippa|nt|ศิลปะ วิชาชีพ|
+disāpāmokkha|adj|มีชื่อเสียงทั่วทิศ|
+ācariyabhāga|m|ส่วนของอาจารย์ ค่าครู|
+antevāsī|m|อันเตวาสิก ศิษย์|
+māṇava|m|มาณพ ชายหนุ่ม|
+kumārikā|f|เด็กหญิง สาวน้อย|
+dhanu|nt|ธนู|
+luddaka|m|พราน|
+pāsa|m|บ่วง|
+jāla|nt|ข่าย ตาข่าย|
+sakuṇika|m|คนจับนก|
+vānara|m|ลิง|
+kumbhīla|m|จระเข้|
+susumāra|m|จระเข้ ปลาโลมา|
+siṅgāla|m|สุนัขจิ้งจอก|
+kukkura|m|สุนัข|
+ghoṭaka|m|ม้า|
+oṭṭha|m|อูฐ|
+gadrabha|m|ลา|
+kapota|m|นกพิราบ|
+suka|m|นกแก้ว|
+vaka|m|หมาป่า|
+mahiṃsa|m|ควาย|
+eḷaka|m|แพะ แกะ|
+kaṇṭaka|m|หนาม|
+latā|f|เถาวัลย์|
+taḷāka|m|สระน้ำ|
+pokkharaṇī|f|สระบัว|
+kūpa|m|บ่อน้ำ|
+nāvā|f|เรือ|
+setu|m|สะพาน|
+upāya|m|อุบาย|
+paññavantu|adj:vant|ผู้มีปัญญา|ปฐมา: paññavā
+mūḷha|adj|หลง โง่|
+lola|adj|โลเล ละโมบ|
+luddha|adj|โลภ|
+kodhana|adj|มักโกรธ|
+saṭha|adj|โอ้อวด เจ้าเล่ห์|
+dhutta|m|นักเลง|
+akkhadhutta|m|นักเลงสะกา|
+pāpaka|adj|ลามก ชั่ว|
+dhammika|adj|ประกอบด้วยธรรม|
+adhammika|adj|ไม่ประกอบด้วยธรรม|
+rājadhamma|m|ราชธรรม ธรรมของพระราชา|
+dasavidha|adj|มีสิบอย่าง|
+cintā|f|ความคิด|
+manta|m|มนต์|
+osadha|nt|ยา โอสถ|
+vijjādhara|m|วิทยาธร|
+nimitta|nt|นิมิต เครื่องหมาย|
+supina|m|ความฝัน|
+nemittaka|m|หมอดู|
+pātarāsa|m|อาหารเช้า|
+sāyamāsa|m|อาหารเย็น|
+uyyāna|nt|อุทยาน สวน|
+pāsāda|m|ปราสาท|
+antepura|nt|พระราชวังชั้นใน|
+dvārapāla|m|นายประตู|
+senāpati|m|เสนาบดี แม่ทัพ|
+purohita|m|ปุโรหิต|
+amaccaputta|m|บุตรอำมาตย์|
+rājaputta|m|ราชบุตร|
+rājadhītu|f:matu|ราชธิดา|ปฐมา: rājadhītā
+aggamahesī|f|อัครมเหสี|
+paricāraka|m|ผู้รับใช้|
+bhojanasālā|f|โรงอาหาร|
+sālā|f|ศาลา โรง|
+vīthi|f|ถนน|
+āpaṇa|m|ร้านค้า ตลาด|
+bhaṇḍa|nt|สิ่งของ สินค้า|
+mūla|nt|ราคา ทุน|
+iṇa|nt|หนี้|
+vaḍḍhi|f|ความเจริญ ดอกเบี้ย|
+pahūta|adj|มาก|
+daḷidda|adj|ยากจน|
+kapaṇa|m|คนกำพร้า คนยากไร้|
+addhika|m|คนเดินทาง|
+vanibbaka|m|วณิพก ผู้ขอ|
+yācaka|m|ยาจก ผู้ขอ|
+yācati|v|ขอ|√yāc
+pattheti|v|ปรารถนา|
+āsā|f|ความหวัง|
+patthanā|f|ความปรารถนา|
+paṇidhi|m|ความตั้งใจ|
+abhinīhāra|m|ความปรารถนาอันแรงกล้า|

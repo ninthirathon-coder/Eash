@@ -1,0 +1,240 @@
+# ระดับ 6 · อภิธรรมและศัพท์ไวยากรณ์บาลี (ขั้นสูง)
+paramattha|m|ปรมัตถ์ ความจริงขั้นสูงสุด|
+paramatthadhamma|m|ปรมัตถธรรม ธรรมที่เป็นความจริงสูงสุด|
+paññatti|f|บัญญัติ สิ่งที่ตั้งชื่อเรียก|
+sammuti|f|สมมติ|
+sammutisacca|nt|สมมติสัจจะ ความจริงโดยสมมติ|
+cetasika|nt|เจตสิก ธรรมที่ประกอบกับจิต|
+cittuppāda|m|ความเกิดขึ้นแห่งจิต|
+kāmāvacara|adj|กามาวจร ท่องเที่ยวในกามภูมิ|
+rūpāvacara|adj|รูปาวจร|
+arūpāvacara|adj|อรูปาวจร|
+bhūmi|f|ภูมิ ชั้น ระดับ|
+kiriyā|f|กิริยา (จิตที่ไม่ให้ผล)|
+abyākata|adj|อัพยากฤต ไม่เป็นกุศลไม่เป็นอกุศล|
+sahetuka|adj|มีเหตุ|
+ahetuka|adj|ไม่มีเหตุ|
+somanassasahagata|adj|ประกอบด้วยโสมนัส|
+upekkhāsahagata|adj|ประกอบด้วยอุเบกขา|
+ñāṇasampayutta|adj|ประกอบด้วยญาณ|
+ñāṇavippayutta|adj|ไม่ประกอบด้วยญาณ|
+asaṅkhārika|adj|ไม่มีการชักชวน|
+sasaṅkhārika|adj|มีการชักชวน|
+diṭṭhigatasampayutta|adj|ประกอบด้วยความเห็นผิด|
+paṭighasampayutta|adj|ประกอบด้วยความขัดเคือง|
+uddhaccasampayutta|adj|ประกอบด้วยความฟุ้งซ่าน|
+vicikicchāsampayutta|adj|ประกอบด้วยความสงสัย|
+sabbacittasādhāraṇa|adj|ที่ทั่วไปแก่จิตทุกดวง|
+pakiṇṇaka|adj|เบ็ดเตล็ด ที่เกิดได้บางจิต|
+aññasamāna|adj|อัญญสมานะ เข้าได้กับจิตอื่น|
+sobhana|adj|งาม (เจตสิกฝ่ายดี)|
+cetanā|f|เจตนา ความจงใจ|
+jīvitindriya|nt|ชีวิตินทรีย์|
+adhimokkha|m|อธิโมกข์ ความตัดสินใจ|
+tatramajjhattatā|f|ตัตรมัชฌัตตตา ความเป็นกลาง|
+kāyapassaddhi|f|ความสงบแห่งกองเจตสิก|
+lahutā|f|ความเบา|
+mudutā|f|ความอ่อน|
+kammaññatā|f|ความควรแก่การงาน|
+pāguññatā|f|ความคล่องแคล่ว|
+ujukatā|f|ความซื่อตรง|
+virati|f|วิรตี การงดเว้น|
+ahirika|nt|ความไม่ละอายต่อบาป|
+anottappa|nt|ความไม่เกรงกลัวต่อบาป|
+rūpakalāpa|m|กลุ่มรูป|
+mahābhūtarūpa|nt|มหาภูตรูป|
+upādārūpa|nt|อุปาทายรูป รูปที่อาศัยมหาภูต|
+pasādarūpa|nt|ปสาทรูป|
+visayarūpa|nt|วิสยรูป รูปที่เป็นอารมณ์|
+bhāvarūpa|nt|ภาวรูป รูปที่ทำให้เป็นเพศ|
+hadayavatthu|nt|หทยวัตถุ ที่ตั้งแห่งจิต|
+ojā|f|โอชา อาหารรูป|
+viññatti|f|วิญญัติ การให้รู้ความหมาย|
+kāyaviññatti|f|กายวิญญัติ|
+vacīviññatti|f|วจีวิญญัติ|
+vīthi|f|วิถี ทางเดินของจิต|
+cittavīthi|f|วิถีจิต|
+bhavaṅga|nt|ภวังค์ องค์แห่งภพ|
+āvajjana|nt|อาวัชชนะ การรำพึงถึงอารมณ์|
+sampaṭicchana|nt|สัมปฏิจฉนะ การรับอารมณ์|
+santīraṇa|nt|สันตีรณะ การพิจารณาอารมณ์|
+voṭṭhabbana|nt|โวฏฐัพพนะ การตัดสินอารมณ์|
+javana|nt|ชวนะ การเสพอารมณ์|
+tadārammaṇa|nt|ตทาลัมพนะ การรับอารมณ์ต่อ|
+paṭisandhicitta|nt|ปฏิสนธิจิต|
+cuticitta|nt|จุติจิต|
+paṭṭhāna|nt|ปัฏฐาน ปัจจัย 24|
+hetupaccaya|m|เหตุปัจจัย|
+ārammaṇapaccaya|m|อารัมมณปัจจัย|
+adhipatipaccaya|m|อธิปติปัจจัย|
+anantarapaccaya|m|อนันตรปัจจัย|
+sahajātapaccaya|m|สหชาตปัจจัย|
+nissayapaccaya|m|นิสสยปัจจัย|
+kammapaccaya|m|กัมมปัจจัย|
+āhārapaccaya|m|อาหารปัจจัย|
+adhipati|m|อธิบดี ความเป็นใหญ่|
+kalāpa|m|กลุ่ม หมวด|
+vatthu|nt|วัตถุ เรื่อง ที่ตั้ง|
+dvāra|nt|ทวาร ทาง|
+kicca|nt|กิจ หน้าที่|
+lakkhaṇa|nt|ลักษณะ|
+rasa|m|รสะ กิจ หน้าที่|
+paccupaṭṭhāna|nt|ปัจจุปัฏฐาน อาการปรากฏ|
+padaṭṭhāna|nt|ปทัฏฐาน เหตุใกล้|
+saddāvalī|f|ชุดศัพท์|
+vyākaraṇa|nt|ไวยากรณ์|
+akkharavidhi|m|อักขรวิธี|
+sara|m|สระ|
+byañjana|nt|พยัญชนะ|
+vagga|m|วรรค หมวด|
+avagga|m|อวรรค พยัญชนะนอกวรรค|
+ghosa|adj|โฆสะ มีเสียงก้อง|
+aghosa|adj|อโฆสะ ไม่มีเสียงก้อง|
+sithila|adj|สิถิล เสียงเบา|
+dhanita|adj|ธนิต เสียงหนัก (มีลม)|
+niggahita|nt|นิคหิต (ํ)|
+sandhi|m|สนธิ การต่อเสียง|
+lopa|m|โลปะ การลบ|
+āgama|m|อาคมะ การลงอักษรเพิ่ม|
+vikāra|m|วิการะ การเปลี่ยนรูป|
+nāmasadda|m|นามศัพท์|
+nāmanāma|nt|นามนาม|
+guṇanāma|nt|คุณนาม|
+sabbanāma|nt|สัพพนาม|
+liṅga|nt|ลิงค์ เพศทางไวยากรณ์|
+pulliṅga|nt|ปุงลิงค์ เพศชาย|
+itthiliṅga|nt|อิตถีลิงค์ เพศหญิง|
+napuṃsakaliṅga|nt|นปุงสกลิงค์|
+vacana|nt|วจนะ พจน์|
+ekavacana|nt|เอกวจนะ เอกพจน์|
+bahuvacana|nt|พหุวจนะ พหูพจน์|
+vibhatti|f|วิภัตติ|
+paṭhamā|f|ปฐมาวิภัตติ|
+dutiyā|f|ทุติยาวิภัตติ|
+tatiyā|f|ตติยาวิภัตติ|
+catutthī|f|จตุตถีวิภัตติ|
+pañcamī|f|ปัญจมีวิภัตติ|
+chaṭṭhī|f|ฉัฏฐีวิภัตติ|
+sattamī|f|สัตตมีวิภัตติ|
+ālapana|nt|อาลปนะ คำร้องเรียก|
+kāraka|nt|การก หน้าที่ของนามในประโยค|
+kattu|m:satthu|ผู้ทำ (กัตตุการก)|ปฐมา: kattā
+kamma|nt|กรรม (กัมมการก)|
+karaṇa|nt|เครื่องมือ (กรณการก)|
+sampadāna|nt|ผู้รับ (สัมปทานการก)|
+apādāna|nt|แดนเกิด จุดเริ่ม (อปาทานการก)|
+okāsa|m|โอกาส ที่ตั้ง (โอกาสการก)|
+sāmī|m|เจ้าของ (สามีสัมพันธะ)|
+ākhyāta|nt|อาขยาต คำกริยา|
+kāla|m|กาล|
+vattamānā|f|วัตตมานา ปัจจุบันกาล|
+pañcamī|f|ปัญจมี (วิภัตติอาขยาต) คำสั่ง|
+sattamī|f|สัตตมี (วิภัตติอาขยาต) ความควร|
+parokkhā|f|ปโรกขา อดีตที่ล่วงลับ|
+hiyyattanī|f|หิยยัตตนี อดีตเมื่อวาน|
+ajjatanī|f|อัชชัตตนี อดีตวันนี้|
+bhavissantī|f|ภวิสสันติ อนาคตกาล|
+kālātipatti|f|กาลาติปัตติ (ถ้า…จัก…)|
+pada|nt|บท (ในอาขยาต)|
+parassapada|nt|ปรัสสบท|
+attanopada|nt|อัตตโนบท|
+purisa|m|บุรุษ (ในไวยากรณ์)|
+paṭhamapurisa|m|ปฐมบุรุษ|
+majjhimapurisa|m|มัชฌิมบุรุษ|
+uttamapurisa|m|อุตตมบุรุษ|
+vācaka|nt|วาจก|
+kattuvācaka|nt|กัตตุวาจก|
+kammavācaka|nt|กัมมวาจก|
+bhāvavācaka|nt|ภาววาจก|
+hetukattuvācaka|nt|เหตุกัตตุวาจก|
+dhātu|m|ธาตุ รากศัพท์|
+paccaya|m|ปัจจัย คำเติมท้าย|
+kita|m|กิตก์|
+kitaka|nt|กิตก์|
+nāmakita|nt|นามกิตก์|
+kiriyākita|nt|กิริยากิตก์|
+taddhita|m|ตัทธิต|
+samāsa|m|สมาส|
+kammadhāraya|m|กัมมธารยสมาส|
+digu|m|ทิคุสมาส|
+tappurisa|m|ตัปปุริสสมาส|
+dvanda|m|ทวันทวสมาส|
+abyayībhāva|m|อัพยยีภาวสมาส|
+bahubbīhi|m|พหุพพีหิสมาส|
+upasagga|m|อุปสรรค|
+nipāta|m|นิบาต|
+abyaya|nt|อัพยยศัพท์|
+saṅkhyā|f|สังขยา|
+vākya|nt|ประโยค|
+sambandha|m|สัมพันธ์|
+yojanā|f|โยชนา การเรียงประโยค|
+atthavaṇṇanā|f|การพรรณนาความ|
+anvaya|m|อันวยะ การเชื่อม|
+ādi|m|อาทิ เป็นต้น|
+ādīnava|m|อาทีนวะ โทษ|
+ānisaṃsa|m|อานิสงส์|
+nissaraṇa|nt|นิสสรณะ เครื่องสลัดออก|
+assāda|m|อัสสาทะ คุณ ความพอใจ|
+pariññā|f|ปริญญา การกำหนดรู้|
+pahāna|nt|ปหานะ การละ|
+sacchikiriyā|f|การทำให้แจ้ง|
+pariññeyya|adj|ควรกำหนดรู้|
+pahātabba|adj|ควรละ|
+sacchikātabba|adj|ควรทำให้แจ้ง|
+bhāvetabba|adj|ควรเจริญ|
+kiccañāṇa|nt|กิจญาณ|
+katañāṇa|nt|กตญาณ|
+saccañāṇa|nt|สัจจญาณ|
+parivaṭṭa|m|ปริวัฏ รอบ|
+dvādasākāra|adj|มีอาการ 12|
+cakkhukaraṇī|adj|ทำให้เกิดจักษุ|
+ñāṇakaraṇī|adj|ทำให้เกิดญาณ|
+upasama|m|ความสงบ|
+sambodha|m|ความตรัสรู้|
+anusota|adj|ตามกระแส|
+paṭisota|adj|ทวนกระแส|
+paṭisotagāmī|adj|ไปทวนกระแส|
+dhammacakkhu|nt|ดวงตาเห็นธรรม|
+virajaṃ vītamalaṃ|phr|ปราศจากธุลี ปราศจากมลทิน|
+yaṃ kiñci samudayadhammaṃ|phr|สิ่งใดสิ่งหนึ่งมีความเกิดขึ้นเป็นธรรมดา|
+sabbaṃ taṃ nirodhadhammaṃ|phr|สิ่งนั้นทั้งปวงมีความดับไปเป็นธรรมดา|
+aññāsi|phr|ได้รู้แล้ว|
+aññāsikoṇḍañña|m|พระอัญญาโกณฑัญญะ|
+pañcavaggiya|m|ปัญจวัคคีย์|
+isipatana|nt|ป่าอิสิปตนะ|
+migadāya|m|ป่าเป็นที่ให้อภัยแก่เนื้อ|
+uruvelā|f|ตำบลอุรุเวลา|
+nerañjarā|f|แม่น้ำเนรัญชรา|
+kapilavatthu|nt|กรุงกบิลพัสดุ์|
+lumbinī|f|ลุมพินีวัน|
+kusinārā|f|เมืองกุสินารา|
+rājagaha|nt|กรุงราชคฤห์|
+sāvatthī|f|เมืองสาวัตถี|
+vesālī|f|เมืองเวสาลี|
+jetavana|nt|เชตวัน|
+veḷuvana|nt|เวฬุวัน|
+gijjhakūṭa|m|เขาคิชฌกูฏ|
+sāriputta|m|พระสารีบุตร|
+moggallāna|m|พระโมคคัลลานะ|
+ānanda|m|พระอานนท์|
+mahākassapa|m|พระมหากัสสปะ|
+upāli|m|พระอุบาลี|
+rāhula|m|พระราหุล|
+anāthapiṇḍika|m|อนาถบิณฑิกเศรษฐี|
+visākhā|f|นางวิสาขา|
+mahāpajāpatī|f|พระนางมหาปชาบดี|
+yasodharā|f|พระนางยโสธรา|
+suddhodana|m|พระเจ้าสุทโธทนะ|
+siddhattha|m|เจ้าชายสิทธัตถะ|
+devadatta|m|พระเทวทัต|
+aṅgulimāla|m|องคุลิมาล|
+bimbisāra|m|พระเจ้าพิมพิสาร|
+pasenadi|m|พระเจ้าปเสนทิโกศล|
+ajātasattu|m|พระเจ้าอชาตศัตรู|
+asoka|m|พระเจ้าอโศก ไม่มีโศก|
+saṅgāyanā|f|สังคายนา การสวดพร้อมกัน|
+theravāda|m|เถรวาท|
+vohāra|m|โวหาร ถ้อยคำ|
+nirutti|f|นิรุตติ ภาษา|
+māgadhī|f|ภาษามคธ (บาลี)|
+pāḷi|f|บาลี พระพุทธพจน์ แถว|

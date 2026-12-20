@@ -1,0 +1,162 @@
+# headword|ประโยคบาลี 1|คำแปล 1|ประโยคบาลี 2|คำแปล 2
+buddha|Buddhaṃ saraṇaṃ gacchāmi.|ข้าพเจ้าถึงพระพุทธเจ้าว่าเป็นที่พึ่ง|Buddho bhagavā lokassa nātho.|พระพุทธเจ้าเป็นที่พึ่งของโลก
+dhamma|Dhammaṃ saraṇaṃ gacchāmi.|ข้าพเจ้าถึงพระธรรมว่าเป็นที่พึ่ง|Dhammo have rakkhati dhammacāriṃ.|ธรรมแลย่อมรักษาผู้ประพฤติธรรม
+saṅgha|Saṅghaṃ saraṇaṃ gacchāmi.|ข้าพเจ้าถึงพระสงฆ์ว่าเป็นที่พึ่ง|Sukhā saṅghassa sāmaggī.|ความพร้อมเพรียงของหมู่ให้เกิดสุข
+namo|Namo tassa bhagavato arahato sammāsambuddhassa.|ขอนอบน้อมแด่พระผู้มีพระภาคเจ้า พระอรหันต์ ผู้ตรัสรู้เองโดยชอบ||
+bhagavantu|Iti pi so bhagavā arahaṃ sammāsambuddho.|แม้เพราะเหตุนี้ พระผู้มีพระภาคเจ้านั้นเป็นพระอรหันต์ ตรัสรู้เองโดยชอบ|Bhagavā sāvatthiyaṃ viharati.|พระผู้มีพระภาคเจ้าประทับอยู่ในเมืองสาวัตถี
+saraṇa|Dutiyampi buddhaṃ saraṇaṃ gacchāmi.|แม้ครั้งที่สอง ข้าพเจ้าถึงพระพุทธเจ้าว่าเป็นที่พึ่ง|Attā hi attano nātho, ko hi nātho paro siyā.|ตนแลเป็นที่พึ่งของตน คนอื่นใครเล่าจะเป็นที่พึ่งได้
+gacchati|Bhikkhu gāmaṃ gacchati.|ภิกษุไปสู่หมู่บ้าน|Mayaṃ vihāraṃ gacchāma.|เราทั้งหลายไปวัด
+pāṇātipāta|Pāṇātipātā veramaṇī sikkhāpadaṃ samādiyāmi.|ข้าพเจ้าขอสมาทานสิกขาบท คือเจตนาเป็นเหตุงดเว้นจากการฆ่าสัตว์||
+adinnādāna|Adinnādānā veramaṇī sikkhāpadaṃ samādiyāmi.|ข้าพเจ้าขอสมาทานสิกขาบท คือเจตนาเป็นเหตุงดเว้นจากการลักทรัพย์||
+kāmesumicchācāra|Kāmesumicchācārā veramaṇī sikkhāpadaṃ samādiyāmi.|ข้าพเจ้าขอสมาทานสิกขาบท คือเจตนาเป็นเหตุงดเว้นจากการประพฤติผิดในกาม||
+musāvāda|Musāvādā veramaṇī sikkhāpadaṃ samādiyāmi.|ข้าพเจ้าขอสมาทานสิกขาบท คือเจตนาเป็นเหตุงดเว้นจากการพูดเท็จ||
+surā|Surāmerayamajjapamādaṭṭhānā veramaṇī sikkhāpadaṃ samādiyāmi.|ข้าพเจ้าขอสมาทานสิกขาบท คือเจตนาเป็นเหตุงดเว้นจากการดื่มน้ำเมาอันเป็นที่ตั้งแห่งความประมาท||
+sīla|Sīlena sugatiṃ yanti.|ชนทั้งหลายย่อมไปสู่สุคติเพราะศีล|Sīlaṃ loke anuttaraṃ.|ศีลเป็นสิ่งยอดเยี่ยมในโลก
+loka|Sabbe sattā loke vasanti.|สัตว์ทั้งปวงอยู่ในโลก|Lokassa anto natthi.|ที่สุดของโลกไม่มี (มองไม่เห็น)
+satthu|Satthā devamanussānaṃ.|พระองค์เป็นศาสดาของเทวดาและมนุษย์ทั้งหลาย|Satthā dhammaṃ deseti.|พระศาสดาทรงแสดงธรรม
+deva|Devā ca manussā ca buddhaṃ vandanti.|ทั้งเทวดาและมนุษย์กราบไหว้พระพุทธเจ้า||
+svākkhāta|Svākkhāto bhagavatā dhammo.|พระธรรมอันพระผู้มีพระภาคเจ้าตรัสไว้ดีแล้ว||
+ehipassika|Ehipassiko opanayiko.|ควรเรียกให้มาดู ควรน้อมเข้ามาในตน||
+supaṭipanna|Supaṭipanno bhagavato sāvakasaṅgho.|สงฆ์สาวกของพระผู้มีพระภาคเจ้าเป็นผู้ปฏิบัติดีแล้ว||
+puñña|Anuttaraṃ puññakkhettaṃ lokassa.|เป็นเนื้อนาบุญของโลก ไม่มีนาบุญอื่นยิ่งกว่า|Puññaṃ kareyya.|พึงทำบุญ
+sabba|Sabbe sattā sukhitā hontu.|ขอสัตว์ทั้งปวงจงเป็นสุขเถิด|Sabbe saṅkhārā aniccā.|สังขารทั้งปวงไม่เที่ยง
+satta|Sabbe sattā averā hontu.|ขอสัตว์ทั้งปวงจงอย่าได้มีเวรต่อกันเลย|Sabbe sattā kammassakā.|สัตว์ทั้งปวงมีกรรมเป็นของของตน
+sukhita|Sukhī attānaṃ pariharantu.|จงรักษาตนให้มีความสุขเถิด|Sukhitā hontu.|จงเป็นสุขเถิด
+hoti|Ayaṃ puriso paṇḍito hoti.|บุรุษนี้เป็นบัณฑิต|Sukhī hotu.|ขอจงเป็นสุขเถิด
+avera|Averā hontu.|จงอย่ามีเวรเลย||
+atta|Attā hi attano nātho.|ตนแลเป็นที่พึ่งของตน|Attānaṃ damayanti paṇḍitā.|บัณฑิตทั้งหลายย่อมฝึกตน
+dukkha|Sabbe saṅkhārā dukkhā.|สังขารทั้งปวงเป็นทุกข์|Dukkhā pamuccantu.|จงพ้นจากทุกข์เถิด
+kamma|Kammunā vattatī loko.|โลกย่อมเป็นไปตามกรรม|Yaṃ kammaṃ karissanti, tassa dāyādā bhavissanti.|จักทำกรรมใดไว้ จักเป็นทายาทของกรรมนั้น
+anicca|Aniccā vata saṅkhārā.|สังขารทั้งหลายไม่เที่ยงหนอ|Rūpaṃ aniccaṃ.|รูปไม่เที่ยง
+anattā|Sabbe dhammā anattā.|ธรรมทั้งปวงเป็นอนัตตา||
+saṅkhāra|Sabbe saṅkhārā aniccā.|สังขารทั้งปวงไม่เที่ยง|Vayadhammā saṅkhārā.|สังขารทั้งหลายมีความเสื่อมไปเป็นธรรมดา
+jīvita|Kicchaṃ maccāna jīvitaṃ.|ชีวิตของสัตว์ทั้งหลายเป็นอยู่ยาก|Appaṃ vata jīvitaṃ idaṃ.|ชีวิตนี้น้อยหนอ
+maraṇa|Maraṇaṃ me bhavissati.|ความตายจักมีแก่เรา|Jīvitaṃ aniyataṃ, maraṇaṃ niyataṃ.|ชีวิตไม่แน่นอน ความตายเป็นของแน่นอน
+jarā|Jarādhammomhi.|เรามีความแก่เป็นธรรมดา|Jarāpi dukkhā.|แม้ความแก่ก็เป็นทุกข์
+jāti|Jātipi dukkhā.|แม้ความเกิดก็เป็นทุกข์|Khīṇā jāti.|ชาติสิ้นแล้ว
+bhikkhu|Bhikkhu piṇḍāya carati.|ภิกษุเที่ยวไปบิณฑบาต|Bhikkhū dhammaṃ suṇanti.|ภิกษุทั้งหลายฟังธรรม
+mātu|Mātā puttaṃ rakkhati.|แม่รักษาลูก|Mātāpitaro brahmāti vuccare.|มารดาบิดาเรียกว่าเป็นพรหม
+pitu|Pitā puttassa dhanaṃ deti.|พ่อให้ทรัพย์แก่ลูก||
+dāna|Sabbadānaṃ dhammadānaṃ jināti.|การให้ธรรมชนะการให้ทั้งปวง|Dānaṃ dadāti.|ย่อมให้ทาน
+mettā|Mettaṃ bhāveti.|ย่อมเจริญเมตตา|Mettā sabbe sattā.|เมตตาต่อสัตว์ทั้งปวง
+sukha|Nibbānaṃ paramaṃ sukhaṃ.|นิพพานเป็นสุขอย่างยิ่ง|Natthi santiparaṃ sukhaṃ.|สุขอื่นยิ่งกว่าความสงบไม่มี
+nibbāna|Nibbānaṃ paramaṃ sukhaṃ.|นิพพานเป็นสุขอย่างยิ่ง|Nibbānaṃ paramaṃ vadanti buddhā.|พระพุทธเจ้าทั้งหลายกล่าวว่านิพพานเป็นธรรมอย่างยิ่ง
+citta|Cittaṃ dantaṃ sukhāvahaṃ.|จิตที่ฝึกแล้วนำสุขมาให้|Citte saṅkiliṭṭhe duggati pāṭikaṅkhā.|เมื่อจิตเศร้าหมอง ทุคติเป็นอันหวังได้
+mano|Manopubbaṅgamā dhammā.|ธรรมทั้งหลายมีใจเป็นหัวหน้า|Manasā ce pasannena.|ถ้ามีใจผ่องใส
+paññā|Paññā lokasmiṃ pajjoto.|ปัญญาเป็นแสงสว่างในโลก|Natthi paññāsamā ābhā.|แสงสว่างเสมอด้วยปัญญาไม่มี
+sati|Sati sabbattha patthiyā.|สติเป็นสิ่งที่ต้องการในที่ทั้งปวง||
+khanti|Khantī paramaṃ tapo titikkhā.|ความอดทนคือความอดกลั้น เป็นตบะอย่างยิ่ง||
+vandati|Bhikkhuṃ vandati.|ย่อมไหว้ภิกษุ|Buddhaṃ vandāmi.|ข้าพเจ้าขอไหว้พระพุทธเจ้า
+sādhu|Sādhu bhante.|ดีแล้ว ท่านผู้เจริญ|Sādhu kho pana tathārūpānaṃ arahataṃ dassanaṃ hoti.|การได้เห็นพระอรหันต์เช่นนั้นเป็นความดีแล
+evaṃ|Evaṃ me sutaṃ.|ข้าพเจ้าได้สดับมาแล้วอย่างนี้||
+samaya|Ekaṃ samayaṃ bhagavā sāvatthiyaṃ viharati.|สมัยหนึ่ง พระผู้มีพระภาคเจ้าประทับอยู่ที่เมืองสาวัตถี||
+ahaṃ|Ahaṃ bhikkhu homi.|ฉันเป็นภิกษุ|Ahaṃ dhammaṃ suṇāmi.|ฉันฟังธรรม
+tvaṃ|Tvaṃ kuhiṃ gacchasi?|ท่านไปที่ไหน|Tvaṃ paṇḍito asi.|ท่านเป็นบัณฑิต
+na|Na hi verena verāni sammantīdha kudācanaṃ.|เวรทั้งหลายในโลกนี้ ย่อมไม่ระงับด้วยเวรในกาลไหนๆ||
+ca|Buddho ca dhammo ca saṅgho ca.|ทั้งพระพุทธ พระธรรม และพระสงฆ์||
+kuhiṃ|Kuhiṃ gacchasi?|ท่านจะไปไหน||
+kasmā|Kasmā rodasi?|ทำไมเธอร้องไห้||
+mā|Mā pamādaṃ anuyuñjetha.|อย่าประกอบความประมาท|Mā bhāyi.|อย่ากลัวเลย
+bhikkhave|Sabbaṃ bhikkhave ādittaṃ.|ดูก่อนภิกษุทั้งหลาย สิ่งทั้งปวงเป็นของร้อน|Handa dāni bhikkhave āmantayāmi vo.|ดูก่อนภิกษุทั้งหลาย บัดนี้เราขอเตือนเธอทั้งหลาย
+taṇhā|Taṇhāya jāyatī soko.|ความโศกเกิดจากตัณหา|Natthi taṇhāsamā nadī.|แม่น้ำเสมอด้วยตัณหาไม่มี
+kusala|Kusalassa upasampadā.|การยังกุศลให้ถึงพร้อม||
+pāpa|Pāpaṃ na kayirā.|ไม่ควรทำบาป|Sabbapāpassa akaraṇaṃ.|การไม่ทำบาปทั้งปวง
+uttama|Etaṃ maṅgalamuttamaṃ.|นี่เป็นมงคลอันสูงสุด||
+maṅgala|Bhavatu sabbamaṅgalaṃ.|ขอสรรพมงคลจงมีแก่ท่าน|Etaṃ maṅgalamuttamaṃ.|นี่เป็นมงคลอันสูงสุด
+rakkhati|Rakkhantu sabbadevatā.|ขอเทวดาทั้งปวงจงรักษา|Dhammo have rakkhati dhammacāriṃ.|ธรรมแลย่อมรักษาผู้ประพฤติธรรม
+āyu|Āyu vaṇṇo sukhaṃ balaṃ.|อายุ วรรณะ สุขะ พละ||
+vaḍḍhati|Cattāro dhammā vaḍḍhanti, āyu vaṇṇo sukhaṃ balaṃ.|ธรรม 4 ประการ คือ อายุ วรรณะ สุขะ พละ ย่อมเจริญ||
+itthī|Itthī udakaṃ āharati.|หญิงนำน้ำมา||
+putta|Putto mātaraṃ vandati.|บุตรไหว้มารดา|Puttā natthi me.|บุตรทั้งหลายของเราไม่มี
+mitta|Mitto mittassa hitaṃ karoti.|มิตรทำประโยชน์แก่มิตร||
+rāja|Rājā nagaraṃ rakkhati.|พระราชารักษาเมือง|Rañño putto uyyānaṃ gacchati.|โอรสของพระราชาไปสู่อุทยาน
+paṇḍita|Paṇḍito sīlasampanno.|บัณฑิตเป็นผู้ถึงพร้อมด้วยศีล|Attānaṃ damayanti paṇḍitā.|บัณฑิตทั้งหลายย่อมฝึกตน
+bāla|Bālo pāpaṃ karoti.|คนพาลทำบาป|Asevanā ca bālānaṃ.|การไม่คบคนพาลทั้งหลาย
+hattha|Hatthena dānaṃ deti.|ให้ทานด้วยมือ||
+pāda|Pādena gacchati.|ไปด้วยเท้า||
+suriya|Suriyo ākāse carati.|ดวงอาทิตย์โคจรไปในอากาศ||
+canda|Cando rattiyaṃ obhāsati.|ดวงจันทร์ส่องสว่างในเวลากลางคืน||
+udaka|Udakaṃ pivati.|ดื่มน้ำ||
+nadī|Nadī samuddaṃ gacchati.|แม่น้ำไหลไปสู่ทะเล||
+rukkha|Rukkhe sakuṇā vasanti.|นกทั้งหลายอาศัยอยู่บนต้นไม้||
+puppha|Pupphehi buddhaṃ pūjeti.|บูชาพระพุทธเจ้าด้วยดอกไม้ทั้งหลาย||
+gāma|Bhikkhū gāmaṃ piṇḍāya pavisanti.|ภิกษุทั้งหลายเข้าไปสู่หมู่บ้านเพื่อบิณฑบาต||
+nagara|Nagare bahū manussā vasanti.|ในเมืองมีมนุษย์อยู่มาก||
+geha|Gehaṃ pavisati.|เข้าไปสู่บ้าน||
+bhatta|Bhattaṃ bhuñjati.|ฉันภัตตาหาร กินข้าว||
+dhana|Dhanaṃ labhati.|ได้ทรัพย์|Santuṭṭhiparamaṃ dhanaṃ.|ความสันโดษเป็นทรัพย์อย่างยิ่ง
+go|Gopālo gāvo rakkhati.|คนเลี้ยงโครักษาโคทั้งหลาย||
+sīha|Sīho vane vasati.|ราชสีห์อาศัยอยู่ในป่า||
+divasa|Divase divase dhammaṃ suṇāti.|ฟังธรรมทุกๆ วัน||
+ratti|Rattiṃ supati.|นอนหลับในเวลากลางคืน||
+karoti|Puññaṃ karoti.|ทำบุญ|Kiṃ karosi?|ท่านทำอะไรอยู่
+deti|Upāsako bhikkhussa cīvaraṃ deti.|อุบาสกถวายจีวรแก่ภิกษุ||
+passati|Buddhaṃ passati.|เห็นพระพุทธเจ้า|Yo dhammaṃ passati so maṃ passati.|ผู้ใดเห็นธรรม ผู้นั้นชื่อว่าเห็นเรา
+suṇāti|Dhammaṃ suṇāti.|ฟังธรรม|Suṇātha bhikkhave.|ภิกษุทั้งหลาย จงฟังเถิด
+bhāsati|Saccaṃ bhāsati.|พูดความจริง||
+pucchati|Bhagavantaṃ pañhaṃ pucchati.|ทูลถามปัญหากับพระผู้มีพระภาคเจ้า||
+jānāti|Ahaṃ na jānāmi.|ฉันไม่รู้|Yathābhūtaṃ pajānāti.|ย่อมรู้ชัดตามความเป็นจริง
+bhuñjati|Ekabhattiko bhuñjati.|ฉันภัตตาหารวันละครั้ง||
+nisīdati|Ekamantaṃ nisīdi.|ได้นั่ง ณ ที่ควรส่วนข้างหนึ่ง||
+tiṭṭhati|Ekamantaṃ aṭṭhāsi.|ได้ยืน ณ ที่ควรส่วนข้างหนึ่ง||
+vasati|Bhagavā jetavane vasati.|พระผู้มีพระภาคเจ้าประทับอยู่ที่พระเชตวัน||
+deseti|Bhagavā dhammaṃ deseti.|พระผู้มีพระภาคเจ้าทรงแสดงธรรม|Desetu bhante bhagavā dhammaṃ.|ขอพระผู้มีพระภาคเจ้าจงทรงแสดงธรรมเถิด
+labhati|Labhati pītiṃ.|ได้ปีติ||
+pāpuṇāti|Nibbānaṃ pāpuṇāti.|บรรลุนิพพาน||
+mahā|Mahājano sannipatati.|มหาชนประชุมกัน||
+dullabha|Dullabhaṃ manussattaṃ.|ความเป็นมนุษย์หาได้ยาก|Kiccho buddhānaṃ uppādo.|ความเกิดขึ้นของพระพุทธเจ้าทั้งหลายเป็นของยาก
+piya|Piyato jāyatī soko.|ความโศกเกิดแต่ของที่รัก||
+yathā|Yathā vādī tathā kārī.|พูดอย่างไร ทำอย่างนั้น||
+saddhiṃ|Bhikkhusaṅghena saddhiṃ.|พร้อมกับภิกษุสงฆ์||
+eva|Attāva attano nātho.|ตนนั่นแลเป็นที่พึ่งของตน||
+appamāda|Appamādo amatapadaṃ.|ความไม่ประมาทเป็นทางแห่งความไม่ตาย|Appamādena sampādetha.|จงยังประโยชน์ให้ถึงพร้อมด้วยความไม่ประมาท
+pamāda|Pamādo maccuno padaṃ.|ความประมาทเป็นทางแห่งความตาย||
+vera|Na hi verena verāni sammantīdha kudācanaṃ.|เวรย่อมไม่ระงับด้วยเวร|Averena ca sammanti.|แต่ย่อมระงับด้วยความไม่มีเวร
+kodha|Kodhaṃ jahe.|พึงละความโกรธ|Akkodhena jine kodhaṃ.|พึงชนะความโกรธด้วยความไม่โกรธ
+jināti|Akkodhena jine kodhaṃ.|พึงชนะความโกรธด้วยความไม่โกรธ|Jine kadariyaṃ dānena.|พึงชนะคนตระหนี่ด้วยการให้
+bhāveti|Mettaṃ cittaṃ bhāveti.|เจริญเมตตาจิต||
+viharati|Bhagavā rājagahe viharati.|พระผู้มีพระภาคเจ้าประทับอยู่ที่กรุงราชคฤห์||
+tathāgata|Tathāgato arahaṃ sammāsambuddho.|พระตถาคตเป็นพระอรหันต์ ตรัสรู้เองโดยชอบ|Akkhātāro tathāgatā.|พระตถาคตทั้งหลายเป็นเพียงผู้บอก
+sāsana|Etaṃ buddhāna sāsanaṃ.|นี่เป็นคำสอนของพระพุทธเจ้าทั้งหลาย||
+desanā|Dhammadesanaṃ suṇāti.|ฟังการแสดงธรรม||
+samaṇa|Samaṇo hoti.|เป็นสมณะ|Na tena ariyo hoti yena pāṇāni hiṃsati.|ไม่ชื่อว่าเป็นอริยะ เพราะเหตุที่ยังเบียดเบียนสัตว์
+ñāṇa|Ñāṇaṃ udapādi.|ญาณได้เกิดขึ้นแล้ว||
+vipassanā|Vipassanaṃ bhāveti.|เจริญวิปัสสนา||
+jhāna|Paṭhamaṃ jhānaṃ upasampajja viharati.|เข้าถึงปฐมฌานอยู่||
+bhaya|Piyato jāyatī bhayaṃ.|ภัยเกิดแต่ของที่รัก||
+roga|Ārogyaparamā lābhā.|ความไม่มีโรคเป็นลาภอย่างยิ่ง||
+saddhamma|Ciraṃ tiṭṭhatu saddhammo.|ขอพระสัทธรรมจงดำรงอยู่ตลอดกาลนาน||
+gāthā|Gāthāhi ajjhabhāsi.|ได้ตรัสด้วยคาถาทั้งหลาย||
+kalyāṇamitta|Kalyāṇamittatā sakalaṃ brahmacariyaṃ.|ความมีกัลยาณมิตรเป็นพรหมจรรย์ทั้งหมด||
+santuṭṭhi|Santuṭṭhiparamaṃ dhanaṃ.|ความสันโดษเป็นทรัพย์อย่างยิ่ง||
+pubbaṅgama|Manopubbaṅgamā dhammā manoseṭṭhā manomayā.|ธรรมทั้งหลายมีใจเป็นหัวหน้า มีใจประเสริฐที่สุด สำเร็จแล้วด้วยใจ||
+chāyā|Chāyāva anapāyinī.|ดุจเงาที่ไม่พรากจากตัว||
+sanantana|Esa dhammo sanantano.|นี้เป็นธรรมเก่า||
+uṭṭhāna|Uṭṭhānenappamādena.|ด้วยความหมั่นและความไม่ประมาท||
+dīpa|Dīpaṃ kayirātha medhāvī.|ผู้มีปัญญาพึงทำเกาะ (ที่พึ่ง)||
+usukāra|Usukārova tejanaṃ.|ดุจช่างศรดัดลูกศร||
+bhamara|Yathāpi bhamaro pupphaṃ vaṇṇagandhaṃ aheṭhayaṃ.|เหมือนแมลงภู่ไม่ทำลายสีและกลิ่นของดอกไม้||
+yojana|Dīghaṃ santassa yojanaṃ.|โยชน์ยาวสำหรับคนเหนื่อย||
+sela|Selo yathā ekaghano vātena na samīrati.|ภูเขาหินที่เป็นแท่งทึบ ย่อมไม่หวั่นไหวด้วยลม||
+sahassa|Yo sahassaṃ sahassena saṅgāme mānuse jine.|ผู้ใดพึงชนะมนุษย์พันหนึ่งคูณด้วยพันในสงคราม||
+dussīla|Yo ca vassasataṃ jīve dussīlo asamāhito.|ผู้ใดเป็นอยู่ร้อยปี แต่ทุศีล มีจิตไม่ตั้งมั่น||
+upamā|Attānaṃ upamaṃ katvā na haneyya na ghātaye.|ทำตนให้เป็นอุปมาแล้ว ไม่พึงฆ่าเอง ไม่พึงใช้ให้ผู้อื่นฆ่า||
+gahakāraka|Gahakāraka diṭṭhosi.|ดูก่อนนายช่างผู้สร้างเรือน เราเห็นท่านแล้ว||
+manussapaṭilābha|Kiccho manussapaṭilābho.|การได้อัตภาพเป็นมนุษย์เป็นของยาก||
+akaraṇa|Sabbapāpassa akaraṇaṃ kusalassa upasampadā sacittapariyodapanaṃ.|การไม่ทำบาปทั้งปวง การยังกุศลให้ถึงพร้อม การทำจิตของตนให้ผ่องแผ้ว||
+parama|Nibbānaṃ paramaṃ vadanti buddhā.|พระพุทธเจ้าทั้งหลายกล่าวนิพพานว่าเป็นธรรมอย่างยิ่ง||
+natthi|Natthi santiparaṃ sukhaṃ.|สุขอื่นยิ่งกว่าความสงบไม่มี|Natthi rāgasamo aggi.|ไฟเสมอด้วยราคะไม่มี
+jāyati|Taṇhāya jāyatī soko.|ความโศกเกิดแต่ตัณหา||
+atīta|Atīte bārāṇasiyaṃ brahmadatte rajjaṃ kārente.|ในอดีตกาล เมื่อพระเจ้าพรหมทัตครองราชสมบัติอยู่ในเมืองพาราณสี||
+bodhisatta|Bodhisatto brāhmaṇakule nibbatti.|พระโพธิสัตว์บังเกิดในตระกูลพราหมณ์||
+sippa|Takkasilāyaṃ sippaṃ uggaṇhi.|ได้เรียนศิลปะที่เมืองตักกสิลา||
+ariyasacca|Cattāri ariyasaccāni.|อริยสัจ 4 ประการ||
+majjhimāpaṭipadā|Majjhimā paṭipadā tathāgatena abhisambuddhā.|ทางสายกลางอันพระตถาคตตรัสรู้แล้ว||
+paṭiccasamuppāda|Yo paṭiccasamuppādaṃ passati so dhammaṃ passati.|ผู้ใดเห็นปฏิจจสมุปบาท ผู้นั้นเห็นธรรม||
+yoniso|Yoniso manasikaroti.|ย่อมทำไว้ในใจโดยแยบคาย||
+kataññū|Kataññū katavedī.|ผู้รู้คุณและตอบแทนคุณ|Nimittaṃ sādhurūpānaṃ kataññukataveditā.|ความกตัญญูกตเวทีเป็นเครื่องหมายของคนดี
+puthujjana|Assutavā puthujjano.|ปุถุชนผู้ไม่ได้สดับ||
+aṭṭhakathā|Aṭṭhakathāyaṃ vuttaṃ.|กล่าวไว้ในอรรถกถา||
+dhammacakkhu|Virajaṃ vītamalaṃ dhammacakkhuṃ udapādi.|ดวงตาเห็นธรรมอันปราศจากธุลี ปราศจากมลทิน ได้เกิดขึ้นแล้ว||
+yaṃ kiñci samudayadhammaṃ|Yaṃ kiñci samudayadhammaṃ sabbaṃ taṃ nirodhadhammaṃ.|สิ่งใดสิ่งหนึ่งมีความเกิดขึ้นเป็นธรรมดา สิ่งนั้นทั้งปวงมีความดับไปเป็นธรรมดา||
+pāḷi|Pāḷiyaṃ vuttaṃ.|กล่าวไว้ในพระบาลี||

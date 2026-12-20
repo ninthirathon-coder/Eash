@@ -1,0 +1,256 @@
+# ระดับ 5 · ศัพท์หลักธรรม (หมวดธรรม นักธรรม)
+ovādapātimokkha|nt|โอวาทปาติโมกข์|
+ariyasacca|nt|อริยสัจ ความจริงอันประเสริฐ|
+dukkhasacca|nt|ทุกขสัจ|
+samudayasacca|nt|สมุทัยสัจ|
+nirodhasacca|nt|นิโรธสัจ|
+maggasacca|nt|มรรคสัจ|
+aṭṭhaṅgikamagga|m|อริยมรรคมีองค์ 8|
+majjhimāpaṭipadā|f|มัชฌิมาปฏิปทา ทางสายกลาง|
+kāmasukhallikānuyoga|m|การหมกมุ่นในกามสุข|
+attakilamathānuyoga|m|การทรมานตนให้ลำบาก|
+paṭiccasamuppāda|m|ปฏิจจสมุปบาท การเกิดขึ้นพร้อมแห่งธรรมโดยอาศัยกัน|
+idappaccayatā|f|อิทัปปัจจยตา ความที่มีสิ่งนี้เป็นปัจจัย|
+nāmarūpa|nt|นามรูป|
+saḷāyatana|nt|อายตนะ 6|
+āyatana|nt|อายตนะ ที่ต่อ บ่อเกิด|
+phassa|m|ผัสสะ การกระทบ|
+bhavataṇhā|f|ภวตัณหา ความอยากเป็น|
+vibhavataṇhā|f|วิภวตัณหา ความอยากไม่เป็น|
+kāmataṇhā|f|กามตัณหา ความอยากในกาม|
+upādānakkhandha|m|อุปาทานขันธ์|
+pañcakkhandha|m|ขันธ์ 5|
+dhātu|f|ธาตุ|
+mahābhūta|nt|มหาภูตรูป ธาตุ 4|
+pathavīdhātu|f|ธาตุดิน|
+āpodhātu|f|ธาตุน้ำ|
+tejodhātu|f|ธาตุไฟ|
+vāyodhātu|f|ธาตุลม|
+ākāsadhātu|f|อากาศธาตุ|
+viññāṇadhātu|f|วิญญาณธาตุ|
+cakkhuviññāṇa|nt|จักขุวิญญาณ ความรู้ทางตา|
+sotaviññāṇa|nt|โสตวิญญาณ ความรู้ทางหู|
+manoviññāṇa|nt|มโนวิญญาณ ความรู้ทางใจ|
+rūpārammaṇa|nt|รูปารมณ์|
+saddārammaṇa|nt|สัททารมณ์|
+gandhārammaṇa|nt|คันธารมณ์|
+rasārammaṇa|nt|รสารมณ์|
+phoṭṭhabba|nt|โผฏฐัพพะ สิ่งที่ถูกต้องด้วยกาย|
+dhammārammaṇa|nt|ธัมมารมณ์|
+sīlasikkhā|f|สีลสิกขา|
+cittasikkhā|f|จิตตสิกขา|
+paññāsikkhā|f|ปัญญาสิกขา|
+tisikkhā|f|ไตรสิกขา|
+adhisīla|nt|อธิศีล|
+adhipaññā|f|อธิปัญญา|
+puññakiriyavatthu|nt|บุญกิริยาวัตถุ|
+dānamaya|adj|สำเร็จด้วยการให้|
+sīlamaya|adj|สำเร็จด้วยการรักษาศีล|
+bhāvanāmaya|adj|สำเร็จด้วยการเจริญภาวนา|
+apacāyana|nt|การอ่อนน้อม|
+veyyāvacca|nt|การขวนขวายช่วยเหลือ|
+pattidāna|nt|การให้ส่วนบุญ|
+pattānumodanā|f|การอนุโมทนาส่วนบุญ|
+dhammassavana|nt|การฟังธรรม|
+dhammadesanā|f|การแสดงธรรม|
+diṭṭhujukamma|nt|การทำความเห็นให้ตรง|
+saṅgahavatthu|nt|สังคหวัตถุ ธรรมเป็นเครื่องยึดเหนี่ยว|
+piyavācā|f|ปิยวาจา วาจาเป็นที่รัก|
+atthacariyā|f|อัตถจริยา การประพฤติประโยชน์|
+samānattatā|f|สมานัตตตา ความเป็นผู้มีตนเสมอ|
+iddhipāda|m|อิทธิบาท|
+citta|nt|จิตตะ ความเอาใจใส่|
+padhāna|nt|ปธาน ความเพียร|
+saṃvarappadhāna|nt|สังวรปธาน เพียรระวัง|
+pahānappadhāna|nt|ปหานปธาน เพียรละ|
+bhāvanāppadhāna|nt|ภาวนาปธาน เพียรเจริญ|
+anurakkhaṇāppadhāna|nt|อนุรักขนาปธาน เพียรรักษา|
+sammappadhāna|nt|สัมมัปปธาน|
+bala|nt|พละ ธรรมที่เป็นกำลัง|
+saddhābala|nt|กำลังคือศรัทธา|
+viriyabala|nt|กำลังคือความเพียร|
+satibala|nt|กำลังคือสติ|
+samādhibala|nt|กำลังคือสมาธิ|
+paññābala|nt|กำลังคือปัญญา|
+satisambojjhaṅga|m|สติสัมโพชฌงค์|
+dhammavicaya|m|ธัมมวิจยะ การเฟ้นธรรม|
+passaddhi|f|ปัสสัทธิ ความสงบกายใจ|
+kāyānupassanā|f|กายานุปัสสนา|
+vedanānupassanā|f|เวทนานุปัสสนา|
+cittānupassanā|f|จิตตานุปัสสนา|
+dhammānupassanā|f|ธัมมานุปัสสนา|
+bodhipakkhiyadhamma|m|โพธิปักขิยธรรม ธรรมเป็นฝักฝ่ายแห่งการตรัสรู้|
+gārava|m|คารวะ ความเคารพ|
+aparihāniyadhamma|m|อปริหานิยธรรม ธรรมไม่เป็นที่ตั้งแห่งความเสื่อม|
+sappurisadhamma|m|สัปปุริสธรรม ธรรมของสัตบุรุษ|
+dhammaññū|adj|ผู้รู้จักเหตุ|
+atthaññū|adj|ผู้รู้จักผล|
+attaññū|adj|ผู้รู้จักตน|
+mattaññū|adj|ผู้รู้จักประมาณ|
+kālaññū|adj|ผู้รู้จักกาล|
+parisaññū|adj|ผู้รู้จักชุมชน|
+puggalaññū|adj|ผู้รู้จักบุคคล|
+gharāvāsadhamma|m|ฆราวาสธรรม|
+dama|m|ทมะ การฝึกตน|
+agati|f|อคติ ทางที่ไม่ควรไป|
+chandāgati|f|ฉันทาคติ ลำเอียงเพราะรัก|
+dosāgati|f|โทสาคติ ลำเอียงเพราะชัง|
+mohāgati|f|โมหาคติ ลำเอียงเพราะหลง|
+bhayāgati|f|ภยาคติ ลำเอียงเพราะกลัว|
+apāyamukha|nt|อบายมุข ทางแห่งความเสื่อม|
+diṭṭhadhammikattha|m|ประโยชน์ในปัจจุบัน|
+samparāyikattha|m|ประโยชน์ในภายหน้า|
+paramattha|m|ประโยชน์อย่างยิ่ง ปรมัตถ์|
+uṭṭhānasampadā|f|ความถึงพร้อมด้วยความหมั่น|
+ārakkhasampadā|f|ความถึงพร้อมด้วยการรักษา|
+samajīvitā|f|ความเป็นอยู่พอเหมาะ|
+kalyāṇamittatā|f|ความมีมิตรดี|
+saddhāsampadā|f|ความถึงพร้อมด้วยศรัทธา|
+sīlasampadā|f|ความถึงพร้อมด้วยศีล|
+cāgasampadā|f|ความถึงพร้อมด้วยการเสียสละ|
+paññāsampadā|f|ความถึงพร้อมด้วยปัญญา|
+disā|f|ทิศ|
+chaddisā|f|ทิศ 6|
+puratthimā disā|phr|ทิศเบื้องหน้า (มารดาบิดา)|
+dakkhiṇā disā|phr|ทิศเบื้องขวา (ครูอาจารย์)|
+pacchimā disā|phr|ทิศเบื้องหลัง (บุตรภรรยา)|
+uttarā disā|phr|ทิศเบื้องซ้าย (มิตร)|
+heṭṭhimā disā|phr|ทิศเบื้องล่าง (คนรับใช้)|
+uparimā disā|phr|ทิศเบื้องบน (สมณพราหมณ์)|
+kataññū|adj|กตัญญู ผู้รู้อุปการะที่ท่านทำแล้ว|
+katavedī|adj|กตเวที ผู้ตอบแทนคุณ|
+kataññutā|f|ความกตัญญู|
+pubbakārī|m|บุพการี ผู้ทำอุปการะก่อน|
+dhammacārī|adj|ผู้ประพฤติธรรม|
+sucarita|nt|สุจริต ความประพฤติดี|
+duccarita|nt|ทุจริต ความประพฤติชั่ว|
+kāyasucarita|nt|กายสุจริต|
+vacīsucarita|nt|วจีสุจริต|
+manosucarita|nt|มโนสุจริต|
+kammapatha|m|กรรมบถ ทางแห่งกรรม|
+kusalakammapatha|m|กุศลกรรมบถ|
+akusalakammapatha|m|อกุศลกรรมบถ|
+pisuṇāvācā|f|ปิสุณาวาจา การพูดส่อเสียด|
+pharusavācā|f|ผรุสวาจา การพูดคำหยาบ|
+samphappalāpa|m|สัมผัปปลาปะ การพูดเพ้อเจ้อ|
+abhijjhā|f|อภิชฌา ความเพ่งเล็งอยากได้|
+kammaniyāma|m|กรรมนิยาม ความเป็นไปแห่งกรรม|
+janakakamma|nt|ชนกกรรม กรรมแต่งให้เกิด|
+upatthambhakakamma|nt|อุปัตถัมภกกรรม กรรมสนับสนุน|
+upapīḷakakamma|nt|อุปปีฬกกรรม กรรมบีบคั้น|
+upaghātakakamma|nt|อุปฆาตกกรรม กรรมตัดรอน|
+garukakamma|nt|ครุกรรม กรรมหนัก|
+ānantariyakamma|nt|อนันตริยกรรม|
+saṅghabheda|m|สังฆเภท การทำสงฆ์ให้แตกกัน|
+lohituppāda|m|การทำร้ายพระพุทธเจ้าถึงห้อพระโลหิต|
+dukkhatā|f|ความเป็นทุกข์|
+anattatā|f|ความเป็นอนัตตา|
+sāmaññalakkhaṇa|nt|สามัญลักษณะ|
+saṅkhata|adj|อันปัจจัยปรุงแต่ง สังขตะ|
+asaṅkhata|adj|อันปัจจัยไม่ปรุงแต่ง อสังขตะ|
+lokiya|adj|โลกียะ เนื่องในโลก|
+lokuttara|adj|โลกุตตระ พ้นจากโลก|
+saupādisesanibbāna|nt|นิพพานที่ยังมีเบญจขันธ์เหลือ|
+anupādisesanibbāna|nt|นิพพานที่ไม่มีเบญจขันธ์เหลือ|
+parinibbāna|nt|ปรินิพพาน|
+parinibbāyati|v|ปรินิพพาน ดับสนิท|√vā; pari + ni
+maggaphala|nt|มรรคผล|
+sotāpattimagga|m|โสดาปัตติมรรค|
+sotāpattiphala|nt|โสดาปัตติผล|
+sakkāyadiṭṭhi|f|สักกายทิฏฐิ ความเห็นว่าเป็นตัวตน|
+sīlabbataparāmāsa|m|สีลัพพตปรามาส ความยึดมั่นศีลพรตอย่างงมงาย|
+kāmarāga|m|กามราคะ|
+paṭigha|m|ปฏิฆะ ความขัดเคือง|
+rūparāga|m|รูปราคะ|
+arūparāga|m|อรูปราคะ|
+ariyapuggala|m|อริยบุคคล|
+sekha|m|พระเสขะ ผู้ยังต้องศึกษา|
+asekha|m|พระอเสขะ ผู้ไม่ต้องศึกษา|
+puthujjana|m|ปุถุชน คนที่ยังหนาแน่นด้วยกิเลส|
+kalyāṇaputhujjana|m|กัลยาณปุถุชน|
+andhaputhujjana|m|อันธปุถุชน|
+gotrabhū|m|โคตรภู|
+ñāṇadassana|nt|ญาณทัสสนะ|
+vimuttiñāṇadassana|nt|วิมุตติญาณทัสสนะ|
+pubbenivāsānussatiñāṇa|nt|ปุพเพนิวาสานุสติญาณ ญาณระลึกชาติได้|
+cutūpapātañāṇa|nt|จุตูปปาตญาณ ญาณรู้การจุติและเกิด|
+āsavakkhayañāṇa|nt|อาสวักขยญาณ ญาณรู้ความสิ้นอาสวะ|
+tevijja|adj|ผู้ได้วิชชา 3|
+anussati|f|อนุสสติ การระลึกถึงเนืองๆ|
+buddhānussati|f|พุทธานุสสติ|
+dhammānussati|f|ธัมมานุสสติ|
+saṅghānussati|f|สังฆานุสสติ|
+maraṇassati|f|มรณสติ การระลึกถึงความตาย|
+kāyagatāsati|f|กายคตาสติ|
+upasamānussati|f|อุปสมานุสสติ|
+asubha|nt|อสุภะ สิ่งไม่งาม|
+kasiṇa|nt|กสิณ วัตถุสำหรับเพ่ง|
+paṭikūla|adj|ปฏิกูล น่ารังเกียจ|
+āhāre paṭikūlasaññā|phr|ความหมายรู้ว่าอาหารเป็นของปฏิกูล|
+catudhātuvavatthāna|nt|จตุธาตุววัฏฐาน การกำหนดธาตุ 4|
+appamaññā|f|อัปปมัญญา ธรรมที่แผ่ไปไม่มีประมาณ|
+rūpajhāna|nt|รูปฌาน|
+arūpajhāna|nt|อรูปฌาน|
+samāpatti|f|สมาบัติ|
+nirodhasamāpatti|f|นิโรธสมาบัติ|
+upacārasamādhi|m|อุปจารสมาธิ|
+appanāsamādhi|m|อัปปนาสมาธิ|
+khaṇikasamādhi|m|ขณิกสมาธิ|
+nimitta|nt|นิมิต|
+uggahanimitta|nt|อุคคหนิมิต|
+paṭibhāganimitta|nt|ปฏิภาคนิมิต|
+parikamma|nt|บริกรรม|
+vasī|f|วสี ความชำนาญ|
+abhiññā|f|อภิญญา|
+dibbacakkhu|nt|ทิพยจักษุ ตาทิพย์|
+dibbasota|nt|ทิพยโสต หูทิพย์|
+cetopariyañāṇa|nt|ญาณรู้ใจผู้อื่น|
+iddhividha|nt|การแสดงฤทธิ์ได้|
+vinayapiṭaka|nt|พระวินัยปิฎก|
+suttantapiṭaka|nt|พระสุตตันตปิฎก|
+abhidhammapiṭaka|nt|พระอภิธรรมปิฎก|
+tipiṭaka|nt|พระไตรปิฎก|
+aṭṭhakathā|f|อรรถกถา คัมภีร์อธิบายความ|
+ṭīkā|f|ฎีกา คัมภีร์อธิบายอรรถกถา|
+nikāya|m|นิกาย หมวด หมู่|
+dīghanikāya|m|ทีฆนิกาย|
+majjhimanikāya|m|มัชฌิมนิกาย|
+saṃyuttanikāya|m|สังยุตตนิกาย|
+aṅguttaranikāya|m|อังคุตตรนิกาย|
+khuddakanikāya|m|ขุททกนิกาย|
+dhammapada|nt|ธรรมบท|
+suttanipāta|m|สุตตนิบาต|
+pātimokkhuddesa|m|การสวดปาฏิโมกข์|
+pārājika|adj|ปาราชิก อาบัติที่ทำให้ขาดจากความเป็นภิกษุ|
+saṅghādisesa|m|สังฆาทิเสส|
+pācittiya|adj|ปาจิตตีย์|
+thullaccaya|nt|ถุลลัจจัย|
+dukkaṭa|nt|ทุกกฏ|
+āpatti|f|อาบัติ|
+adhikaraṇa|nt|อธิกรณ์ เรื่องที่ต้องจัดการ|
+kammavācā|f|กรรมวาจา|
+ñatti|f|ญัตติ คำประกาศ|
+sīmā|f|สีมา เขตแดน|
+pavāraṇā|f|ปวารณา|
+vassūpanāyikā|f|วันเข้าพรรษา|
+dhutaṅga|nt|ธุดงค์|
+nissaya|m|นิสสัย ที่พึ่งพาอาศัย|
+samaṇadhamma|m|สมณธรรม|
+pātimokkhasaṃvarasīla|nt|ปาติโมกขสังวรศีล|
+indriyasaṃvarasīla|nt|อินทรียสังวรศีล|
+ājīvapārisuddhisīla|nt|อาชีวปาริสุทธิศีล|
+paccayasannissitasīla|nt|ปัจจยสันนิสสิตศีล|
+catupārisuddhisīla|nt|ปาริสุทธิศีล 4|
+yoniso manasikāra|phr|โยนิโสมนสิการ การทำไว้ในใจโดยแยบคาย|
+manasikāra|m|มนสิการ การทำไว้ในใจ|
+yoniso|ind|โดยแยบคาย ถูกวิธี|
+ayoniso|ind|โดยไม่แยบคาย|
+parato ghosa|phr|ปรโตโฆสะ เสียงจากผู้อื่น|
+sīlavantu|adj:vant|ผู้มีศีล|ปฐมา: sīlavā
+guṇavantu|adj:vant|ผู้มีคุณ|ปฐมา: guṇavā
+dhanavantu|adj:vant|ผู้มีทรัพย์|ปฐมา: dhanavā
+vipassanāñāṇa|nt|วิปัสสนาญาณ|
+udayabbayañāṇa|nt|อุทยัพพยญาณ ญาณเห็นความเกิดดับ|
+bhaṅgañāṇa|nt|ภังคญาณ|
+saṅkhārupekkhāñāṇa|nt|สังขารุเปกขาญาณ|
+anulomañāṇa|nt|อนุโลมญาณ|
