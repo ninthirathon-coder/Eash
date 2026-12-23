@@ -1504,7 +1504,7 @@ function answerReview(ok){
   if(!it.again){ S.review.sessionDone++; if(!ok) q.push(Object.assign({}, it, {again:true})); } // missed words come round once more
   S.review.idx++;
   const nx = q[S.review.idx];
-  if(nx && nx.again && !it.again) showToast('คำที่ยังไม่รู้ '+(q.length-S.review.idx)+' คำ จะถามอีกครั้ง');
+  if(nx && nx.again && !it.again) showToast('จะถาม '+(q.length-S.review.idx)+' คำที่ยังไม่รู้อีกครั้ง');
   drawReviewCard();
 }
 document.addEventListener('keydown', e=>{
@@ -1899,7 +1899,7 @@ function drawQ(){
   const pct = Math.round(EX.i/total*100);
   const lt = EXAM_LANG;
   root().innerHTML = `
-    <div class="topbar"><div class="page-header"><button class="back-btn" id="exBack" aria-label="กลับ">&#8592;</button><h1>${EX.review?'ทบทวนข้อผิด':'ข้อสอบ'} ${esc(LEVEL_LABELS[EX.lv])} · ข้อ ${EX.i+1}/${total}</h1><div class="progress-pill">&#10003; ${EX.score}</div></div></div>
+    <div class="topbar"><div class="page-header"><button class="back-btn" id="exBack" aria-label="กลับ">&#8592;</button><h1>${EX.review?'ทวนข้อที่ตอบผิด':'ข้อสอบ'} ${esc(LEVEL_LABELS[EX.lv])} · ข้อ ${EX.i+1}/${total}</h1><div class="progress-pill">&#10003; ${EX.score}</div></div></div>
     <div class="content">
       <div class="quiz-progress"><div class="quiz-progress-fill" style="width:${pct}%"></div></div>
       <div class="quiz-card ex-qcard">

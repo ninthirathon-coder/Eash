@@ -838,7 +838,7 @@ function wordOfDay(){
   return pool[(d*7919) % pool.length];
 }
 /* first visit: ten everyday level-1 words as cards, then the whole level */
-const STARTER = [518,44,449,713,27,637,392,514,468,489];
+const STARTER = [518,44,217,713,27,637,392,514,468,489];
 function isNewLearner(){ return !Object.keys(S.progress.words).length; }
 function openStarter(){ S.fc.starter = true; S.fc.deckKey = null; S.browseLevel = 1; S.browseMode = 'cards'; goto('browse'); }
 function renderHome(){
@@ -1591,7 +1591,7 @@ function answerReview(ok){
   if(!it.again){ S.review.sessionDone++; if(!ok) q.push(Object.assign({}, it, {again:true})); } // missed words come round once more
   S.review.idx++;
   const nx = q[S.review.idx];
-  if(nx && nx.again && !it.again) showToast('คำที่ยังไม่รู้ '+(q.length-S.review.idx)+' คำ จะถามอีกครั้ง');
+  if(nx && nx.again && !it.again) showToast('จะถาม '+(q.length-S.review.idx)+' คำที่ยังไม่รู้อีกครั้ง');
   drawReviewCard();
 }
 document.addEventListener('keydown', e=>{
@@ -1986,7 +1986,7 @@ function drawQ(){
   const pct = Math.round(EX.i/total*100);
   const lt = EXAM_LANG;
   root().innerHTML = `
-    <div class="topbar"><div class="page-header"><button class="back-btn" id="exBack" aria-label="กลับ">&#8592;</button><h1>${EX.review?'ทบทวนข้อผิด':'ข้อสอบ'} ${esc(LEVEL_LABELS[EX.lv])} · ข้อ ${EX.i+1}/${total}</h1><div class="progress-pill">&#10003; ${EX.score}</div></div></div>
+    <div class="topbar"><div class="page-header"><button class="back-btn" id="exBack" aria-label="กลับ">&#8592;</button><h1>${EX.review?'ทวนข้อที่ตอบผิด':'ข้อสอบ'} ${esc(LEVEL_LABELS[EX.lv])} · ข้อ ${EX.i+1}/${total}</h1><div class="progress-pill">&#10003; ${EX.score}</div></div></div>
     <div class="content">
       <div class="quiz-progress"><div class="quiz-progress-fill" style="width:${pct}%"></div></div>
       <div class="quiz-card ex-qcard">
