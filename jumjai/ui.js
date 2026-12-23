@@ -30,7 +30,11 @@
       if(pushed){ pushed = false; ignorePop = true; history.back(); }
     }
   }
+  // รีโหลดขณะแผ่นเปิดอยู่: เอารายการประวัติที่ค้างออก ไม่ให้กดย้อนกลับแล้วเงียบ
+  if(history.state && history.state.jjSheet){ ignorePop = true; history.back(); }
   addEventListener('popstate', function(){
+    // ลิงก์เข้าสู่ระบบที่ใช้แล้วต้องไม่กลับมาในแถบที่อยู่
+    if(window.jjLinkUsed && location.search) history.replaceState(history.state, '', location.pathname);
     if(ignorePop){ ignorePop = false; if(isOpen && pushed) history.pushState({jjSheet:1}, ''); return; }
     var bd = sheetEl();
     if(bd){ pushed = false; closeTop(bd); }
@@ -41,7 +45,7 @@
     // ปุ่มจริงที่โฟกัสอยู่ต้องทำงานของตัวเอง ไม่ใช่คีย์ลัดของหน้า (U11, B21)
     if((e.key === ' ' || e.key === 'Enter') && e.target.closest){
       if(e.target.closest('button, a, summary, select, input, textarea')){
-        if(!e.target.closest('.quiz-opt, input, textarea, select')) e.stopPropagation();
+        if(!e.target.closest('.quiz-opt, input, textarea, select')) e.stopImmediatePropagation();
         return;
       }
       var r = e.target.closest('.word-row[role="button"]');

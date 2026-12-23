@@ -4,7 +4,7 @@
      Netlify hosting facts for this site: static/SSR served via Netlify Edge. -->
 <meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#faf9f5;color:#141413}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><link href="https://fonts.googleapis.com/css2?family=Mitr:wght@400;500;600&family=Anuphan:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'"><noscript><link href="https://fonts.googleapis.com/css2?family=Mitr:wght@400;500;600&family=Anuphan:wght@400;500;600;700&display=swap" rel="stylesheet"></noscript>
 <link rel="stylesheet" href="/theme.css?v=2">
-<script src="/ui.js?v=1"></script>
+<script src="/ui.js?v=2"></script>
 </head><body>
 <title>JUMJAI (ญี่ปุ่น)</title>
 <meta name="theme-color" content="#D0256A">
@@ -499,8 +499,8 @@ function readRecord(key){
   return null;
 }
 function writeRecord(key, p){
-  try{ const raw = JSON.stringify(p); localStorage.setItem(key, raw); if(key===LS_KEY) lastRaw = raw; return true; }
-  catch(e){ if(!storeWarned){ storeWarned = true; showToast('บันทึกลงเครื่องนี้ไม่ได้ พื้นที่อาจเต็มหรือปิดการเก็บข้อมูลไว้'); } return false; }
+  try{ const raw = JSON.stringify(p); localStorage.setItem(key, raw); if(key===LS_KEY) lastRaw = raw; S.storeFailed = false; return true; }
+  catch(e){ S.storeFailed = true; if(!storeWarned){ storeWarned = true; setTimeout(()=>showToast('บันทึกลงเครื่องนี้ไม่ได้ พื้นที่อาจเต็มหรือปิดการเก็บข้อมูลไว้'), 2200); } return false; } // after the answer's own toast; the home pill keeps saying it
 }
 function dropRecord(key){ try{ localStorage.removeItem(key); }catch(e){} if(key===LS_KEY) lastRaw = null; }
 /* merge with a stored copy, then write: used for anything set aside */
@@ -541,9 +541,13 @@ window.addEventListener('storage', e=>{
 function markDirty(key){ if(key) dirtyWords.add(chunkIdForKey(key)); metaWaiting = true; changeNo++; S.progress.dirty = true; S.progress.updatedAt = Date.now(); }
 function countToday(ok){ const t = todayKey(), d = S.progress.dailyLog[t] = cleanDay(S.progress.dailyLog[t]), m = d.by[DEV_ID] = d.by[DEV_ID]||{r:0, c:0}; m.r++; d.reviewed++; if(ok){ m.c++; d.correct++; } }
 function toggleStar(key){ const w = ensureWordEntry(key); w.starred = !w.starred; w.starAt = Date.now(); saveProgressDebounced(key); return w.starred; }
-let flushTimer = null, retryMs = 0;
+let flushTimer = null, retryMs = 0, waitFrom = 0;
 function flushSoon(ms){ clearTimeout(flushTimer); flushTimer = setTimeout(saveProgressNow, ms); }
-function saveProgressDebounced(key){ markDirty(key); writeLocal(); if(DB && S.userId) flushSoon(2500); }
+/* cloud write 8 s after the last answer, at most 30 s after the first; sooner when the page is hidden.
+   After a failure the retry timer decides (doFlush picks up anything answered meanwhile). */
+function saveProgressDebounced(key){ markDirty(key); writeLocal(); if(DB && S.userId && !retryMs) flushPaced(); }
+function flushPaced(){ const t = Date.now(); waitFrom = waitFrom||t; flushSoon(Math.min(8000, Math.max(0, waitFrom+30000-t))); }
+document.addEventListener('visibilitychange', ()=>{ if(document.hidden && DB && S.userId && S.progress.dirty && !retryMs) saveProgressNow(); });
 
 /* ---- cloud: always read, merge, write. Never a blind overwrite. ---- */
 function pfx(){ return typeof docPrefix==='function' ? docPrefix() : ''; }
@@ -561,12 +565,12 @@ function saveProgressNow(){
   return flushing = doFlush().finally(()=>{ flushing = null; });
 }
 async function doFlush(){
-  clearTimeout(flushTimer);
+  clearTimeout(flushTimer); waitFrom = 0;
   const db = DB, uid = S.userId, col = userCol()+'/'+pfx(), P = S.progress;
-  if(P.owner!==uid) return false;                       // data not (yet) adopted by this account
+  if(P.owner!==uid){ retryMs = 0; return false; }                       // data not (yet) adopted by this account
   writeLocal();                                          // take in other tabs' work first
   if(!dirtyWords.size && !metaWaiting){
-    if(!P.dirty) return true;
+    if(!P.dirty){ retryMs = 0; return true; }
     for(const k in P.words) dirtyWords.add(chunkIdForKey(k)); // unsaved work came from another tab: which chunks is unknown
   }
   const chunks = [...dirtyWords], no = changeNo;
@@ -580,7 +584,8 @@ async function doFlush(){
     }
     const m = await withTimeout(cloudMerge(db, col+'meta', r=>{ const x = mergeInto(normProgress(r), normProgress({dailyLog:P.dailyLog, quizStats:P.quizStats, updatedAt:P.updatedAt})); return {dailyLog:x.dailyLog, quizStats:x.quizStats, updatedAt:x.updatedAt}; }), 10000);
     mergeInto(P, normProgress(m)); retryMs = 0;
-    if(P===S.progress && cloudReadOk && no===changeNo && !dirtyWords.size && !metaWaiting){ P.dirty = false; writeLocal(); if(P.dirty) flushSoon(2500); }
+    if(P===S.progress && cloudReadOk && no===changeNo && !dirtyWords.size && !metaWaiting){ P.dirty = false; writeLocal(); if(P.dirty) flushPaced(); }
+    else if(P===S.progress && (dirtyWords.size || metaWaiting)) flushPaced(); // answered while this save (perhaps a retry) was running
     return P===S.progress && !P.dirty;
   }catch(e){
     console.error('db save failed', e);
@@ -631,7 +636,7 @@ function leaveAccount(){
   if(mine){ mergeInto(P, stored); if(stored.dirty) P.dirty = true; }
   const safe = !P.dirty || parkRecord(P);
   if(mine && safe) dropRecord(LS_KEY);
-  dirtyWords.clear(); metaWaiting = false; retryMs = 0; changeNo++; cloudReadOk = false;
+  dirtyWords.clear(); metaWaiting = false; retryMs = 0; waitFrom = 0; changeNo++; cloudReadOk = false;
   S.progress = (stored && !stored.owner) ? stored : normProgress(null);
 }
 
@@ -687,7 +692,7 @@ const SPEAK_SVG = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" s
 const SPEAK_SVG_SM = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M17 9a4 4 0 0 1 0 6"/></svg>';
 function escapeHtml(s){ return String(s).replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
 const escAttr = escapeHtml;
-function showToast(msg){ const t = document.getElementById('toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(showToast._t); showToast._t = setTimeout(()=>t.classList.remove('show'), 2000); }
+function showToast(msg){ const t = document.getElementById('toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(showToast._t); showToast._t = setTimeout(()=>t.classList.remove('show'), Math.max(2000, msg.length*60)); }
 function shuffleArr(arr){ const a = arr.slice(); for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; }
 function root(){ return document.getElementById('view-root'); }
 function setActiveNav(name){ document.querySelectorAll('.nav-item').forEach(el=>{ const on = el.dataset.nav===name; el.classList.toggle('active', on); if(on) el.setAttribute('aria-current','page'); else el.removeAttribute('aria-current'); }); }
@@ -839,7 +844,9 @@ function wordOfDay(){
 }
 /* first visit: ten everyday level-1 words as cards, then the whole level */
 const STARTER = [518,44,217,713,27,637,392,514,468,489];
-function isNewLearner(){ return !Object.keys(S.progress.words).length; }
+function starterTodo(i){ const w = S.progress.words[wordKey(1,i)]; return !w || !(w.correct+w.wrong); }
+function isNewLearner(){ return Object.keys(S.progress.words).length < STARTER.length && STARTER.some(starterTodo); }
+function starterBtn(cls){ return `<button class="btn ${cls}" data-starter>${STARTER.every(starterTodo) ? 'เริ่มเรียน 10 คำแรก' : 'เรียน 10 คำแรกต่อ'}</button>`; }
 function openStarter(){ S.fc.starter = true; S.fc.deckKey = null; S.browseLevel = 1; S.browseMode = 'cards'; goto('browse'); }
 function renderHome(){
   S.fc.starter = false;
@@ -884,9 +891,9 @@ function renderHome(){
           <div id="wodGen" role="button" tabindex="0" aria-label="คำประจำวัน ${escAttr(wd[0])}" style="cursor:pointer;align-self:center;">${genWord(wd[0], 92, 124)}</div>
           <div class="today-meta">
             ${due>0 ? `<div><small>ทบทวนวันนี้</small><strong>${due.toLocaleString()} คำ</strong><small>ถึงกำหนดตามรอบทวนซ้ำ</small></div>
-              <button class="btn" data-nav="review">เริ่มทบทวน</button>`
+              <button class="btn" data-nav="review">เริ่มทบทวน</button>${isNewLearner() ? starterBtn('secondary') : ''}`
             : `<div><small>คำประจำวัน · ${LEVEL_LABELS[wdLv]}</small><strong lang="ja" style="font-family:var(--font-jp);">${escapeHtml(dispWord(wd[0]))}</strong><small>${readHtml(wd, wdLv, wdIdx)} · ${escapeHtml(wd[2])}</small></div>
-              ${isNewLearner() ? '<button class="btn" data-starter>เริ่มเรียน 10 คำแรก</button>' : '<button class="btn" data-nav="quiz">เริ่มแบบฝึก</button>'}`}
+              ${isNewLearner() ? starterBtn('') : '<button class="btn" data-nav="quiz">เริ่มแบบฝึก</button>'}`}
           </div>
         </div>
         ${isNewLearner() ? '<div class="seg-note">ดูการ์ดคำศัพท์ แล้วทำแบบฝึก จากนั้นกลับมาทบทวนตามรอบ</div>' : ''}
@@ -911,23 +918,26 @@ function renderHome(){
   root().querySelectorAll('[data-starter]').forEach(el=>el.addEventListener('click', openStarter));
   root().querySelectorAll('[data-nav]').forEach(el=>el.addEventListener('click', ()=>goto(el.dataset.nav)));
 }
+/* Thai has no spaces, so "กิน" is also inside "เกิน": a whole meaning first, then one that starts with it, then the rest */
+function meaningRank(gloss, q){ gloss = gloss.toLowerCase(); if(!gloss.includes(q)) return 9; const p = glossParts(gloss); return p.includes(q) ? 0 : p.some(x=>x.startsWith(q)) ? 1 : 2; }
 function onHomeSearch(e){
   const raw = e.target.value.trim(), q = raw.toLowerCase();
   const box = document.getElementById('searchResults'), main = document.getElementById('homeMain');
   if(!q){ box.innerHTML = ''; main.classList.remove('hidden'); return; }
   main.classList.add('hidden');
   const qh = toHira(raw).replace(/[～〜\s]/g,'') || raw;
-  const isLatin = /^[a-z' -]+$/.test(q);
-  const exact = [], starts = [], other = [];
+  const isLatin = /^[a-z' ~-]+$/.test(q);
+  const exact = [], starts = [], other = [], byThai = [[],[],[]];
   const bare = s=>toHira(s).replace(/[～〜\s]/g,''), ql = q.replace(/[~'\s]/g,'');
   for(const lv of LEVEL_ORDER) (VOCAB[lv]||[]).forEach((w,i)=>{
     const forms = (w[0]+';'+(w[1]||'')).split(';').map(bare).filter(Boolean);
     const rom = isLatin && ql ? romajiOfWord(lv,i).replace(/['~\s]/g,'').split('/') : [];
     if(forms.includes(qh) || rom.includes(ql)) exact.push([lv,i]);
     else if(forms.some(x=>x.startsWith(qh)) || rom.some(x=>x.startsWith(ql))) starts.push([lv,i]);
-    else if(forms.some(x=>x.includes(qh)) || rom.some(x=>x.includes(ql)) || w[2].toLowerCase().includes(q)) other.push([lv,i]);
+    else if(forms.some(x=>x.includes(qh)) || rom.some(x=>x.includes(ql))) other.push([lv,i]);
+    else{ const m = meaningRank(w[2], q); if(m<9) byThai[m].push([lv,i]); }
   });
-  const results = exact.concat(starts, other).slice(0, 40);
+  const results = exact.concat(starts, other, ...byThai).slice(0, 40);
   const chars = [...raw];
   const kanjiCard = (chars.length===1 && KANJI[raw]) ? (()=>{ const k = kanjiInfo(raw); return `<button class="root-card" data-kanji="${escAttr(raw)}">
       <span class="gen paper" style="--ts:52px" lang="ja">${escapeHtml(raw)}</span>
@@ -1257,6 +1267,7 @@ function buildFcDeck(){
   if(ord==='shuffle') idxs = shuffleArr(idxs);
   S.fc.deck = idxs; S.fc.deckKey = fcDeckKey();
   S.fc.pos = ord==='seq' ? Math.min(S.fcSettings.pos[S.fc.deckKey]||0, Math.max(0, idxs.length-1)) : 0;
+  if(ord==='starter') S.fc.pos = Math.max(0, idxs.findIndex(starterTodo)); // carry on where they stopped
   S.fc.flipped = false;
 }
 function segHtml(name, opts, cur){ return `<div class="seg">${opts.map(o=>`<button class="seg-btn ${String(o.v)===String(cur)?'on':''}" aria-pressed="${String(o.v)===String(cur)}" data-seg="${name}" data-val="${o.v}">${o.t}</button>`).join('')}</div>`; }
@@ -1293,8 +1304,9 @@ function drawFlashcard(){
   if(S.fc.pos >= deck.length){
     S.fc.cur = null;
     area.innerHTML = `<div class="empty-state"><div class="es-icon" style="color:var(--accent)">${ICON_SVG.done}</div>ครบชุดแล้ว ${deck.length.toLocaleString()} คำ!<div style="display:flex;gap:10px;justify-content:center;margin-top:16px;flex-wrap:wrap;">
-      <button class="btn secondary" id="fcBackLast">ย้อนดูคำสุดท้าย</button><button class="btn" id="fcRestart">${S.fc.starter?'เรียนคำต่อไป':'เริ่มรอบใหม่'}</button></div></div>`;
+      ${S.fc.starter?`<button class="btn" id="fcStarterQuiz">ทำแบบฝึก ${deck.length} คำนี้</button>`:''}<button class="btn secondary" id="fcBackLast">ย้อนดูคำสุดท้าย</button><button class="btn ${S.fc.starter?'secondary':''}" id="fcRestart">${S.fc.starter?'เรียนคำต่อไป':'เริ่มรอบใหม่'}</button></div></div>`;
     document.getElementById('fcBackLast').addEventListener('click', ()=>{ S.fc.pos = deck.length-1; drawFlashcard(); });
+    const sq = document.getElementById('fcStarterQuiz'); if(sq) sq.addEventListener('click', ()=>{ S.quiz.level = null; goto('quiz'); startQuiz('starter'); });
     document.getElementById('fcRestart').addEventListener('click', ()=>{ if(S.fc.starter){ S.fc.starter = false; S.fc.deckKey = null; renderBrowseCards(); return; } S.fc.deckKey = null; buildFcDeck(); S.fc.pos = 0; saveFcPos(); drawFlashcard(); });
     return;
   }
@@ -1417,17 +1429,18 @@ function renderQuiz(){
   if(S.quiz.finished) drawQuizSummary(); else drawQuizQuestion(true);
 }
 function quizPool(lv){
+  if(lv==='starter') return STARTER.filter(i=>VOCAB[1][i]).map(i=>[1,i]);
   if(lv==='star') return Object.keys(S.progress.words).filter(k=>S.progress.words[k].starred).map(k=>k.split('-').map(Number)).filter(([l,i])=>VOCAB[l] && VOCAB[l][i]);
   return (VOCAB[lv]||[]).map((_,i)=>[lv,i]);
 }
 function startQuiz(lv){
   const pool = quizPool(lv);
   if(pool.length < 1){ showToast('ยังไม่มีคำที่ติดดาว — แตะ ☆ ในหน้ารายละเอียดคำก่อน'); return; }
-  Object.assign(S.quiz, {level:lv, pool:shuffleArr(pool), word:null, correct:0, total:0, stay:0, wrongList:[], finished:false, limit:S.quizSettings.length});
+  Object.assign(S.quiz, {level:lv, pool:shuffleArr(pool), word:null, correct:0, total:0, stay:0, wrongList:[], finished:false, limit:lv==='starter' ? pool.length : S.quizSettings.length});
   renderQuiz();
 }
 function exitQuiz(){ S.quiz.level = null; S.quiz.finished = false; goto('quiz'); }
-function quizLabel(){ return S.quiz.level==='star' ? 'ติดดาว' : LEVEL_LABELS[S.quiz.level]; }
+function quizLabel(){ return S.quiz.level==='star' ? 'ติดดาว' : S.quiz.level==='starter' ? '10 คำแรก' : LEVEL_LABELS[S.quiz.level]; }
 /* distractors never share a meaning with the answer: whole "/" parts are compared, notes in brackets ignored */
 function glossParts(s){ const t = String(s).replace(/\([^)]*\)/g,' ').split('/').map(x=>x.trim()).filter(Boolean); return t.length ? t : [String(s)]; }
 function quizOptions(lv, idx){
@@ -1521,12 +1534,16 @@ function drawQuizSummary(){
       <div class="quiz-card"><div class="sum-score">${q.correct}<span>/${q.total}</span></div><div class="sum-pct">ถูก ${pct}%</div><div class="sum-msg" lang="th">${msg}</div>${q.stay ? '<div class="seg-note" style="margin:8px 0 0">ตอบถูกซ้ำก่อนถึงรอบ ไม่เลื่อนระดับ เพื่อให้จำได้จริง</div>' : ''}</div>
       <div style="display:flex;gap:10px;margin-top:16px;">
         <button class="btn secondary block" id="btnQuizExit2">เปลี่ยนระดับ</button>
-        <button class="btn block" id="btnAgainQuiz">เล่นอีกรอบ</button>
+        <button class="btn ${q.level==='starter' ? 'secondary' : ''} block" id="btnAgainQuiz">เล่นอีกรอบ</button>
+      </div>
+      <div style="margin-top:10px" ${q.level==='starter' ? '' : 'hidden'}>
+        <button class="btn block" id="btnNextWords">เรียนคำต่อไป</button>
       </div>
       ${q.wrongList.length ? `<div class="section-title"><h2>คำที่ตอบผิด (${q.wrongList.length})</h2></div><div id="wrongList">${q.wrongList.map(x=>wordRowHtml(x.lv, x.idx, {picked:x.picked, noBox:true})).join('')}</div>
         <div class="seg-note">คำเหล่านี้ถูกส่งเข้า "ทบทวน" ให้อัตโนมัติแล้ว</div>` : ''}
     </div>`;
   document.getElementById('btnQuizExit').addEventListener('click', exitQuiz);
+  document.getElementById('btnNextWords').addEventListener('click', ()=>{ S.quiz.level = null; S.fc.starter = false; S.fc.deckKey = null; S.browseLevel = 1; S.browseMode = 'cards'; goto('browse'); });
   document.getElementById('btnQuizExit2').addEventListener('click', exitQuiz);
   document.getElementById('btnAgainQuiz').addEventListener('click', ()=>startQuiz(q.level));
   const wl = document.getElementById('wrongList'); if(wl) wireWordRows(wl);
@@ -1643,8 +1660,8 @@ function renderStats(){
       ${byLevel}
       ${S.isOwner ? `<div class="section-title"><h2>สถิติผู้ใช้เว็บ (เห็นเฉพาะเจ้าของ)</h2></div>
       <div class="stat-grid">
-        <div class="stat-box"><div class="sb-num">${S.siteStats ? S.siteStats.totalVisits.toLocaleString() : '…'}</div><div class="sb-label">ครั้งที่เปิดเว็บ (นับได้*)</div></div>
-        <div class="stat-box"><div class="sb-num">${S.siteStats ? S.siteStats.uniqueLearners.toLocaleString() : '…'}</div><div class="sb-label">ผู้เรียนที่ล็อกอิน (ไม่ซ้ำ)</div></div>
+        <div class="stat-box"><div class="sb-num">${S.siteStats ? num(S.siteStats.totalVisits, 0).toLocaleString() : '…'}</div><div class="sb-label">ครั้งที่เปิดเว็บ (นับได้*)</div></div>
+        <div class="stat-box"><div class="sb-num">${S.siteStats ? num(S.siteStats.uniqueLearners, 0).toLocaleString() : '…'}</div><div class="sb-label">ผู้เรียนที่ล็อกอิน (ไม่ซ้ำ)</div></div>
       </div>
       <div class="seg-note">*นับเฉพาะคนที่ล็อกอินบัญชี Claude ตอนเปิดเว็บ</div>` : ''}
     </div>`;
@@ -1734,7 +1751,7 @@ async function initFirebase(){
           showToast('เข้าสู่ระบบแล้ว');
         }catch(e){ showToast('ลิงก์หมดอายุหรือใช้ไปแล้ว ลองขอลิงก์ใหม่'); }
       }
-      history.replaceState(null, '', location.pathname);
+      window.jjLinkUsed = true; history.replaceState(null, '', location.pathname);
     }
     authM.getRedirectResult(auth).catch(()=>{});
 
@@ -1775,8 +1792,11 @@ async function onAuth(user){
 }
 /* sign-out button */
 async function signOutHere(){
+  const b = document.getElementById('signOutBtn'), label = b && b.textContent;
+  if(b){ b.disabled = true; b.textContent = 'กำลังบันทึกและออกจากระบบ…'; }
   const saved = await withTimeout(saveProgressNow(), 8000).catch(()=>false);
-  await FB.m.signOut(FB.auth);
+  try{ await FB.m.signOut(FB.auth); }
+  catch(e){ if(b){ b.disabled = false; b.textContent = label; } showToast('ออกจากระบบไม่สำเร็จ ลองอีกครั้ง'); return; }
   closeAuthSheet();
   showToast(saved ? 'ออกจากระบบแล้ว ความคืบหน้าอยู่ในบัญชีของคุณ' : 'ออกจากระบบแล้ว ส่วนที่ยังไม่ซิงก์เก็บไว้ในเครื่องนี้จนกว่าคุณจะเข้าสู่ระบบอีกครั้ง');
 }
@@ -1784,6 +1804,8 @@ async function signOutHere(){
 function syncPillHtml(syncOn){
   if(S.authMode==='claude') return `<div class="sync-pill"><span class="sync-dot ${syncOn?'':'off'}"></span>${syncOn ? 'ซิงก์ข้อมูลกับบัญชี Claude ของคุณ' : 'บันทึกความคืบหน้าในเครื่องนี้'}</div>`;
   if(S.authMode==='firebase' && S.userId) return `<button class="sync-pill" id="accountBtn"><span class="sync-dot"></span>ซิงก์ทุกเครื่อง · ${escapeHtml(S.userEmail||S.userName||'บัญชีของคุณ')}</button>`;
+  if(S.storeFailed) return S.fbReady ? `<button class="sync-pill cta" id="accountBtn">บันทึกในเครื่องนี้ไม่ได้ · เข้าสู่ระบบเพื่อเก็บไว้</button>`
+    : `<div class="sync-pill" style="white-space:normal"><span class="sync-dot off"></span>บันทึกในเครื่องนี้ไม่ได้ ความคืบหน้าจะหายเมื่อปิดหน้า</div>`;
   if(S.fbReady) return `<button class="sync-pill cta" id="accountBtn">เข้าสู่ระบบเพื่อซิงก์ข้ามเครื่อง</button>`;
   return `<div class="sync-pill"><span class="sync-dot off"></span>บันทึกความคืบหน้าในเครื่องนี้</div>`;
 }
@@ -1891,7 +1913,11 @@ const EX = { lv:null, order:null, i:0, score:0, wrong:[], answered:false, opts:n
 let store = {};
 try{ store = JSON.parse(localStorage.getItem(EXAM_KEY)) || {}; }catch(e){ store = {}; }
 if(!isObj(store)) store = {};
-for(const k in store) if(!isObj(store[k])) delete store[k];
+for(const k in store){
+  const s = store[k]; if(!isObj(s)){ delete store[k]; continue; }
+  for(const f of ['best','last','done']) if(s[f]!=null) s[f] = num(s[f], 0);
+  if(isObj(s.cur)){ s.cur.i = Math.floor(num(s.cur.i, 0)); s.cur.score = num(s.cur.score, 0); } else delete s.cur;
+}
 function save(){ try{ localStorage.setItem(EXAM_KEY, JSON.stringify(store)); }catch(e){} }
 function shuf(a){ a = a.slice(); for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; }
 function esc(s){ return escapeHtml(String(s)); }

@@ -6,6 +6,7 @@ set -euo pipefail
 out="${1:?ระบุโฟลเดอร์ปลายทาง}"
 src="$(cd "$(dirname "$0")" && pwd)"
 mkdir -p "$out"
+case "$(cd "$out" && pwd -P)/" in "$(cd "$src" && pwd -P)"/*) echo "โฟลเดอร์ปลายทางต้องอยู่นอก $src" >&2; exit 1;; esac
 cp -R "$src"/. "$out"/
 rm -f "$out/make-deploy.sh"
 find "$out" -name '*.html' -exec sed -i "s/__FIREBASE_WEB_API_KEY__/${FIREBASE_WEB_API_KEY}/g" {} +
