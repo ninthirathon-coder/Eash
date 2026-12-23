@@ -405,55 +405,228 @@ function readText(w){ return w[1] ? dispWord(w[1]) : ''; }
 const LS_KEY = 'jumjai_jp_progress_v1';
 const CHUNK = 1000;
 let DB = null;
-const dirtyChunks = new Set();
-let metaDirty = false;
 function chunkIdForKey(key){ const [lv, idx] = key.split('-').map(Number); return 'w_'+lv+'_'+Math.floor(idx/CHUNK); }
-function markDirty(key){ if(key) dirtyChunks.add(chunkIdForKey(key)); metaDirty = true; }
 function userCol(){ return S.authMode==='firebase' ? 'users/'+S.userId+'/progress' : 'data/users/'+S.userId; }
 function docPrefix(){ return S.authMode==='firebase' ? 'ja_' : ''; } // Firebase: share the user's progress collection with the Chinese app, Japanese docs prefixed
-function normProgress(p){ p = p||{}; return { words:p.words||{}, dailyLog:p.dailyLog||{}, quizStats:p.quizStats||{totalAnswered:0,totalCorrect:0}, updatedAt:p.updatedAt||0 }; }
-function writeLocal(){ lsSet(LS_KEY, S.progress); }
-async function loadProgress(){
-  const local = normProgress(lsGet(LS_KEY, null));
-  S.progress = local;
-  if(!(DB && S.userId)) return;
-  try{
-    const snap = await DB.collection(userCol()).get();
-    const remote = {words:{}, dailyLog:{}, quizStats:{totalAnswered:0,totalCorrect:0}, updatedAt:0};
-    let found = false;
-    snap.docs.forEach(d=>{
-      const data = d.data() || {};
-      if(d.id===docPrefix()+'meta'){ found=true; remote.dailyLog=data.dailyLog||{}; remote.quizStats=data.quizStats||remote.quizStats; remote.updatedAt=data.updatedAt||0; }
-      else if(d.id.startsWith(docPrefix()+'w_')){ found=true; Object.assign(remote.words, data.words||{}); }
-    });
-    if(found && remote.updatedAt >= local.updatedAt){ S.progress = remote; writeLocal(); }
-    else if(Object.keys(local.words).length || Object.keys(local.dailyLog).length){
-      Object.keys(local.words).forEach(k=>dirtyChunks.add(chunkIdForKey(k)));
-      metaDirty = true; saveProgressNow();
-    }
-  }catch(e){ console.error('db load failed', e); }
+/* ============ STORE: progress in localStorage + account sync. IDENTICAL IN en/ zh/ ja/ ko/ ============
+   Needs from the page: S, LS_KEY, CHUNK, DB, chunkIdForKey(), userCol(), todayKey(), showToast().
+   docPrefix() is optional (zh has none). Replaces: normProgress, readLocal/writeLocal, loadProgress, markDirty,
+   saveProgressDebounced, saveProgressNow, dirtyChunks, metaDirty, saveTimer, saving.
+   Stored record: {words, dailyLog, quizStats, updatedAt, owner, dirty}
+     owner = account id the data belongs to, null = guest.  dirty = has changes no cloud save has confirmed. */
+
+/* ---- pure merge (no DOM, no storage) ---- */
+function isObj(x){ return !!x && typeof x==='object' && !Array.isArray(x); }
+function num(x, d){ return typeof x==='number' && isFinite(x) ? x : d; }
+function cleanEntry(e){
+  if(!isObj(e)) return null;
+  const o = Object.assign({}, e, { box:Math.max(0, Math.min(5, Math.floor(num(e.box, 0)))), next:num(e.next, 0),
+    correct:Math.max(0, num(e.correct, 0)), wrong:Math.max(0, num(e.wrong, 0)), lastSeen:num(e.lastSeen, 0), starred:!!e.starred });
+  if(num(e.starAt, 0) > 0) o.starAt = e.starAt; else delete o.starAt;
+  return o;
 }
-let saveTimer = null, saving = false;
-function saveProgressDebounced(key){ markDirty(key); clearTimeout(saveTimer); saveTimer = setTimeout(saveProgressNow, 600); }
-async function saveProgressNow(){
-  S.progress.updatedAt = Date.now();
-  writeLocal();
-  if(!(DB && S.userId) || saving) return;
-  saving = true;
+/* a day keeps one counter per device, so two devices used on the same day add up instead of hiding each other.
+   "_" = counts written by the version without device counters. */
+function cleanDay(d){
+  d = isObj(d) ? d : {};
+  const by = {};
+  let r = 0, c = 0;
+  if(isObj(d.by)) for(const k in d.by){ const v = d.by[k]; if(!isObj(v)) continue; by[k] = {r:Math.max(0, num(v.r, 0)), c:Math.max(0, num(v.c, 0))}; r += by[k].r; c += by[k].c; }
+  const xr = num(d.reviewed, 0)-r, xc = num(d.correct, 0)-c;
+  if(xr>0 || xc>0){ const u = by._ || {r:0, c:0}; by._ = {r:u.r+Math.max(0, xr), c:u.c+Math.max(0, xc)}; r += Math.max(0, xr); c += Math.max(0, xc); }
+  return {reviewed:r, correct:c, by};
+}
+function normProgress(p){
+  p = isObj(p) ? p : {};
+  const out = { words:{}, dailyLog:{}, quizStats:{totalAnswered:0, totalCorrect:0}, updatedAt:num(p.updatedAt, 0), owner:typeof p.owner==='string' ? p.owner : null, dirty:!!p.dirty };
+  if(isObj(p.words)) for(const k in p.words){ const e = /^\d+-\d+$/.test(k) && cleanEntry(p.words[k]); if(e) out.words[k] = e; }
+  if(isObj(p.dailyLog)) for(const k in p.dailyLog) if(/^\d{4}-\d\d-\d\d$/.test(k)) out.dailyLog[k] = cleanDay(p.dailyLog[k]);
+  if(isObj(p.quizStats)){ out.quizStats.totalAnswered = num(p.quizStats.totalAnswered, 0); out.quizStats.totalCorrect = num(p.quizStats.totalCorrect, 0); }
+  return out;
+}
+function mergeEntry(a, b){
+  if(!a) return Object.assign({}, b);
+  if(!b) return Object.assign({}, a);
+  const na = a.correct+a.wrong, nb = b.correct+b.wrong;
+  // "newer": a word that was only opened never beats one that was answered; then last seen, answers, box, next
+  const order = (na>0)-(nb>0) || a.lastSeen-b.lastSeen || na-nb || a.box-b.box || a.next-b.next || a.wrong-b.wrong;
+  const w = order>=0 ? a : b, o = order>=0 ? b : a;
+  const m = Object.assign({}, o, w);
+  // the newer copy never saw the older one's answers (another device) and its last answer was right: keep the higher box
+  const sawAll = w.correct>=o.correct && w.wrong>=o.wrong;
+  if(!sawAll && w.box>0 && o.box>w.box){ m.box = o.box; m.next = o.next; }
+  m.correct = Math.max(a.correct, b.correct); m.wrong = Math.max(a.wrong, b.wrong); m.lastSeen = Math.max(a.lastSeen, b.lastSeen);
+  const sa = a.starAt||0, sb = b.starAt||0;
+  m.starred = sa===sb ? (a.starred||b.starred) : (sa>sb ? a.starred : b.starred);
+  if(sa||sb) m.starAt = Math.max(sa, sb); else delete m.starAt;
+  return m;
+}
+function mergeDay(a, b){
+  a = cleanDay(a); b = cleanDay(b);
+  const by = {}; let r = 0, c = 0;
+  for(const k of new Set(Object.keys(a.by).concat(Object.keys(b.by)))){ const x = a.by[k]||{r:0,c:0}, y = b.by[k]||{r:0,c:0}; by[k] = {r:Math.max(x.r, y.r), c:Math.max(x.c, y.c)}; r += by[k].r; c += by[k].c; }
+  return {reviewed:r, correct:c, by};
+}
+/* merge src into target IN PLACE: open sheets hold references to entries, so entry objects must survive */
+function mergeInto(target, src){
+  for(const k in src.words){ const m = mergeEntry(target.words[k], src.words[k]); if(target.words[k]) Object.assign(target.words[k], m); else target.words[k] = m; }
+  for(const d in src.dailyLog) target.dailyLog[d] = mergeDay(target.dailyLog[d], src.dailyLog[d]);
+  for(const k of ['totalAnswered', 'totalCorrect']) target.quizStats[k] = Math.max(target.quizStats[k]||0, src.quizStats[k]||0);
+  target.updatedAt = Math.max(target.updatedAt||0, src.updatedAt||0);
+  return target;
+}
+/* same content, whatever the key order */
+function canon(x){ return isObj(x) ? '{'+Object.keys(x).sort().map(k=>k+':'+canon(x[k])).join()+'}' : JSON.stringify(x); }
+function hasData(p){ for(const k in p.words) return true; for(const k in p.dailyLog) return true; return false; }
+
+/* ---- this device ---- */
+const DEV_ID = (()=>{ let d = null; try{ d = localStorage.getItem('jumjai_dev'); if(!/^[a-z0-9]{4,12}$/.test(d||'')){ d = Math.random().toString(36).slice(2, 10)+'x'; localStorage.setItem('jumjai_dev', d); } }catch(e){} return d || 'mem'+Math.random().toString(36).slice(2, 8); })();
+const dirtyWords = new Set();       // chunk ids waiting for the cloud
+let metaWaiting = false, changeNo = 0, lastRaw = null, storeWarned = false;
+function parkKey(owner){ return LS_KEY+'::'+(owner||'guest'); }
+function readRecord(key){
+  let raw = null;
+  try{ raw = localStorage.getItem(key); }catch(e){}
+  if(raw===null) return null;
+  try{ const p = JSON.parse(raw); if(isObj(p)) return normProgress(p); }catch(e){}
+  try{ if(localStorage.getItem(key+'_bak')===null) localStorage.setItem(key+'_bak', raw); }catch(e){} // unreadable: keep a copy before it is overwritten
+  return null;
+}
+function writeRecord(key, p){
+  try{ const raw = JSON.stringify(p); localStorage.setItem(key, raw); if(key===LS_KEY) lastRaw = raw; return true; }
+  catch(e){ if(!storeWarned){ storeWarned = true; showToast('บันทึกลงเครื่องนี้ไม่ได้ พื้นที่อาจเต็มหรือปิดการเก็บข้อมูลไว้'); } return false; }
+}
+function dropRecord(key){ try{ localStorage.removeItem(key); }catch(e){} if(key===LS_KEY) lastRaw = null; }
+/* merge with a stored copy, then write: used for anything set aside */
+function parkRecord(p){ const old = readRecord(parkKey(p.owner)), out = normProgress(p); if(old){ mergeInto(out, old); out.dirty = out.dirty||old.dirty; } return writeRecord(parkKey(p.owner), out); }
+function takeParked(owner){ const p = readRecord(parkKey(owner)); if(!p) return false; mergeInto(S.progress, p); S.progress.dirty = true; if(writeRecord(LS_KEY, S.progress)) dropRecord(parkKey(owner)); return true; }
+/* another tab's record: note which chunks it changed, they may not have reached the cloud yet */
+function absorbTab(other){
+  if(other.dirty){
+    for(const k in other.words) if(canon(S.progress.words[k])!==canon(other.words[k])) dirtyWords.add(chunkIdForKey(k));
+    metaWaiting = true; changeNo++; S.progress.dirty = true;
+  }
+  mergeInto(S.progress, other);
+}
+/* every change goes to localStorage at once; other tabs' changes are merged first */
+function writeLocal(){
+  let raw = null; try{ raw = localStorage.getItem(LS_KEY); }catch(e){}
+  if(raw!==null && raw!==lastRaw){
+    const other = readRecord(LS_KEY);
+    if(other){
+      if(other.owner!==S.progress.owner){ parkRecord(S.progress); return; } // another tab changed account: never mix
+      absorbTab(other);
+    }
+  }
+  writeRecord(LS_KEY, S.progress);
+}
+/* call at start-up instead of S.progress = normProgress(...) */
+function bootProgress(){
+  S.progress = readRecord(LS_KEY) || normProgress(null);
+  if(!S.progress.owner) takeParked(null);
+}
+window.addEventListener('storage', e=>{
+  if(e.key!==LS_KEY || e.newValue===null) return;       // removal = sign-out in another tab: handled by onAuth there and here
+  const other = readRecord(LS_KEY);
+  if(other && other.owner===S.progress.owner) absorbTab(other);
+});
+
+/* ---- changes ---- */
+function markDirty(key){ if(key) dirtyWords.add(chunkIdForKey(key)); metaWaiting = true; changeNo++; S.progress.dirty = true; S.progress.updatedAt = Date.now(); }
+function countToday(ok){ const t = todayKey(), d = S.progress.dailyLog[t] = cleanDay(S.progress.dailyLog[t]), m = d.by[DEV_ID] = d.by[DEV_ID]||{r:0, c:0}; m.r++; d.reviewed++; if(ok){ m.c++; d.correct++; } }
+function toggleStar(key){ const w = ensureWordEntry(key); w.starred = !w.starred; w.starAt = Date.now(); saveProgressDebounced(key); return w.starred; }
+let flushTimer = null, retryMs = 0;
+function flushSoon(ms){ clearTimeout(flushTimer); flushTimer = setTimeout(saveProgressNow, ms); }
+function saveProgressDebounced(key){ markDirty(key); writeLocal(); if(DB && S.userId) flushSoon(2500); }
+
+/* ---- cloud: always read, merge, write. Never a blind overwrite. ---- */
+function pfx(){ return typeof docPrefix==='function' ? docPrefix() : ''; }
+function withTimeout(p, ms){ let t; return Promise.race([p, new Promise((_, no)=>{ t = setTimeout(()=>no(new Error('timeout')), ms); })]).finally(()=>clearTimeout(t)); }
+async function cloudMerge(db, path, fn){
+  if(db.tx) return db.tx(path, fn);
+  const d = await db.doc(path).get(); const has = typeof d.exists==='function' ? d.exists() : d.exists;
+  const o = fn((has && d.data()) || {}); await db.doc(path).set(o); return o;
+}
+let flushing = null, cloudReadOk = false;     // cloudReadOk: this session has compared everything with the cloud once
+/* resolves true only when everything known at the end is confirmed in the cloud */
+function saveProgressNow(){
+  if(!(DB && S.userId)) return Promise.resolve(false);
+  if(flushing) return flushing.then(ok=> ok && !dirtyWords.size && !metaWaiting ? true : saveProgressNow());
+  return flushing = doFlush().finally(()=>{ flushing = null; });
+}
+async function doFlush(){
+  clearTimeout(flushTimer);
+  const db = DB, uid = S.userId, col = userCol()+'/'+pfx(), P = S.progress;
+  if(P.owner!==uid) return false;                       // data not (yet) adopted by this account
+  writeLocal();                                          // take in other tabs' work first
+  if(!dirtyWords.size && !metaWaiting){
+    if(!P.dirty) return true;
+    for(const k in P.words) dirtyWords.add(chunkIdForKey(k)); // unsaved work came from another tab: which chunks is unknown
+  }
+  const chunks = [...dirtyWords], no = changeNo;
+  dirtyWords.clear(); metaWaiting = false;
+  const todo = new Set(chunks);
   try{
-    const chunks = [...dirtyChunks]; dirtyChunks.clear();
     for(const cid of chunks){
-      const [, lv, c] = cid.split('_').map(Number);
-      const words = {};
-      for(const k in S.progress.words){ const [l, i] = k.split('-').map(Number); if(l===lv && Math.floor(i/CHUNK)===c) words[k] = S.progress.words[k]; }
-      await DB.doc(userCol()+'/'+docPrefix()+cid).set({words});
+      const mine = {words:{}}; for(const k in P.words) if(chunkIdForKey(k)===cid) mine.words[k] = P.words[k];
+      const o = await withTimeout(cloudMerge(db, col+cid, r=>({words:mergeInto(normProgress(r), normProgress(mine)).words})), 10000);
+      mergeInto(P, normProgress(o)); todo.delete(cid);
     }
-    if(metaDirty || chunks.length){
-      metaDirty = false;
-      await DB.doc(userCol()+'/'+docPrefix()+'meta').set({dailyLog:S.progress.dailyLog, quizStats:S.progress.quizStats, updatedAt:S.progress.updatedAt});
-    }
-  }catch(e){ console.error('db save failed', e); }
-  finally{ saving = false; if(dirtyChunks.size){ clearTimeout(saveTimer); saveTimer = setTimeout(saveProgressNow, 600); } }
+    const m = await withTimeout(cloudMerge(db, col+'meta', r=>{ const x = mergeInto(normProgress(r), normProgress({dailyLog:P.dailyLog, quizStats:P.quizStats, updatedAt:P.updatedAt})); return {dailyLog:x.dailyLog, quizStats:x.quizStats, updatedAt:x.updatedAt}; }), 10000);
+    mergeInto(P, normProgress(m)); retryMs = 0;
+    if(P===S.progress && cloudReadOk && no===changeNo && !dirtyWords.size && !metaWaiting){ P.dirty = false; writeLocal(); if(P.dirty) flushSoon(2500); }
+    return P===S.progress && !P.dirty;
+  }catch(e){
+    console.error('db save failed', e);
+    if(P===S.progress){ todo.forEach(c=>dirtyWords.add(c)); metaWaiting = true; retryMs = Math.min(300000, (retryMs||5000)*2); flushSoon(retryMs); }
+    return false;
+  }
+}
+
+/* call after S.userId and DB are set (sign-in, or Claude account) */
+async function loadProgress(){
+  if(!(DB && S.userId)) return;
+  const uid = S.userId, db = DB;
+  if(S.progress.owner && S.progress.owner!==uid) leaveAccount();       // someone else's data is on screen
+  if(!S.progress.owner){                                             // guest data (or empty) joins this account
+    S.progress.owner = uid; if(hasData(S.progress)) S.progress.dirty = true;
+    const there = readRecord(LS_KEY);                                // another tab may already have switched
+    if(there && there.owner && there.owner!==uid) parkRecord(there);
+    if(there && (!there.owner || there.owner===uid)){ mergeInto(S.progress, there); if(there.dirty) S.progress.dirty = true; }
+    writeRecord(LS_KEY, S.progress);
+  }
+  takeParked(uid); takeParked(null);
+  cloudReadOk = false;
+  try{
+    const snap = await withTimeout(db.collection(userCol()).get(), 15000);
+    if(uid!==S.userId || S.progress.owner!==uid) return;             // account changed while waiting
+    const raw = {words:{}}, seen = {};
+    snap.docs.forEach(d=>{
+      const x = d.data()||{};
+      if(d.id===pfx()+'meta'){ raw.dailyLog = x.dailyLog; raw.quizStats = x.quizStats; raw.updatedAt = x.updatedAt; }
+      else if(d.id.startsWith(pfx()+'w_')) Object.assign(raw.words, x.words||{});
+    });
+    const remote = normProgress(raw), P = mergeInto(S.progress, remote);
+    for(const k in P.words) if(canon(P.words[k])!==canon(remote.words[k])) dirtyWords.add(chunkIdForKey(k));
+    if(canon(P.dailyLog)!==canon(remote.dailyLog) || canon(P.quizStats)!==canon(remote.quizStats)) metaWaiting = true;
+    cloudReadOk = true;
+    if(dirtyWords.size || metaWaiting){ P.dirty = true; changeNo++; } else P.dirty = false;
+    writeLocal();
+    if(P.dirty) saveProgressNow();
+  }catch(e){ console.error('db load failed', e); if(uid===S.userId) setTimeout(()=>{ if(uid===S.userId && !cloudReadOk) loadProgress(); }, 60000); }
+}
+window.addEventListener('online', ()=>{ if(!(DB && S.userId)) return; if(!cloudReadOk) loadProgress(); else saveProgressNow(); });
+
+/* the account on this device is gone: confirmed data is dropped here (it is in the cloud), unconfirmed data is set aside for that account only */
+function leaveAccount(){
+  const P = S.progress; if(!P.owner) return;
+  clearTimeout(flushTimer);
+  const stored = readRecord(LS_KEY), mine = stored && stored.owner===P.owner;
+  if(mine){ mergeInto(P, stored); if(stored.dirty) P.dirty = true; }
+  const safe = !P.dirty || parkRecord(P);
+  if(mine && safe) dropRecord(LS_KEY);
+  dirtyWords.clear(); metaWaiting = false; retryMs = 0; changeNo++; cloudReadOk = false;
+  S.progress = (stored && !stored.owner) ? stored : normProgress(null);
 }
 
 /* ============ SRS ============ */
@@ -463,22 +636,23 @@ function ensureWordEntry(key){
   if(!S.progress.words[key]) S.progress.words[key] = { box:0, next:Date.now(), correct:0, wrong:0, lastSeen:Date.now(), starred:false };
   return S.progress.words[key];
 }
+/* local midnight n days from today: words come due by date, not by clock hour */
+function dayStart(n){ const d = new Date(); return new Date(d.getFullYear(), d.getMonth(), d.getDate()+n).getTime(); }
+/* a right answer moves the word up only when it is due, so repeating it at once cannot make it "known" */
 function reviewAnswer(key, ok){
-  const w = ensureWordEntry(key);
-  if(ok){ w.box = Math.min(5, w.box+1); w.correct++; } else { w.box = 0; w.wrong++; }
+  const w = ensureWordEntry(key), due = w.box===0 || w.next < dayStart(1);
+  if(!ok){ w.box = 0; w.wrong++; w.next = Date.now(); }
+  else{ w.correct++; if(due){ w.box = Math.min(5, w.box+1); w.next = dayStart(BOX_INTERVAL_DAYS[w.box]); } }
   w.lastSeen = Date.now();
-  w.next = Date.now() + BOX_INTERVAL_DAYS[w.box]*86400000;
-  const tk = todayKey();
-  if(!S.progress.dailyLog[tk]) S.progress.dailyLog[tk] = {reviewed:0, correct:0};
-  S.progress.dailyLog[tk].reviewed++;
-  if(ok) S.progress.dailyLog[tk].correct++;
+  countToday(ok);
   saveProgressDebounced(key);
+  return {moved:ok && due, days:BOX_INTERVAL_DAYS[w.box]};
 }
 function getDueReviewQueue(){
-  const now = Date.now(), out = [];
+  const end = dayStart(1), out = [];
   for(const key in S.progress.words){
     const w = S.progress.words[key];
-    if(w.next <= now){ const [lv, idx] = key.split('-').map(Number); if(VOCAB[lv] && VOCAB[lv][idx]) out.push({key, lv, idx, w:VOCAB[lv][idx]}); }
+    if(w.next < end){ const [lv, idx] = key.split('-').map(Number); if(VOCAB[lv] && VOCAB[lv][idx]) out.push({key, lv, idx, w:VOCAB[lv][idx]}); }
   }
   return shuffleArr(out);
 }
@@ -654,7 +828,7 @@ function kanjiForLevel(lv){
 /* ============ HOME ============ */
 function wordOfDay(){
   const pool = [1,2].flatMap(lv=>(VOCAB[lv]||[]).map((w,i)=>[lv,i]));
-  const d = Math.floor(Date.now()/86400000);
+  const t = new Date(), d = Math.floor(Date.UTC(t.getFullYear(), t.getMonth(), t.getDate())/86400000); // changes at local midnight
   return pool[(d*7919) % pool.length];
 }
 function renderHome(){
@@ -728,18 +902,18 @@ function onHomeSearch(e){
   const box = document.getElementById('searchResults'), main = document.getElementById('homeMain');
   if(!q){ box.innerHTML = ''; main.classList.remove('hidden'); return; }
   main.classList.add('hidden');
-  const qh = toHira(raw);
+  const qh = toHira(raw).replace(/[～〜\s]/g,'') || raw;
   const isLatin = /^[a-z' -]+$/.test(q);
-  const results = [];
-  outer: for(const lv of LEVEL_ORDER){
-    const list = VOCAB[lv]||[];
-    for(let i=0;i<list.length;i++){
-      const [h,r,m] = list[i];
-      if(h.includes(raw) || toHira(h).includes(qh) || (r && toHira(r).includes(qh)) || m.toLowerCase().includes(q) || (isLatin && romajiOfWord(lv,i).replace(/'/g,'').includes(q.replace(/'/g,'')))){
-        results.push([lv,i]); if(results.length>=40) break outer;
-      }
-    }
-  }
+  const exact = [], starts = [], other = [];
+  const bare = s=>toHira(s).replace(/[～〜\s]/g,''), ql = q.replace(/[~'\s]/g,'');
+  for(const lv of LEVEL_ORDER) (VOCAB[lv]||[]).forEach((w,i)=>{
+    const forms = (w[0]+';'+(w[1]||'')).split(';').map(bare).filter(Boolean);
+    const rom = isLatin && ql ? romajiOfWord(lv,i).replace(/['~\s]/g,'').split('/') : [];
+    if(forms.includes(qh) || rom.includes(ql)) exact.push([lv,i]);
+    else if(forms.some(x=>x.startsWith(qh)) || rom.some(x=>x.startsWith(ql))) starts.push([lv,i]);
+    else if(forms.some(x=>x.includes(qh)) || rom.some(x=>x.includes(ql)) || w[2].toLowerCase().includes(q)) other.push([lv,i]);
+  });
+  const results = exact.concat(starts, other).slice(0, 40);
   const chars = [...raw];
   const kanjiCard = (chars.length===1 && KANJI[raw]) ? (()=>{ const k = kanjiInfo(raw); return `<button class="root-card" data-kanji="${escAttr(raw)}">
       <span class="gen paper" style="--ts:52px" lang="ja">${escapeHtml(raw)}</span>
@@ -932,9 +1106,8 @@ function openWordSheet(lv, idx, fromBack){
     ${kanjiBlockHtml(w[0])}`, 'คำศัพท์ '+w[0]);
   bd.querySelector('#audioBtn').addEventListener('click', ()=>sayWord(w));
   bd.querySelector('#starBtn').addEventListener('click', ()=>{
-    st.starred = !st.starred;
+    toggleStar(key); if(S.fcSettings.order==='star') S.fc.deckKey = null;
     bd.querySelector('#starBtn').innerHTML = st.starred ? '&#9733;' : '&#9734;';
-    saveProgressDebounced(key);
   });
   loadUsageInto(bd.querySelector('#usageBox'), lv, idx, w, true);
 }
@@ -1176,7 +1349,11 @@ function fcFlip(){
 }
 function saveFcPos(){ if(S.fcSettings.order!=='seq') return; S.fcSettings.pos[S.fc.deckKey] = Math.min(S.fc.pos, Math.max(0, S.fc.deck.length-1)); saveFcSettings(); }
 function fcGo(d){ const n = S.fc.deck.length; if(!n) return; S.fc.pos = Math.max(0, Math.min(n, S.fc.pos + d)); saveFcPos(); drawFlashcard(); }
-function fcGrade(good){ const c = S.fc.cur; if(!c) return; reviewAnswer(c.key, good); showToast(good ? 'เก่งมาก! เลื่อนไปกล่องถัดไป' : 'ไม่เป็นไร คำนี้จะกลับมาให้ทบทวนเร็วๆ นี้'); fcGo(1); }
+function gradeText(ok, r){
+  if(!ok) return 'ไม่เป็นไร คำนี้จะกลับมาให้ทบทวนอีก';
+  return r.moved ? 'จำได้! เจอกันอีก'+(r.days===1 ? 'พรุ่งนี้' : 'ใน '+r.days+' วัน') : 'ถูกต้อง! คำนี้ยังไม่ถึงรอบทบทวน';
+}
+function fcGrade(good){ const c = S.fc.cur; if(!c) return; const r = reviewAnswer(c.key, good); showToast(gradeText(good, r)); fcGo(1); }
 document.addEventListener('keydown', e=>{
   if(S.view!=='browse' || (S.browseMode||'cards')!=='cards' || document.getElementById('sheetBackdrop')) return;
   if(e.target && /input|textarea|select/i.test(e.target.tagName)) return;
@@ -1219,7 +1396,7 @@ function renderQuiz(){
     root().querySelectorAll('[data-quiz-level]').forEach(el=>el.addEventListener('click', ()=>startQuiz(el.dataset.quizLevel==='star' ? 'star' : Number(el.dataset.quizLevel))));
     return;
   }
-  if(S.quiz.finished) drawQuizSummary(); else drawQuizQuestion();
+  if(S.quiz.finished) drawQuizSummary(); else drawQuizQuestion(true);
 }
 function quizPool(lv){
   if(lv==='star') return Object.keys(S.progress.words).filter(k=>S.progress.words[k].starred).map(k=>k.split('-').map(Number)).filter(([l,i])=>VOCAB[l] && VOCAB[l][i]);
@@ -1228,27 +1405,35 @@ function quizPool(lv){
 function startQuiz(lv){
   const pool = quizPool(lv);
   if(pool.length < 1){ showToast('ยังไม่มีคำที่ติดดาว — แตะ ☆ ในหน้ารายละเอียดคำก่อน'); return; }
-  Object.assign(S.quiz, {level:lv, pool:shuffleArr(pool), correct:0, total:0, wrongList:[], finished:false, limit:S.quizSettings.length});
+  Object.assign(S.quiz, {level:lv, pool:shuffleArr(pool), word:null, correct:0, total:0, stay:0, wrongList:[], finished:false, limit:S.quizSettings.length});
   renderQuiz();
 }
 function exitQuiz(){ S.quiz.level = null; S.quiz.finished = false; goto('quiz'); }
 function quizLabel(){ return S.quiz.level==='star' ? 'ติดดาว' : LEVEL_LABELS[S.quiz.level]; }
-function drawQuizQuestion(){
+/* distractors never share a meaning with the answer: whole "/" parts are compared, notes in brackets ignored */
+function glossParts(s){ const t = String(s).replace(/\([^)]*\)/g,' ').split('/').map(x=>x.trim()).filter(Boolean); return t.length ? t : [String(s)]; }
+function quizOptions(lv, idx){
+  const w = VOCAB[lv][idx], mine = new Set(glossParts(w[2])), seen = new Set([w[2]]), out = [[lv,idx]];
+  const at = LEVEL_ORDER.indexOf(lv);
+  for(const l of LEVEL_ORDER.slice(at).concat(LEVEL_ORDER.slice(0, at))){
+    for(const i of shuffleArr(VOCAB[l].map((_,i)=>i))){
+      if(out.length>=4) return shuffleArr(out);
+      const o = VOCAB[l][i];
+      if(o[0]===w[0] || seen.has(o[2]) || glossParts(o[2]).some(g=>mine.has(g))) continue;
+      seen.add(o[2]); out.push([l,i]);
+    }
+  }
+  return shuffleArr(out);
+}
+function drawQuizQuestion(same){
+  same = same===true && !!S.quiz.word && !S.quiz.answered; // also used as a click handler
   const q = S.quiz, dir = S.quizSettings.dir;
   if(q.limit && q.total >= q.limit){ q.finished = true; drawQuizSummary(); return; }
-  if(!q.pool.length) q.pool = shuffleArr(quizPool(q.level));
-  const [lv, idx] = q.pool.pop();
+  if(!same && !q.pool.length) q.pool = shuffleArr(quizPool(q.level));
+  const [lv, idx] = same ? [q.word.lv, q.word.idx] : q.pool.pop();
   const w = VOCAB[lv][idx];
   q.word = {lv, idx, w}; q.answered = false;
-  const src = VOCAB[lv].length >= 8 ? VOCAB[lv].map((x,i)=>[lv,i]) : (VOCAB[1].map((x,i)=>[1,i]));
-  const seen = new Set([w[2]]), opts = [[lv,idx]];
-  for(const [l,i] of shuffleArr(src)){
-    if(opts.length>=4) break;
-    const o = VOCAB[l][i];
-    if(o[0]===w[0] || seen.has(o[2])) continue;
-    seen.add(o[2]); opts.push([l,i]);
-  }
-  q.options = shuffleArr(opts);
+  if(!same) q.options = quizOptions(lv, idx);
   const n = q.total + 1, pct = q.limit ? Math.round(q.total/q.limit*100) : 0;
   let prompt;
   if(dir==='th') prompt = `<div class="quiz-prompt">${escapeHtml(w[2])}</div><div class="seg-note" style="margin:0">เลือกคำภาษาญี่ปุ่นที่ตรงกับความหมายนี้</div>`;
@@ -1303,7 +1488,7 @@ function answerQuiz(opt, btn){
   qr.querySelectorAll('[data-kanji]').forEach(el=>el.addEventListener('click', ()=>openKanjiSheet(el.dataset.kanji)));
   S.progress.quizStats.totalAnswered = (S.progress.quizStats.totalAnswered||0)+1;
   if(ok) S.progress.quizStats.totalCorrect = (S.progress.quizStats.totalCorrect||0)+1;
-  reviewAnswer(wordKey(lv, idx), ok);
+  if(!reviewAnswer(wordKey(lv, idx), ok).moved && ok) q.stay++;
   const next = document.getElementById('nextQBtn');
   next.classList.remove('hidden');
   if(q.limit && q.total >= q.limit) next.innerHTML = 'ดูผลคะแนน &#8594;';
@@ -1315,7 +1500,7 @@ function drawQuizSummary(){
   root().innerHTML = `
     <div class="topbar"><div class="page-header"><button class="back-btn" id="btnQuizExit" aria-label="กลับ">&#8592;</button><h1>ผลคะแนน · ${quizLabel()}</h1></div></div>
     <div class="content">
-      <div class="quiz-card"><div class="sum-score">${q.correct}<span>/${q.total}</span></div><div class="sum-pct">ถูก ${pct}%</div><div class="sum-msg" lang="th">${msg}</div></div>
+      <div class="quiz-card"><div class="sum-score">${q.correct}<span>/${q.total}</span></div><div class="sum-pct">ถูก ${pct}%</div><div class="sum-msg" lang="th">${msg}</div>${q.stay ? '<div class="seg-note" style="margin:8px 0 0">ตอบถูกซ้ำก่อนถึงรอบ ไม่เลื่อนระดับ เพื่อให้จำได้จริง</div>' : ''}</div>
       <div style="display:flex;gap:10px;margin-top:16px;">
         <button class="btn secondary block" id="btnQuizExit2">เปลี่ยนระดับ</button>
         <button class="btn block" id="btnAgainQuiz">เล่นอีกรอบ</button>
@@ -1339,13 +1524,16 @@ function renderReview(){ setActiveNav('review'); S.review.queue = getDueReviewQu
 function drawReviewCard(){
   const q = S.review.queue;
   if(S.review.idx >= q.length){
+    S.review.revealed = false;
+    const left = S.review.sessionDone>0 ? getDueReviewQueue().length : 0;
     root().innerHTML = `
       <div class="topbar"><div class="page-header"><button class="back-btn" id="btnHome" aria-label="กลับหน้าแรก">&#8592;</button><h1>ทบทวนคำศัพท์</h1></div></div>
       <div class="content"><div class="empty-state"><div class="es-icon" style="color:var(--accent)">${ICON_SVG.done}</div>
-        ${S.review.sessionDone>0 ? `ทบทวนครบแล้ว ${S.review.sessionDone} คำในรอบนี้!` : 'ยังไม่มีคำศัพท์ที่ต้องทบทวนตอนนี้'}
-        <div class="seg-note">คำที่คุณเปิดดู ฝึกทำ หรือกด "ยังไม่รู้" จะกลับมาที่นี่ตามรอบ 1 · 3 · 7 · 14 · 30 วัน</div>
-        <div style="margin-top:16px;"><button class="btn" id="goBrowseBtn">ไปเรียนคำศัพท์ใหม่</button></div></div></div>`;
+        ${left ? `ทบทวนแล้ว ${S.review.sessionDone} คำ · ยังมี ${left} คำที่จำไม่ได้` : S.review.sessionDone>0 ? `ทบทวนครบแล้ว ${S.review.sessionDone} คำในรอบนี้!` : 'ยังไม่มีคำศัพท์ที่ต้องทบทวนตอนนี้'}
+        <div class="seg-note">คำที่เปิดดูแล้วจะเข้าคิวทบทวนทันที ตอบถูกจะเว้นไป 1, 3, 7, 14 และ 30 วันตามลำดับ ตอบผิดจะเริ่มนับใหม่</div>
+        <div style="margin-top:16px;">${left ? '<button class="btn" id="againBtn" style="margin:0 8px 8px 0">ทวนอีกรอบ</button>' : ''}<button class="btn ${left ? 'secondary' : ''}" id="goBrowseBtn">ไปเรียนคำศัพท์ใหม่</button></div></div></div>`;
     document.getElementById('btnHome').addEventListener('click', ()=>goto('home'));
+    const ag = document.getElementById('againBtn'); if(ag) ag.addEventListener('click', renderReview);
     document.getElementById('goBrowseBtn').addEventListener('click', ()=>goto('browse'));
     return;
   }
@@ -1379,7 +1567,15 @@ function revealFlash(){
   document.getElementById('flashHint').classList.add('hidden');
   sayWord(S.review.queue[S.review.idx].w);
 }
-function answerReview(ok){ const it = S.review.queue[S.review.idx]; reviewAnswer(it.key, ok); S.review.sessionDone++; S.review.idx++; drawReviewCard(); }
+function answerReview(ok){
+  const q = S.review.queue, it = q[S.review.idx]; if(!it) return;
+  reviewAnswer(it.key, ok);
+  if(!it.again){ S.review.sessionDone++; if(!ok) q.push(Object.assign({}, it, {again:true})); } // missed words come round once more
+  S.review.idx++;
+  const nx = q[S.review.idx];
+  if(nx && nx.again && !it.again) showToast('คำที่ยังไม่รู้ '+(q.length-S.review.idx)+' คำ จะถามอีกครั้ง');
+  drawReviewCard();
+}
 document.addEventListener('keydown', e=>{
   if(S.view!=='review' || document.getElementById('sheetBackdrop') || !S.review.revealed) return;
   if(e.key==='1') answerReview(false); else if(e.key==='2') answerReview(true);
@@ -1490,7 +1686,8 @@ function firestoreAdapter(){
     doc(path){ return {
       set: (o)=>f.setDoc(f.doc(db, path), o),
       get: async ()=>{ const d = await f.getDoc(f.doc(db, path)); return { exists: d.exists(), data:()=>d.data() }; }
-    }; }
+    }; },
+    tx(path, fn){ const r = f.doc(db, path); return f.runTransaction(db, async t=>{ const d = await t.get(r), o = fn(d.exists() ? d.data() : {}); t.set(r, o); return o; }); }
   };
 }
 
@@ -1505,7 +1702,7 @@ async function initFirebase(){
     try{ auth.languageCode = 'th'; }catch(e){}
     FB = { auth, db: fsM.getFirestore(app), m: authM, f: fsM };
     S.fbReady = true;
-    if(S.view==='home') renderHome();
+    refreshQuietly();
 
     // finish an email-link sign-in if we arrived from the email
     if(authM.isSignInWithEmailLink(auth, location.href)){
@@ -1523,24 +1720,47 @@ async function initFirebase(){
     }
     authM.getRedirectResult(auth).catch(()=>{});
 
-    authM.onAuthStateChanged(auth, async (user)=>{
-      if(user){
-        S.authMode = 'firebase';
-        S.userId = user.uid;
-        S.userEmail = user.email || null;
-        S.userPhoto = user.photoURL || null;
-        S.userName = (user.displayName||'').split(' ')[0] || (user.email||'').split('@')[0] || null;
-        DB = firestoreAdapter(); S.hasDb = true;
-        await loadProgress();
-      }else{
-        if(S.authMode==='firebase'){ S.userId=null; S.userName=null; S.userEmail=null; S.userPhoto=null; S.authMode=null; DB=null; S.hasDb=false; }
-      }
-      const acct = document.getElementById('authSheet'); if(acct){ acct.remove(); if(user) showToast('เข้าสู่ระบบแล้ว · ซิงก์ความคืบหน้าเรียบร้อย'); }
-      goto(S.view);
-    });
+    authM.onAuthStateChanged(auth, onAuth);
   }catch(e){
     console.error('firebase unavailable', e);
   }
+}
+
+/* ============ SIGN-IN RESULT (same text in en/ zh/ ja/ ko/) ============ */
+function closeAnySheet(){ if(typeof closeSheet==='function') closeSheet(); else closeWordSheet(); }
+function wordSheetOpen(){ return !!document.querySelector('.sheet-backdrop:not(#authSheet)'); }
+/* show new sync state or progress without interrupting: quiz, exam, review, cards, search and open sheets are left alone */
+function refreshQuietly(){
+  if(S.view==='stats'){ if(!wordSheetOpen()) renderStats(); return; }
+  if(S.view!=='home') return;
+  const q = document.getElementById('homeSearch');
+  if(!wordSheetOpen() && !(q && (q.value || document.activeElement===q))){ renderHome(); return; }
+  const pill = document.querySelector('.sync-pill'); if(!pill) return;
+  pill.outerHTML = syncPillHtml(S.hasDb && S.userId);
+  const ab = document.getElementById('accountBtn'); if(ab) ab.addEventListener('click', openAccountSheet);
+}
+/* body of authM.onAuthStateChanged(auth, onAuth) */
+async function onAuth(user){
+  if(user){
+    if(S.progress.owner && S.progress.owner!==user.uid && wordSheetOpen()) closeAnySheet();
+    S.authMode = 'firebase'; S.userId = user.uid; S.userEmail = user.email||null; S.userPhoto = user.photoURL||null;
+    S.userName = (user.displayName||'').split(' ')[0] || (user.email||'').split('@')[0] || null;
+    DB = firestoreAdapter(); S.hasDb = true;
+    await loadProgress();
+    if(S.userId!==user.uid) return;
+  }else{
+    if(S.progress.owner){ if(wordSheetOpen()) closeAnySheet(); leaveAccount(); }
+    if(S.authMode==='firebase'){ S.userId = S.userName = S.userEmail = S.userPhoto = S.authMode = null; DB = null; S.hasDb = false; }
+  }
+  if(user && document.getElementById('authSheet')){ closeAuthSheet(); showToast('เข้าสู่ระบบแล้ว · ซิงก์ความคืบหน้าเรียบร้อย'); }
+  refreshQuietly();
+}
+/* sign-out button */
+async function signOutHere(){
+  const saved = await withTimeout(saveProgressNow(), 8000).catch(()=>false);
+  await FB.m.signOut(FB.auth);
+  closeAuthSheet();
+  showToast(saved ? 'ออกจากระบบแล้ว ความคืบหน้าอยู่ในบัญชีของคุณ' : 'ออกจากระบบแล้ว ส่วนที่ยังไม่ซิงก์เก็บไว้ในเครื่องนี้จนกว่าคุณจะเข้าสู่ระบบอีกครั้ง');
 }
 
 function syncPillHtml(syncOn){
@@ -1589,11 +1809,7 @@ function openAccountSheet(){
   el.querySelector('#closeAuthBtn').addEventListener('click', closeAuthSheet);
   const msg = (t, err)=>{ const b=el.querySelector('#authMsg'); if(b) b.innerHTML = `<div class="auth-msg ${err?'err':''}">${t}</div>`; };
   if(signedIn){
-    el.querySelector('#signOutBtn').addEventListener('click', async ()=>{
-      await saveProgressNow();
-      await FB.m.signOut(FB.auth);
-      closeAuthSheet(); showToast('ออกจากระบบแล้ว');
-    });
+    el.querySelector('#signOutBtn').addEventListener('click', signOutHere);
     return;
   }
   el.querySelector('#googleBtn').addEventListener('click', async ()=>{
@@ -1624,7 +1840,7 @@ function openAccountSheet(){
 /* ============ INIT ============ */
 let SAMPLE = null;
 async function initApp(){
-  S.progress = normProgress(lsGet(LS_KEY, null));
+  bootProgress();
   const h = (location.hash||'').slice(1);
   if(h==='kana' || h==='kanji'){ S.browseMode = h; goto('browse'); } else renderHome();
   const cl = window.claude;
@@ -1641,7 +1857,7 @@ async function initApp(){
   }
   if(db && S.userId){ DB = db; S.hasDb = true; await loadProgress(); trackVisit(db, S.userId); }
   if(db && S.isOwner) loadSiteStats(db).then(st=>{ S.siteStats = st; if(S.view==='stats') renderStats(); }).catch(()=>{});
-  if(S.view==='home') renderHome();
+  refreshQuietly();
 }
 initApp();
 </script>
@@ -1656,13 +1872,15 @@ const TYPE_LABEL = {F:'เติมคำในช่องว่าง', R:'ก
 const EX = { lv:null, order:null, i:0, score:0, wrong:[], answered:false, opts:null, review:false };
 let store = {};
 try{ store = JSON.parse(localStorage.getItem(EXAM_KEY)) || {}; }catch(e){ store = {}; }
+if(!isObj(store)) store = {};
+for(const k in store) if(!isObj(store[k])) delete store[k];
 function save(){ try{ localStorage.setItem(EXAM_KEY, JSON.stringify(store)); }catch(e){} }
 function shuf(a){ a = a.slice(); for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; }
 function esc(s){ return escapeHtml(String(s)); }
 function blankHtml(s){ return esc(s).replace(/_{2,}/g, '<span class="ex-blank">&nbsp;</span>'); }
 function persist(){
   const st = store[EX.lv] = store[EX.lv] || {};
-  if(EX.review) return;
+  if(EX.review || EX.i >= EX.order.length) return;
   st.cur = { order:EX.order, i:EX.i, score:EX.score, wrong:EX.wrong };
   save();
 }
@@ -1718,8 +1936,8 @@ function injectList(){
 function openExam(lv){
   const qs = EXAM_DATA[lv]; const s = store[lv] || {};
   EX.lv = lv; EX.review = false;
-  if(s.cur && s.cur.i > 0 && s.cur.i < qs.length && s.cur.order && s.cur.order.length===qs.length){
-    Object.assign(EX, {order:s.cur.order, i:s.cur.i, score:s.cur.score, wrong:s.cur.wrong||[]});
+  if(isObj(s.cur) && s.cur.i > 0 && s.cur.i < qs.length && Array.isArray(s.cur.order) && s.cur.order.length===qs.length && s.cur.order.every(k=>qs[k])){
+    Object.assign(EX, {order:s.cur.order, i:s.cur.i, score:num(s.cur.score, 0), wrong:(Array.isArray(s.cur.wrong) ? s.cur.wrong : []).filter(w=>w && qs[w.q])});
   } else startFresh(lv);
   S.view = 'quiz';
   drawQ(); window.scrollTo(0,0);
@@ -1787,16 +2005,19 @@ function answer(k){
   const pill = root().querySelector('.progress-pill'); if(pill) pill.innerHTML = '&#10003; ' + EX.score;
   document.getElementById('exNext').classList.remove('hidden');
   if(EX.i+1 < EX.order.length){ EX.i++; persist(); EX.i--; } // save position so a reload resumes at the next question
+  else{ if(!EX.review) recordResult(); document.getElementById('exEnd').classList.add('hidden'); } // last answer: the result counts even if the page is closed now
   ex.scrollIntoView({behavior:'smooth', block:'nearest'});
+}
+function recordResult(){
+  const s = store[EX.lv] = store[EX.lv] || {};
+  EX.isBest = s.best != null && EX.score > s.best;
+  if(s.best == null || EX.score > s.best) s.best = EX.score;
+  s.last = EX.score; s.done = (s.done||0) + 1; delete s.cur; save();
 }
 function drawSummary(){
   const qs = EXAM_DATA[EX.lv]; const total = EX.order.length;
   const s = store[EX.lv] = store[EX.lv] || {};
-  let isBest = false;
-  if(!EX.review){
-    s.last = EX.score; if(s.best == null || EX.score > s.best){ s.best = EX.score; isBest = true; }
-    s.done = (s.done||0) + 1; delete s.cur; save();
-  }
+  const isBest = !EX.review && EX.isBest;
   const pct = Math.round(EX.score/total*100);
   const msg = pct>=90 ? 'ยอดเยี่ยม! พร้อมขึ้นระดับถัดไป' : pct>=70 ? 'ดีมาก ทบทวนข้อที่ผิดอีกนิด' : pct>=50 ? 'ผ่านครึ่งแล้ว ลองทบทวนแล้วทำใหม่' : 'ลองทบทวนคำศัพท์ระดับนี้ แล้วกลับมาทำอีกครั้ง';
   const wrongHtml = EX.wrong.map(w=>{
