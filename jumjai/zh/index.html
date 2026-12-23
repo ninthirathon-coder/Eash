@@ -580,7 +580,8 @@
   .rad-hero-name span{font-family:'Noto Serif SC',serif;color:var(--ink);}
 </style>
 <link href="https://fonts.googleapis.com/css2?family=Mitr:wght@400;500;600&family=Anuphan:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/theme.css?v=1">
+<link rel="stylesheet" href="/theme.css?v=2">
+<script src="/ui.js?v=1"></script>
 </head>
 <body>
 <div id="app">
@@ -590,7 +591,7 @@
   <nav class="bottom-nav" id="bottomNav">
     <button class="nav-item" data-nav="home"><span class="nav-ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/></svg></span><span class="nav-lb">หน้าแรก</span></button>
     <button class="nav-item" data-nav="browse"><span class="nav-ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16"/><path d="M12 4v16M4 12h16" stroke-dasharray="2 2"/></svg></span><span class="nav-lb">เรียนศัพท์</span></button>
-    <button class="nav-item" data-nav="quiz"><span class="nav-ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/></svg></span><span class="nav-lb">ฝึกทำ</span></button>
+    <button class="nav-item" data-nav="quiz"><span class="nav-ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/></svg></span><span class="nav-lb">แบบฝึก</span></button>
     <button class="nav-item" data-nav="review"><span class="nav-ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.3-5.6"/><path d="M20 4v4h-4"/></svg></span><span class="nav-lb">ทบทวน</span></button>
     <button class="nav-item" data-nav="stats"><span class="nav-ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 20V11M12 20V5M19 20v-7"/></svg></span><span class="nav-lb">สถิติ</span></button>
   </nav>
@@ -1074,7 +1075,8 @@ function bindTtsSettings(){
 }
 function setActiveNav(name){
   document.querySelectorAll('.nav-item').forEach(el=>{
-    el.classList.toggle('active', el.dataset.nav===name);
+    const on = el.dataset.nav===name; el.classList.toggle('active', on);
+    if(on) el.setAttribute('aria-current','page'); else el.removeAttribute('aria-current');
   });
 }
 function root(){ return document.getElementById('view-root'); }
@@ -1106,7 +1108,12 @@ function bindLevelRows(){
     el.addEventListener('click', ()=>{ S.browseLevel = Number(el.dataset.openLevel); goto('browse'); });
   });
 }
+/* first visit: ten everyday level-1 words as cards, then the whole level */
+const STARTER = [146,240,13,220,145,187,191,20,70,155];
+function isNewLearner(){ return !Object.keys(S.progress.words).length; }
+function openStarter(){ S.fc.starter = true; S.fc.deckKey = null; S.browseLevel = 1; S.browseMode = 'cards'; goto('browse'); }
 function renderHome(){
+  S.fc.starter = false;
   setActiveNav('home');
   const greetName = S.userName ? escapeHtml(S.userName) : '';
   const syncOn = S.hasDb && S.userId;
@@ -1129,7 +1136,7 @@ function renderHome(){
       ${syncPillHtml(syncOn)}
       <label class="search-box">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
-        <input id="homeSearch" type="search" aria-label="ค้นหาคำศัพท์" placeholder="ค้นหา 汉字 / pīnyīn / ความหมาย">
+        <input id="homeSearch" type="search" aria-label="ค้นหาคำศัพท์" placeholder="คำจีน พินอิน หรือความหมาย">
       </label>
     </div>
     <div class="content">
@@ -1141,13 +1148,14 @@ function renderHome(){
             ${due>0 ? `<div><small>ทบทวนวันนี้</small><strong>${due.toLocaleString()} คำ</strong><small>ถึงกำหนดตามรอบทวนซ้ำ</small></div>
             <button class="btn" data-nav="review">เริ่มทบทวน</button>`
             : `<div><small>คำประจำวัน · ${LEVEL_LABELS[wdLv]}</small><strong lang="zh" style="font-family:'Noto Serif SC',serif;">${escapeHtml(wd[0])}</strong><small>${escapeHtml(wd[1])} · ${escapeHtml(wd[2])}</small></div>
-            <button class="btn" data-nav="quiz">เริ่มแบบฝึกหัด</button>`}
+            ${isNewLearner() ? '<button class="btn" data-starter>เริ่มเรียน 10 คำแรก</button>' : '<button class="btn" data-nav="quiz">เริ่มแบบฝึก</button>'}`}
           </div>
         </div>
-        <div class="section-title"><h2>ระดับ HSK</h2><span class="lr-legend"><span><i class="seen"></i>เรียนแล้ว</span><span><i></i>จำได้</span></span></div>
+        ${isNewLearner() ? '<div class="seg-note">ดูการ์ดคำศัพท์ แล้วทำแบบฝึก จากนั้นกลับมาทบทวนตามรอบ</div>' : ''}
+        <div class="section-title"><h2>ระดับ HSK</h2><span class="lr-legend"><span><i class="seen"></i>เริ่มเรียนแล้ว</span><span><i></i>จำได้</span></span></div>
         <div class="level-list">${levelRows}</div>
         <div class="quick-row">
-          <button data-nav="quiz">${ICON_SVG.quiz}แบบฝึกหัด</button>
+          <button data-nav="quiz">${ICON_SVG.quiz}แบบฝึก</button>
           <button data-nav="stats">${ICON_SVG.stats}สถิติ</button>
         </div>
       </div>
@@ -1162,6 +1170,7 @@ function renderHome(){
   root().querySelectorAll('[data-open-level]').forEach(el=>{
     el.addEventListener('click', ()=>{ S.browseLevel = Number(el.dataset.openLevel); goto('browse'); });
   });
+  root().querySelectorAll('[data-starter]').forEach(el=>el.addEventListener('click', openStarter));
   root().querySelectorAll('[data-nav]').forEach(el=>{
     el.addEventListener('click', ()=>goto(el.dataset.nav));
   });
@@ -1214,8 +1223,8 @@ function onHomeSearch(e){
   box.innerHTML = radHtml + rootHtml + results.map(r=>{
     const key = wordKey(r.lv, r.idx);
     const w = S.progress.words[key];
-    return `<div class="word-row" data-word-lv="${r.lv}" data-word-idx="${r.idx}">
-      <div class="wr-hanzi">${escapeHtml(r.h)}</div>
+    return `<div class="word-row" role="button" tabindex="0" data-word-lv="${r.lv}" data-word-idx="${r.idx}">
+      <div class="wr-hanzi" lang="zh-CN">${escapeHtml(r.h)}</div>
       <div class="wr-mid"><div class="wr-pinyin">${escapeHtml(r.p)} · ${LEVEL_LABELS[r.lv]}</div><div class="wr-meaning">${escapeHtml(r.m)}</div></div>
       <div class="wr-box ${w?'':'new'}">${w ? 'กล่อง '+w.box : 'ใหม่'}</div>
     </div>`;
@@ -1254,7 +1263,7 @@ function renderBrowse(){
 
   let levelTabs = '';
   LEVEL_ORDER.forEach(l=>{
-    levelTabs += `<button class="nav-item" style="flex:0 0 auto;padding:6px 14px;border-radius:20px;background:${l===lv?'var(--accent)':'var(--surface)'};color:${l===lv?'var(--on-accent)':'var(--ink)'};border:1px solid var(--border);font-size:12px;" data-switch-level="${l}">${LEVEL_LABELS[l]}</button>`;
+    levelTabs += `<button class="pill-tab ${l===lv?'on':''}" style="flex:0 0 auto;padding:7px 14px;font-size:12px;font-weight:600;font-family:inherit;cursor:pointer;" data-switch-level="${l}">${LEVEL_LABELS[l]}</button>`;
   });
 
   let domainTabs = '';
@@ -1275,8 +1284,8 @@ function renderBrowse(){
     const key = wordKey(lv, idx);
     const st = S.progress.words[key];
     const tag = (isL7 && domain==='all' && wordDomain(w)!=='gen') ? `<span style="font-size:11px;color:var(--accent);border:1px solid var(--accent);border-radius:10px;padding:1px 6px;margin-left:6px;">${DOMAIN_LABELS[wordDomain(w)]}</span>` : '';
-    return `<div class="word-row" data-idx="${idx}">
-      <div class="wr-hanzi">${escapeHtml(w[0])}</div>
+    return `<div class="word-row" role="button" tabindex="0" data-idx="${idx}">
+      <div class="wr-hanzi" lang="zh-CN">${escapeHtml(w[0])}</div>
       <div class="wr-mid"><div class="wr-pinyin">${escapeHtml(w[1])}${tag}</div><div class="wr-meaning">${escapeHtml(w[2])}</div></div>
       <div class="wr-box ${st?'':'new'}">${st ? (st.box>=MASTER_BOX?'&#10003; จำได้':'กล่อง '+st.box) : 'ใหม่'}</div>
     </div>`;
@@ -1322,7 +1331,7 @@ function renderBrowseRoots(){
   const all = rootsForLevel(lv);
   let levelTabs = '';
   LEVEL_ORDER.forEach(l=>{
-    levelTabs += `<button class="nav-item" style="flex:0 0 auto;padding:6px 14px;border-radius:20px;background:${l===lv?'var(--accent)':'var(--surface)'};color:${l===lv?'var(--on-accent)':'var(--ink)'};border:1px solid var(--border);font-size:12px;" data-switch-level="${l}">${LEVEL_LABELS[l]}</button>`;
+    levelTabs += `<button class="pill-tab ${l===lv?'on':''}" style="flex:0 0 auto;padding:7px 14px;font-size:12px;font-weight:600;font-family:inherit;cursor:pointer;" data-switch-level="${l}">${LEVEL_LABELS[l]}</button>`;
   });
   root().innerHTML = `
     <div class="topbar">
@@ -1520,8 +1529,8 @@ function openRootSheet(ch, fromBack, initLv){
       const rows = all.filter(([l])=>l===lv).map(([l,i])=>{
         const w = VOCAB[l][i];
         const st = S.progress.words[wordKey(l,i)];
-        return `<div class="word-row" data-word-lv="${l}" data-word-idx="${i}">
-          <div class="wr-hanzi">${highlightChar(w[0], ch)}</div>
+        return `<div class="word-row" role="button" tabindex="0" data-word-lv="${l}" data-word-idx="${i}">
+          <div class="wr-hanzi" lang="zh-CN">${highlightChar(w[0], ch)}</div>
           <div class="wr-mid"><div class="wr-pinyin">${escapeHtml(w[1])}</div><div class="wr-meaning">${escapeHtml(w[2])}</div></div>
           <div class="wr-box ${st?'':'new'}">${st ? 'กล่อง '+st.box : 'ใหม่'}</div>
         </div>`;
@@ -1562,9 +1571,9 @@ function openWordSheet(lv, idx, fromBack){
           <div class="sheet-hanzi">${tianWord(w[0], 84, 270)}</div>
           <div class="sheet-pinyin">${escapeHtml(w[1])}</div>
         </div>
-        <button class="sheet-star" id="starBtn">${st.starred ? '&#9733;' : '&#9734;'}</button>
+        <button class="sheet-star" id="starBtn" aria-label="ติดดาว">${st.starred ? '&#9733;' : '&#9734;'}</button>
       </div>
-      <button class="sheet-audio" id="audioBtn"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M17 9a4 4 0 0 1 0 6"/></svg></button>
+      <button class="sheet-audio" id="audioBtn" aria-label="ฟังเสียง"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M17 9a4 4 0 0 1 0 6"/></svg></button>
       <div class="sheet-meaning">${escapeHtml(w[2])}</div>
       <div style="margin-top:12px">${radChipsHtml(w[0])}</div>
       <div class="usage-box" id="usageBox" style="margin-top:14px"></div>
@@ -1600,8 +1609,8 @@ document.addEventListener('click', (e)=>{
   if(!speak(b.dataset.say)) showToast('อุปกรณ์นี้ไม่รองรับการอ่านออกเสียง');
 });
 function levelTabsHtml(lv){
-  return `<div style="display:flex;gap:8px;overflow-x:auto;padding-bottom:2px;">` + LEVEL_ORDER.map(l=>
-    `<button class="nav-item" style="flex:0 0 auto;padding:6px 14px;border-radius:20px;background:${l===lv?'var(--accent)':'var(--surface)'};color:${l===lv?'var(--on-accent)':'var(--ink)'};border:1px solid var(--border);font-size:12px;" data-switch-level="${l}">${LEVEL_LABELS[l]}</button>`
+  return `<div class="tabs-row" style="display:flex;gap:8px;overflow-x:auto;">` + LEVEL_ORDER.map(l=>
+    `<button class="pill-tab ${l===lv?'on':''}" style="flex:0 0 auto;padding:7px 14px;font-size:12px;font-weight:600;font-family:inherit;cursor:pointer;" data-switch-level="${l}">${LEVEL_LABELS[l]}</button>`
   ).join('') + `</div>`;
 }
 function domainTabsHtml(){
@@ -1852,13 +1861,15 @@ const FC_KEY = 'jumjai_fc_v1';
 S.fcSettings = (()=>{ const d = {front:'py', order:'seq', pos:{}}; try{ Object.assign(d, JSON.parse(localStorage.getItem(FC_KEY)||'{}')); }catch(e){} if(!d.pos || typeof d.pos!=='object') d.pos = {}; return d; })();
 function saveFcSettings(){ try{ localStorage.setItem(FC_KEY, JSON.stringify(S.fcSettings)); }catch(e){} }
 S.fc = {deckKey:null, deck:[], pos:0, flipped:false, cur:null};
-function fcDeckKey(){ return S.browseLevel+'|'+(S.browseLevel===7 ? (S.browseDomain||'all') : 'all')+'|'+S.fcSettings.order; }
+function fcDeckKey(){ return S.fc.starter && S.browseLevel===1 ? 'starter' : S.browseLevel+'|'+(S.browseLevel===7 ? (S.browseDomain||'all') : 'all')+'|'+S.fcSettings.order; }
 function buildFcDeck(){
   const lv = S.browseLevel, list = VOCAB[lv]||[];
   const dom = lv===7 ? (S.browseDomain||'all') : 'all';
   let idxs = [];
   list.forEach((w,i)=>{ if(lv===7 && dom!=='all' && wordDomain(w)!==dom) return; idxs.push(i); });
-  const ord = S.fcSettings.order;
+  if(S.browseLevel!==1) S.fc.starter = false;
+  const ord = S.fc.starter ? 'starter' : S.fcSettings.order;
+  if(ord==='starter') idxs = STARTER.filter(i=>VOCAB[1][i]);
   if(ord==='new') idxs = idxs.filter(i=>{ const st = S.progress.words[wordKey(lv,i)]; return !st || st.box<MASTER_BOX; });
   if(ord==='star') idxs = idxs.filter(i=>{ const st = S.progress.words[wordKey(lv,i)]; return st && st.starred; });
   if(ord==='shuffle') idxs = shuffleArr(idxs);
@@ -1866,6 +1877,7 @@ function buildFcDeck(){
   S.fc.pos = ord==='seq' ? Math.min(S.fcSettings.pos[S.fc.deckKey]||0, Math.max(0, idxs.length-1)) : 0;
   S.fc.flipped = false;
 }
+const FC_ORDER_TH = {seq:'ตามลำดับ', shuffle:'สุ่ม', new:'ยังจำไม่ได้', star:'ติดดาว'};
 function renderBrowseCards(){
   const lv = S.browseLevel;
   if(!S.browseDomain) S.browseDomain = 'all';
@@ -1882,15 +1894,15 @@ function renderBrowseCards(){
     </div>
     <div class="content">
       <div class="fc-opts">
-        ${segHtml('fcfront', [{v:'py',t:'หน้าการ์ด: 汉字 + pīnyīn'},{v:'hz',t:'汉字 อย่างเดียว'}], S.fcSettings.front)}
-        ${segHtml('fcorder', [{v:'seq',t:'ตามลำดับ'},{v:'shuffle',t:'สุ่ม'},{v:'new',t:'ยังจำไม่ได้'},{v:'star',t:'ติดดาว'}], S.fcSettings.order)}
+        ${segHtml('fcfront', [{v:'py',t:'汉字 + pīnyīn'},{v:'hz',t:'เฉพาะ 汉字'}], S.fcSettings.front)}
+        <details class="fc-order"><summary aria-label="ลำดับการ์ด: ${S.fc.starter?'คำเริ่มต้น':FC_ORDER_TH[S.fcSettings.order]||FC_ORDER_TH.seq}">${S.fc.starter?'คำเริ่มต้น':FC_ORDER_TH[S.fcSettings.order]||FC_ORDER_TH.seq}</summary>${segHtml('fcorder', [{v:'seq',t:'ตามลำดับ'},{v:'shuffle',t:'สุ่ม'},{v:'new',t:'ยังจำไม่ได้'},{v:'star',t:'ติดดาว'}], S.fc.starter?'':S.fcSettings.order)}</details>
       </div>
       <div id="fcArea"></div>
     </div>`;
   wireBrowseHeader();
   root().querySelectorAll('[data-seg]').forEach(el=>el.addEventListener('click', ()=>{
     if(el.dataset.seg==='fcfront'){ S.fcSettings.front = el.dataset.val; saveFcSettings(); }
-    else if(el.dataset.seg==='fcorder'){ S.fcSettings.order = el.dataset.val; saveFcSettings(); S.fc.deckKey = null; }
+    else if(el.dataset.seg==='fcorder'){ S.fc.starter = false; S.fcSettings.order = el.dataset.val; saveFcSettings(); S.fc.deckKey = null; }
     renderBrowseCards();
   }));
   drawFlashcard();
@@ -1907,9 +1919,9 @@ function drawFlashcard(){
   if(S.fc.pos >= deck.length){
     S.fc.cur = null;
     area.innerHTML = `<div class="empty-state"><div class="es-icon" style="color:var(--accent)">${ICON_SVG.done}</div>ครบชุดแล้ว ${deck.length.toLocaleString()} คำ!<div style="display:flex;gap:10px;justify-content:center;margin-top:16px;flex-wrap:wrap;">
-      <button class="btn secondary" id="fcBackLast">ย้อนดูคำสุดท้าย</button><button class="btn" id="fcRestart">เริ่มรอบใหม่</button></div></div>`;
+      <button class="btn secondary" id="fcBackLast">ย้อนดูคำสุดท้าย</button><button class="btn" id="fcRestart">${S.fc.starter?'เรียนคำต่อไป':'เริ่มรอบใหม่'}</button></div></div>`;
     document.getElementById('fcBackLast').addEventListener('click', ()=>{ S.fc.pos = deck.length-1; drawFlashcard(); });
-    document.getElementById('fcRestart').addEventListener('click', ()=>{ S.fc.deckKey = null; buildFcDeck(); S.fc.pos = 0; saveFcPos(); drawFlashcard(); });
+    document.getElementById('fcRestart').addEventListener('click', ()=>{ if(S.fc.starter){ S.fc.starter = false; S.fc.deckKey = null; renderBrowseCards(); return; } S.fc.deckKey = null; buildFcDeck(); S.fc.pos = 0; saveFcPos(); drawFlashcard(); });
     return;
   }
   const idx = deck[S.fc.pos], w = VOCAB[lv][idx], key = wordKey(lv, idx), st = S.progress.words[key];
@@ -1927,7 +1939,7 @@ function drawFlashcard(){
           <div class="fc-py ${showPy?'':'masked'}">${showPy ? escapeHtml(w[1]) : '? ? ?'}</div>
           <div class="fc-hint">แตะการ์ดเพื่อดูความหมาย · ปัดซ้าย/ขวาเพื่อเปลี่ยนคำ</div>
         </div>
-        <div class="fc-face fc-back" id="fcBack" aria-hidden="true">
+        <div class="fc-face fc-back" id="fcBack" aria-hidden="true" inert>
           <div class="fc-back-head" id="fcBackHead" title="แตะเพื่อพลิกกลับ">
             <div><div class="fc-back-hz" lang="zh">${escapeHtml(w[0])}</div><div class="fc-back-py">${escapeHtml(w[1])}</div></div>
             <button class="sheet-audio" data-say="${escAttr(w[0])}" aria-label="ฟังเสียง">${SPEAK_SVG}</button>
@@ -1978,6 +1990,7 @@ function fcFlip(){
   card.classList.toggle('flipped', S.fc.flipped);
   document.getElementById('fcFront').setAttribute('aria-hidden', S.fc.flipped ? 'true' : 'false');
   document.getElementById('fcBack').setAttribute('aria-hidden', S.fc.flipped ? 'false' : 'true');
+  document.getElementById('fcFront').inert = S.fc.flipped; document.getElementById('fcBack').inert = !S.fc.flipped;
   document.getElementById('fcActFront').classList.toggle('hidden', S.fc.flipped);
   document.getElementById('fcActBack').classList.toggle('hidden', !S.fc.flipped);
   const box = document.getElementById('fcUsage');
@@ -1987,7 +2000,7 @@ function fcFlip(){
   }
 }
 function saveFcPos(){
-  if(S.fcSettings.order!=='seq') return;
+  if(S.fc.starter || S.fcSettings.order!=='seq') return;
   S.fcSettings.pos[S.fc.deckKey] = Math.min(S.fc.pos, Math.max(0, S.fc.deck.length-1));
   saveFcSettings();
 }
@@ -2028,7 +2041,7 @@ function saveQuizSettings(){ try{ localStorage.setItem(QS_KEY, JSON.stringify(S.
 S.quizSettings = loadQuizSettings();
 
 function segHtml(name, opts, cur){
-  return `<div class="seg">${opts.map(o=>`<button class="seg-btn ${String(o.v)===String(cur)?'on':''}" data-seg="${name}" data-val="${o.v}">${o.t}</button>`).join('')}</div>`;
+  return `<div class="seg">${opts.map(o=>`<button class="seg-btn ${String(o.v)===String(cur)?'on':''}" aria-pressed="${String(o.v)===String(cur)}" data-seg="${name}" data-val="${o.v}">${o.t}</button>`).join('')}</div>`;
 }
 
 function renderQuiz(){
@@ -2045,7 +2058,7 @@ function renderQuiz(){
       <div class="topbar">
         <div class="page-header">
           <button class="back-btn" id="btnHome">&#8592;</button>
-          <h1>แบบฝึกหัด</h1>
+          <h1>แบบฝึก</h1>
         </div>
       </div>
       <div class="content">
@@ -2169,7 +2182,7 @@ function drawQuizQuestion(same){
   root().innerHTML = `
     <div class="topbar">
       <div class="page-header">
-        <button class="back-btn" id="btnQuizExit">&#8592;</button>
+        <button class="back-btn" id="btnQuizExit" aria-label="ออกจากแบบฝึก">&#8592;</button>
         <h1>${quizLabel()} · ข้อ ${n}${S.quiz.limit?'/'+S.quiz.limit:''}</h1>
         <div class="progress-pill" id="scorePill">&#10003; ${S.quiz.correct}/${S.quiz.total}</div>
       </div>
@@ -2181,7 +2194,6 @@ function drawQuizQuestion(same){
         ${tianWord(list[idx][0], 112, 300)}
         <div class="quiz-pinyin ${showPy?'':'masked'}" id="quizPinyin">${showPy ? escapeHtml(list[idx][1]) : '? ? ?'}</div>
         <button class="sheet-audio quiz-audio hidden" id="quizAudio" title="ฟังเสียง"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M17 9a4 4 0 0 1 0 6"/></svg></button>
-        <div class="quiz-roots hidden" id="quizRoots"></div>
       </div>
       <div class="quiz-options" id="quizOptions">
         ${S.quiz.options.map((o,i)=>`<button class="quiz-opt" data-opt="${escapeHtml(o)}"><span class="opt-num">${i+1}</span>${escapeHtml(o)}</button>`).join('')}
@@ -2190,6 +2202,7 @@ function drawQuizQuestion(same){
         <button class="btn secondary" id="endQBtn">จบรอบ</button>
         <button class="btn hidden" id="nextQBtn">ข้อถัดไป &#8594;</button>
       </div>
+      <div class="quiz-roots hidden" id="quizRoots" style="margin-top:16px"></div>
     </div>
   `;
   document.getElementById('btnQuizExit').addEventListener('click', exitQuiz);
@@ -2249,14 +2262,14 @@ function drawQuizSummary(){
   const msg = pct>=90 ? 'ยอดเยี่ยมมาก! 太棒了!' : pct>=70 ? 'เก่งมาก! 很好!' : pct>=50 ? 'ดีแล้ว ฝึกต่ออีกนิด 加油!' : 'ไม่เป็นไร ลองอีกรอบนะ 加油!';
   const wrongRows = q.wrongList.map(x=>{
     const w = VOCAB[x.lv][x.idx];
-    return `<div class="word-row" data-wl="${x.lv}" data-wi="${x.idx}">
-      <div class="wr-hanzi">${escapeHtml(w[0])}</div>
+    return `<div class="word-row" role="button" tabindex="0" data-wl="${x.lv}" data-wi="${x.idx}">
+      <div class="wr-hanzi" lang="zh-CN">${escapeHtml(w[0])}</div>
       <div class="wr-mid"><div class="wr-pinyin">${escapeHtml(w[1])}</div><div class="wr-meaning">${escapeHtml(w[2])}</div>
       <div class="wr-picked">คุณตอบ: ${escapeHtml(x.picked)}</div></div>
     </div>`;
   }).join('');
   root().innerHTML = `
-    <div class="topbar"><div class="page-header"><button class="back-btn" id="btnQuizExit">&#8592;</button><h1>ผลคะแนน · ${quizLabel()}</h1></div></div>
+    <div class="topbar"><div class="page-header"><button class="back-btn" id="btnQuizExit" aria-label="ออกจากแบบฝึก">&#8592;</button><h1>ผลคะแนน · ${quizLabel()}</h1></div></div>
     <div class="content">
       <div class="quiz-card">
         <div class="sum-score">${q.correct}<span>/${q.total}</span></div>
@@ -2398,7 +2411,7 @@ function renderStats(){
           <text x="50" y="55" text-anchor="middle" font-size="20" font-weight="700" fill="var(--ink)">${pct}%</text>
         </svg>
         <div class="stat-hero-num">
-          ความคืบหน้าโดยรวม<br>
+          คำที่เริ่มเรียนแล้ว<br>
           <b>${st.seen.toLocaleString()}</b> / ${st.totalWords.toLocaleString()} คำ
         </div>
       </div>
@@ -2415,7 +2428,7 @@ function renderStats(){
         </div>
       </div>
       ${ttsSettingsHTML()}
-      <div class="section-title"><h2>ความคืบหน้าแยกตามระดับ</h2><span class="lr-legend"><span><i class="seen"></i>เรียนแล้ว</span><span><i></i>จำได้</span></span></div>
+      <div class="section-title"><h2>ความคืบหน้าแยกตามระดับ</h2><span class="lr-legend"><span><i class="seen"></i>เริ่มเรียนแล้ว</span><span><i></i>จำได้</span></span></div>
       <div class="level-list">${byLevelRows}</div>
       ${S.isOwner ? `<div class="section-title"><h2>สถิติผู้ใช้เว็บ (เห็นเฉพาะเจ้าของ)</h2></div>
       <div class="stat-grid" id="ownerStatsBox">
@@ -2741,7 +2754,7 @@ function levelCardHtml(lv){
   else if(s.best != null) line = `ดีที่สุด ${s.best}/${qs.length}`;
   else line = `${qs.length} ข้อ · ยังไม่ได้ทำ`;
   const pct = s.best != null ? Math.round(s.best/qs.length*100) : 0;
-  return `<button class="level-card ex-card" style="width:auto" data-exam-level="${lv}"><div class="lv-badge">${esc(LEVEL_LABELS[lv])}</div><b>แบบฝึก ${esc(LEVEL_LABELS[lv])}</b><div class="lv-count">${line}</div><div class="ex-bar"><i style="width:${pct}%"></i></div></button>`;
+  return `<button class="level-card ex-card" style="width:auto" data-exam-level="${lv}"><div class="lv-badge">${esc(LEVEL_LABELS[lv])}</div><b>ข้อสอบ ${esc(LEVEL_LABELS[lv])}</b><div class="lv-count">${line}</div><div class="ex-bar"><i style="width:${pct}%"></i></div></button>`;
 }
 function injectList(){
   const content = root().querySelector('.content');
@@ -2750,7 +2763,7 @@ function injectList(){
   if(!levels.length) return;
   const sec = document.createElement('div');
   sec.className = 'ex-sec';
-  sec.innerHTML = `<div class="section-title"><h2>แบบฝึกตามระดับ · 50 ข้อ</h2></div>
+  sec.innerHTML = `<div class="section-title"><h2>ข้อสอบตามระดับ · 50 ข้อ</h2></div>
     <div class="ex-sub">ข้อสอบเสมือนจริง: เติมคำ · การอ่าน · ความหมาย · อ่านจับใจความ — มีคำอธิบายภาษาไทยทุกข้อ</div>
     <div class="action-grid">${levels.map(levelCardHtml).join('')}</div>`;
   content.appendChild(sec);
@@ -2792,7 +2805,7 @@ function drawQ(){
   const pct = Math.round(EX.i/total*100);
   const lt = EXAM_LANG;
   root().innerHTML = `
-    <div class="topbar"><div class="page-header"><button class="back-btn" id="exBack" aria-label="กลับ">&#8592;</button><h1>${EX.review?'ทบทวนข้อผิด':'แบบฝึก'} ${esc(LEVEL_LABELS[EX.lv])} · ข้อ ${EX.i+1}/${total}</h1><div class="progress-pill">&#10003; ${EX.score}</div></div></div>
+    <div class="topbar"><div class="page-header"><button class="back-btn" id="exBack" aria-label="กลับ">&#8592;</button><h1>${EX.review?'ทบทวนข้อผิด':'ข้อสอบ'} ${esc(LEVEL_LABELS[EX.lv])} · ข้อ ${EX.i+1}/${total}</h1><div class="progress-pill">&#10003; ${EX.score}</div></div></div>
     <div class="content">
       <div class="quiz-progress"><div class="quiz-progress-fill" style="width:${pct}%"></div></div>
       <div class="quiz-card ex-qcard">
@@ -2801,7 +2814,7 @@ function drawQ(){
         <div class="ex-stem" lang="${lt}">${blankHtml(ask)}</div>
       </div>
       <div class="quiz-options ex-opts">${EX.opts.map((o,k)=>`<button class="quiz-opt" data-k="${k}"><span class="opt-num">${k+1}</span><span lang="${lt}">${esc(o.t)}</span></button>`).join('')}</div>
-      <div id="exExpl"></div>
+      <div id="exExpl" aria-live="polite"></div>
       <div style="display:flex;gap:10px;justify-content:center;margin-top:16px;">
         <button class="btn secondary" id="exEnd">${EX.review?'ออก':'พักไว้ก่อน'}</button>
         <button class="btn hidden" id="exNext">${EX.i+1>=total?'ดูผลคะแนน':'ข้อถัดไป &#8594;'}</button>
@@ -2825,7 +2838,7 @@ function answer(k){
     if(EX.opts[j].ok) el.classList.add('correct'); else if(j===k) el.classList.add('wrong');
   });
   const ex = document.getElementById('exExpl');
-  ex.innerHTML = `<div class="ex-expl ${o.ok?'ok':'ng'}"><b>${o.ok?'ถูกต้อง ✓':'ยังไม่ถูก ✗ · คำตอบคือ '+esc(q[2][0])}</b>${esc(q[3])}</div>`;
+  ex.innerHTML = `<div class="ex-expl ${o.ok?'ok':'ng'}"><b>${o.ok?'ถูกต้อง':'ยังไม่ถูก คำตอบคือ <span lang="'+EXAM_LANG+'">'+esc(q[2][0])+'</span>'}</b>${esc(q[3])}</div>`;
   const pill = root().querySelector('.progress-pill'); if(pill) pill.innerHTML = '&#10003; ' + EX.score;
   document.getElementById('exNext').classList.remove('hidden');
   if(EX.i+1 < EX.order.length){ EX.i++; persist(); EX.i--; } // save position so a reload resumes at the next question
@@ -2849,7 +2862,7 @@ function drawSummary(){
     return `<div class="ex-wrong-item"><div lang="${EXAM_LANG}">${blankHtml(stem)}</div><div><span class="ans" lang="${EXAM_LANG}">${esc(q[2][0])}</span> · <span class="pk" lang="${EXAM_LANG}">${esc(w.picked)}</span></div><div class="ex">${esc(q[3])}</div></div>`;
   }).join('');
   root().innerHTML = `
-    <div class="topbar"><div class="page-header"><button class="back-btn" id="exBack" aria-label="กลับ">&#8592;</button><h1>ผลแบบฝึก ${esc(LEVEL_LABELS[EX.lv])}${EX.review?' (ทบทวน)':''}</h1></div></div>
+    <div class="topbar"><div class="page-header"><button class="back-btn" id="exBack" aria-label="กลับ">&#8592;</button><h1>ผลข้อสอบ ${esc(LEVEL_LABELS[EX.lv])}${EX.review?' (ทบทวน)':''}</h1></div></div>
     <div class="content">
       <div class="quiz-card" style="text-align:center">
         <div class="ex-big">${EX.score}/${total}</div>

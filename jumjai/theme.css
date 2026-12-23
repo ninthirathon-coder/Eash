@@ -348,3 +348,147 @@
 :root[data-app] .topbar .back-btn{background:#fff;color:#1E1A3C;border-color:#1E1A3C;box-shadow:0 2px 0 #1E1A3C;}
 :root[data-app] .topbar .page-header h1{color:#fff;}
 :root[data-app] .acc-btn{border:2px solid var(--border);box-shadow:0 2px 0 var(--edge);}
+
+/* =========================================================
+   UX round 2 (U1-U23) · วางต่อท้ายไฟล์
+   ========================================================= */
+/* U1 ขอบ/เงาสติกเกอร์โหมดสว่าง + สีตัวหนังสือและพื้นที่อ่านออก (U7 U8 U18) */
+:root[data-app]{
+  --edge:#1E1A3C; --fill:var(--accent);
+  --ok-text:#0B6B3F; --bad-text:#B81D33; --muted-2:#6F6A90; --gold:#8A5E00; --track:#D9D5EC;
+}
+:root[data-app="zh"]{--fill:#D2331C;}
+:root[data-app="ja"]{--fill:#D0256A;}
+@media (prefers-color-scheme: dark){
+  :root[data-app]:not([data-theme="light"]){
+    --edge:#0A0820; --ok-text:#3DDC8B; --bad-text:#FF8A97; --muted-2:#A29CC6; --gold:#FFC83D; --track:#443D72;
+  }
+  :root[data-app="en"]:not([data-theme="light"]){--fill:#3F6AE6;}
+  :root[data-app="ko"]:not([data-theme="light"]){--fill:#7A4DEB;}
+}
+:root[data-app][data-theme="dark"]{--edge:#0A0820;--ok-text:#3DDC8B;--bad-text:#FF8A97;--muted-2:#A29CC6;--gold:#FFC83D;--track:#443D72;}
+
+/* U7 พื้นสีเต็ม */
+:root[data-app] .topbar,
+:root[data-app] .btn:not(.secondary),
+:root[data-app] .nav-item.active{background:var(--fill);color:#fff;}
+:root[data-app] .py-toggle.on{background:var(--fill);border-color:var(--edge);color:#fff;}
+:root[data-app] .topbar::after{background:rgba(255,255,255,.07);}
+:root[data-app] .topbar .brand-text span,
+:root[data-app] .topbar .greeting-sub{color:#fff;font-size:12px;}
+:root[data-app] .topbar .sync-pill:not(.cta){background:rgba(0,0,0,.16);color:#fff;font-size:12px;}
+:root[data-app] .topbar button.sync-pill.cta{font-size:13px;}
+:root[data-app] .brand-mark{color:#1E1A3C;}
+:root[data-app] .search-box input::placeholder{color:#6F6A90;}
+
+/* U4 ป้าย "ใหม่" + วงแหวนสถิติ */
+:root[data-app] .wr-box{font-size:11px;}
+:root[data-app] .wr-box.new,
+:root[data-app] .fc-tag.new{background:var(--surface-2);color:var(--muted);}
+:root[data-app] .stat-hero circle:first-of-type{stroke:var(--track);}
+
+/* U8 ถูก/ผิด */
+:root[data-app] .quiz-opt.correct,
+:root[data-app] .flash-btn.good{color:var(--ok-text);}
+:root[data-app] .quiz-opt.wrong,
+:root[data-app] .flash-btn.again{color:var(--bad-text);}
+:root[data-app] .quiz-opt.correct .opt-num{background:var(--ok-text);border-color:var(--ok-text);color:var(--ok-wash);}
+:root[data-app] .quiz-opt.wrong .opt-num{background:var(--bad-text);border-color:var(--bad-text);color:var(--bad-wash);}
+:root[data-app] .flash-btn small{opacity:1;}
+:root[data-app] .ex-expl.ok b,
+:root[data-app] .ex-wrong-item .ans{color:var(--ok-text);}
+:root[data-app] .ex-expl.ng b,
+:root[data-app] .ex-wrong-item .pk{color:var(--bad-text);}
+:root[data-app] .rt-hl,
+:root[data-app] .rad-chip b,
+:root[data-app] .root-chip b,
+:root[data-app] .wr-picked,
+:root[data-app] .fc-detail-link{color:var(--accent-dark);}
+
+/* U2 แฟลชการ์ด: ปุ่มหลักไม่ถูกเมนูล่างบัง */
+:root[data-app] .content{overflow-x:clip;}
+:root[data-app] .fc{height:clamp(250px,calc(100dvh - 510px),450px);min-height:0;}
+:root[data-app] .fc-actions{position:sticky;bottom:calc(92px + env(safe-area-inset-bottom,0px));z-index:5;}
+:root[data-app] .fc-opts{flex-direction:row;align-items:stretch;gap:8px;position:relative;z-index:6;}
+:root[data-app] .fc-opts > .seg{flex:1 1 auto;min-width:0;}
+:root[data-app] .fc-order{flex:0 0 auto;display:flex;}
+:root[data-app] .fc-order > summary{
+  list-style:none;cursor:pointer;display:flex;align-items:center;gap:6px;min-height:44px;padding:0 12px;
+  font-size:12.5px;font-weight:600;white-space:nowrap;background:var(--surface);border:2px solid var(--border);border-radius:14px;
+}
+:root[data-app] .fc-order > summary::-webkit-details-marker{display:none;}
+:root[data-app] .fc-order > summary::after{content:"▾";color:var(--muted);}
+:root[data-app] .fc-order[open] > summary::after{content:"▴";}
+:root[data-app] .fc-order > .seg{position:absolute;left:0;right:0;top:calc(100% + 6px);box-shadow:0 4px 0 var(--edge);border:2px solid var(--edge);}
+:root[data-app] summary:focus-visible,
+:root[data-app] [role="button"]:focus-visible{outline:3px solid var(--accent);outline-offset:2px;}
+@media (max-height:700px){
+  :root[data-app] .fc-hint{display:none;}
+  :root[data-app] .fc{height:clamp(185px,calc(100dvh - 452px),250px);}
+  :root[data-app] .fc-front{padding-top:12px;padding-bottom:12px;gap:8px;}
+}
+
+/* U3 แถวปุ่ม "ข้อถัดไป" ติดเหนือเมนูล่างหลังตอบ */
+:root[data-app] .content > div:has(> #nextQBtn:not(.hidden)),
+:root[data-app] .content > div:has(> #exNext:not(.hidden)){
+  position:sticky;bottom:calc(92px + env(safe-area-inset-bottom,0px));z-index:5;
+}
+
+:root[data-app] .quiz-opt,
+:root[data-app] #exExpl{scroll-margin-bottom:calc(166px + env(safe-area-inset-bottom,0px));scroll-margin-top:12px;}
+
+/* U5 toast ด้านบน */
+:root[data-app] .toast{
+  top:calc(12px + env(safe-area-inset-top,0px));bottom:auto;z-index:70;
+  width:max-content;max-width:calc(100% - 32px);text-align:center;
+}
+
+/* U15 พื้นที่แตะ 44px โดยไม่ดันเลย์เอาต์ */
+:root[data-app] .mini-say,
+:root[data-app] .seg-btn,
+:root[data-app] .mode-toggle button,
+:root[data-app] .pill-tab,
+:root[data-app] .rad-chip,
+:root[data-app] .root-chip,
+:root[data-app] .chip-toggle,
+:root[data-app] .lang-switch,
+:root[data-app] .py-toggle,
+:root[data-app] .fc-detail-link{position:relative;}
+:root[data-app] .mini-say::after,
+:root[data-app] .seg-btn::after,
+:root[data-app] .mode-toggle button::after,
+:root[data-app] .pill-tab::after,
+:root[data-app] .rad-chip::after,
+:root[data-app] .root-chip::after,
+:root[data-app] .chip-toggle::after,
+:root[data-app] .lang-switch::after,
+:root[data-app] .py-toggle::after,
+:root[data-app] .fc-detail-link::after{content:"";position:absolute;left:0;right:0;top:50%;height:44px;transform:translateY(-50%);}
+:root[data-app] .mini-say::after{left:-7px;right:-7px;}
+:root[data-app] .tabs-row{padding:6px 0;margin:-4px 0 -6px;}
+:root[data-app] .tts-select{min-height:44px;}
+
+/* U17 ปุ่มแรกของผู้เรียนใหม่ บรรทัดเดียว */
+:root[data-app] [data-starter]{padding-left:8px;padding-right:8px;white-space:nowrap;}
+:root[data-app] .search-box input{min-width:0;}
+
+/* U3 จองที่ปุ่มเสียงไว้ก่อนตอบ ตัวเลือกจะได้ไม่ขยับ */
+:root[data-app] #quizAudio.hidden:not([style]){display:flex !important;visibility:hidden;}
+
+/* U16 แถบสองชั้น: เรียนแล้ว (จาง) + จำได้ (เข้ม) */
+:root[data-app] .level-row .lr-bar{position:relative;}
+:root[data-app] .level-row .lr-bar i{position:absolute;left:0;top:0;}
+:root[data-app] .level-row .lr-bar i.seen{opacity:.35;}
+:root[data-app] .lr-num{line-height:1.35;}
+:root[data-app] .lr-legend{display:flex;gap:10px;font-size:12px;color:var(--muted);align-items:center;}
+:root[data-app] .lr-legend i{display:inline-block;width:10px;height:6px;border-radius:2px;background:var(--accent);margin-right:4px;vertical-align:middle;}
+:root[data-app] .lr-legend i.seen{opacity:.35;}
+
+/* U19 U20 U23 */
+:root[data-app] .lv-badge{width:max-content;min-width:34px;padding:0 8px;white-space:nowrap;}
+:root[data-app] .ex-qcard{text-align:left;padding:18px 16px;}
+@media (max-width:359px){
+  :root[data-app] .today-card{flex-direction:column;}
+  :root[data-app] .today-card > :first-child{max-width:100%;}
+  :root[data-app] .page-header h1{font-size:17px;}
+}
