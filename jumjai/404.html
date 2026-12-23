@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ไม่พบหน้านี้ · JUMJAI</title>
+<meta name="theme-color" content="#FFC83D">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link href="https://fonts.googleapis.com/css2?family=Mitr:wght@500;600&family=Anuphan:wght@400;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<style>
+  :root{--bg:#FFF8E6;--surface:#fff;--ink:#1E1A3C;--muted:#5E5980;--edge:#1E1A3C;--sun:#FFC83D;--dots:#F6DFA0}
+  @media (prefers-color-scheme:dark){:root{--bg:#17132F;--surface:#27224A;--ink:#F3F0FF;--muted:#B6B0D6;--edge:#0A0820;--dots:#2A2450}}
+  *{box-sizing:border-box}
+  body{margin:0;min-height:100vh;background:var(--bg) radial-gradient(var(--dots) 1.5px,transparent 1.7px) 0 0/22px 22px;color:var(--ink);font-family:'Anuphan',system-ui,sans-serif}
+  main{max-width:480px;margin:0 auto;padding:64px 18px 36px}
+  .stk{display:inline-flex;align-items:center;justify-content:center;height:88px;padding:0 24px;border-radius:24px;background:var(--sun);color:#1E1A3C;border:3px solid var(--edge);box-shadow:0 5px 0 var(--edge);font:600 44px/1 'Mitr',sans-serif;transform:rotate(-5deg)}
+  h1{font:500 26px/1.4 'Mitr',sans-serif;margin:32px 0 6px}
+  p{font-size:16px;line-height:1.65;color:var(--muted);margin:0 0 24px}
+  a{display:flex;align-items:center;justify-content:center;min-height:56px;padding:12px 18px;margin-bottom:14px;background:var(--surface);color:var(--ink);text-decoration:none;border:3px solid var(--edge);border-radius:20px;box-shadow:0 5px 0 var(--edge);font:500 18px/1.4 'Mitr',sans-serif}
+  a.main{background:var(--sun);color:#1E1A3C}
+  a:active{transform:translateY(5px);box-shadow:none}
+  a:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
+</style>
+</head>
+<body>
+<main>
+  <span class="stk" aria-hidden="true">404</span>
+  <h1>ไม่พบหน้านี้</h1>
+  <p>ลิงก์อาจพิมพ์ผิดหรือถูกย้ายไปแล้ว ความคืบหน้าที่บันทึกไว้ยังอยู่ครบ</p>
+  <a class="main" href="/?choose">ไปหน้าเลือกภาษา</a>
+  <nav class="two" aria-label="ภาษาที่เรียนได้">
+    <a href="/zh/">จีน</a><a href="/ja/">ญี่ปุ่น</a><a href="/en/">อังกฤษ</a><a href="/ko/">เกาหลี</a>
+  </nav>
+</main>
+</body>
+</html>
