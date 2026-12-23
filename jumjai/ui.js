@@ -56,7 +56,8 @@
   document.addEventListener('click', function(e){
     if(!e.target.closest('.quiz-opt') || document.getElementById('exExpl')) return;
     var c = document.querySelector('.quiz-opt.correct');
-    if(c) c.scrollIntoView({block:'nearest'});
+    var o = document.querySelectorAll('.quiz-opt');
+    if(c){ o[o.length-1].scrollIntoView({block:'nearest'}); c.scrollIntoView({block:'nearest'}); }
   });
   document.addEventListener('DOMContentLoaded', function(){
     var t = document.getElementById('toast');

@@ -492,3 +492,26 @@
   :root[data-app] .today-card > :first-child{max-width:100%;}
   :root[data-app] .page-header h1{font-size:17px;}
 }
+
+/* ---------- จอเตี้ย: การ์ดคำ 3 ตัวขึ้นไปและการ์ดจบชุดต้องพอดีเหนือเมนู ---------- */
+@media (max-height:660px){
+  :root[data-app] .topbar{padding-top:calc(10px + env(safe-area-inset-top,0px));padding-bottom:14px;}
+  :root[data-app] .content{padding-top:12px;}
+  :root[data-app] .fc-front{padding-top:6px;padding-bottom:6px;gap:4px;}
+  :root[data-app] .fc-front .tian,
+  :root[data-app] .fc-front .gen{zoom:.8;}
+  :root[data-app] .empty-state:has(#fcRestart){padding-top:8px;padding-bottom:8px;}
+  :root[data-app] .empty-state:has(#fcRestart) .es-icon{display:none;}
+}
+/* แบบฝึกฟังเสียง: จองที่ของคำเฉลยไว้ ตัวเลือกจะได้ไม่ขยับ */
+:root[data-app] .quiz-card:not(:has(#spellHint)) #quizWordWrap.hidden,
+:root[data-app] .quiz-card:not(:has(#spellHint)) #quizRead.hidden{display:block !important;visibility:hidden;}
+:root[data-app] #quizAudio[style*="none"]{display:flex !important;visibility:hidden;}
+/* แบบฝึกสะกดคำมีปุ่ม "ฟังเสียง" อยู่แล้ว ไม่ต้องมีปุ่มเสียงซ้ำ จะได้เหลือที่ให้ช่องพิมพ์ */
+:root[data-app] .quiz-card:has(#spellHint) #quizAudio{display:none !important;}
+/* ปุ่มตรวจคำตอบ/ข้อถัดไปของแบบฝึกสะกดคำ อยู่เหนือเมนูเสมอ */
+:root[data-app] #spellCheck{position:sticky;bottom:calc(92px + env(safe-area-inset-bottom,0px));z-index:5;}
+@media (max-height:700px){
+  :root[data-app] .quiz-card:has(#spellHint){padding-top:14px;padding-bottom:14px;}
+  :root[data-app] .quiz-card:has(#spellHint) #quizWordWrap{display:none !important;} /* คำเฉลยอยู่ในบรรทัดคำใบ้แล้ว */
+}
