@@ -475,7 +475,7 @@ function plReadWord(word){
   }
   return parts;
 }
-function plRead(text, sep){ sep = sep==null ? '-' : sep; return plNorm(text).split(/[\s]+/).filter(Boolean).map(w=>w.split(/[-']/).filter(Boolean).map(p=>plReadWord(p).join(sep)).join(sep)).join(' '); }
+function plRead(text, sep){ sep = sep==null ? '-' : sep; return plNorm(text).replace(/(^|\s)([^aāiīuūṛṝḷeo\s\-']+)\s+(?=\S)/g, '$1$2').split(/[\s]+/).filter(Boolean).map(w=>w.split(/[-']/).filter(Boolean).map(p=>plReadWord(p).join(sep)).join(sep)).join(' '); }
 function plSpeakText(text){ return plRead(text, '').replace(/ห์/g,''); }
 
 /* ---- declension: 8 cases x [singular, dual, plural]; a cell may hold alternatives split by "/" ---- */
@@ -1021,11 +1021,12 @@ function plAddForm(map, form, lv, i, lab){
   let a = map.get(k); if(!a){ a = []; map.set(k, a); }
   if(a.length < 4 && !a.some(x=>x.lv===lv && x.i===i)) a.push({lv, i, lab});
 }
-function plBuildFormIndex(){
+function plBuildFormIndex(slice){
   if(PL_FORM_INDEX) return PL_FORM_INDEX;
-  const map = new Map(), NUM = [' เอก.',' ทวิ.',' พหุ.'];
-  for(const lv of LEVEL_ORDER){
-    (VOCAB[lv]||[]).forEach((w,i)=>{
+  const part = PL_FORM_PART || (PL_FORM_PART = {map:new Map(), li:0, i:0}), map = part.map, end = performance.now()+(slice||1e9), NUM = [' เอก.',' ทวิ.',' พหุ.'];
+  for(; part.li<LEVEL_ORDER.length; part.li++, part.i=0){
+    const lv = LEVEL_ORDER[part.li], list = VOCAB[lv]||[];
+    for(; part.i<list.length; part.i++){ if(performance.now()>end) return null; const w = list[part.i], i = part.i;
       const pos = w[3], {p} = plPosParts(pos), ex = plParseExtra(w[4]), stem = ex.st || w[0];
       plAddForm(map, w[0], lv, i, 'ศัพท์เดิม');
       if(ex.st) plAddForm(map, stem, lv, i, 'รูปศัพท์');
@@ -1037,7 +1038,7 @@ function plBuildFormIndex(){
           if(ex.pp) for(const g of ['m','f','nt']) table(plDecline(ex.pp, 'pp', g), ' (กฺต)');
         }else if(!['ind','inf','phr'].includes(p)) for(const g of saGenders(pos)) table(plDecline(stem, pos, g, ex.fem), '');
       }catch(e){}
-    });
+    }
   }
   PL_FORM_INDEX = map;
   return map;

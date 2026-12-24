@@ -710,7 +710,7 @@ function plReadWord(word){
   }
   return parts;
 }
-function plRead(text, sep){ sep = sep==null ? '-' : sep; return plNorm(text).split(/[\s]+/).filter(Boolean).map(w=>w.split(/[-']/).filter(Boolean).map(p=>plReadWord(p).join(sep)).join(sep)).join(' '); }
+function plRead(text, sep){ sep = sep==null ? '-' : sep; return plNorm(text).replace(/(^|\s)([^aāiīuūṛṝḷeo\s\-']+)\s+(?=\S)/g, '$1$2').split(/[\s]+/).filter(Boolean).map(w=>w.split(/[-']/).filter(Boolean).map(p=>plReadWord(p).join(sep)).join(sep)).join(' '); }
 function plSpeakText(text){ return plRead(text, '').replace(/ห์/g,''); }
 
 /* ---- declension: 8 cases x [singular, dual, plural]; a cell may hold alternatives split by "/" ---- */
@@ -2623,7 +2623,7 @@ function onHomeSearch(e){
       const seen = new Set(); for(const [f, h] of PL_FORM_INDEX){ if(seen.size>8) break; if(f.length===qf.length && fold(f)===qf) h.forEach(x=>{ const k = x.lv+'-'+x.i; if(!seen.has(k)){ seen.add(k); exact.push([x.lv, x.i]); } }); }
     }
     if(PL_FORM_INDEX && qth.length>2 && /[\u0E01-\u0E2E]/.test(qth)){ /* พุทโธ, ธัมโม: forms typed in Thai letters or as they are read */
-      const seen = new Set(); for(const [f, h] of PL_FORM_INDEX){ if(seen.size>8) break; if(Math.abs(f.length-qth.length)>qth.length+2) continue; if(plThai(f).replace(/[\u0E3A\s]/g,'')===qth || plRead(f,'')===qth) h.forEach(x=>{ const k = x.lv+'-'+x.i; if(!seen.has(k)){ seen.add(k); exact.push([x.lv, x.i]); } }); }
+      const seen = new Set(), c0 = qth.match(/[\u0E01-\u0E2E]/)[0], same = {}; for(const [f, h] of PL_FORM_INDEX){ if(seen.size>8) break; const k2 = f.slice(0,2); if(!(k2 in same)) same[k2] = (plThai(k2).match(/[\u0E01-\u0E2E]/)||[])[0]===c0; if(!same[k2]) continue; if(Math.abs(f.length-qth.length)>qth.length+2) continue; if(plThai(f).replace(/[\u0E3A\s]/g,'')===qth || plRead(f,'')===qth) h.forEach(x=>{ const k = x.lv+'-'+x.i; if(!seen.has(k)){ seen.add(k); exact.push([x.lv, x.i]); } }); }
     }
   }
   const results = exact.concat(starts.sort((a,b)=>VOCAB[a[0]][a[1]][0].length-VOCAB[b[0]][b[1]][0].length), other).slice(0, 40);
